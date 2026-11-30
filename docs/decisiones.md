@@ -65,10 +65,23 @@ Antes de ese registro, la validez de las escenas se comprobó solo con las refer
 
 Se ejecutó SAM 2.1 una vez con los niveles registrados, sin cambiarlos. `pequeno` produce una caída de 0,058; `camuflaje` 0,022; `degradada` 0,017; `cruce` ninguna, y `oculto` sale 0,013 por encima de `oclusion`. Se conservan las once condiciones tal como están: endurecerlas ahora hasta que SAM 2.1 falle sería escoger los niveles según el resultado.
 
-## 30/11/2026 · Claude — pendiente de decidir
+## 30/11/2026 · Claude — distancia de contorno
 
-- Si se añade antes de congelar una métrica de contorno, que separe el efecto del tamaño en `pequeno`.
-- Si se registra, como condición nueva y aparte, un cruce con oclusión total.
-- Cuándo congelar el protocolo.
+Se añade la distancia media simétrica entre contornos, en píxeles, como métrica secundaria. Un píxel de error en el borde vale lo mismo en cualquier tamaño, mientras que el IoU castiga más al objeto pequeño; una prueba lo comprueba. Se descartó la medida F de contornos con la tolerancia habitual del 0,8 % de la diagonal: son 7 píxeles, un tercio de la anchura del objetivo en `pequeno`.
+
+## 30/11/2026 · Claude — protocolo congelado
+
+El usuario aprobó añadir la métrica, congelar y lanzar el estudio. Cambios respecto del borrador:
+
+- Criterios precisos de H2 (parejas discordantes) y definición de «mejor referencia» en H1.
+- Se declara H1 y H3 como replicaciones de lo visto en desarrollo.
+- Veredictos calculados por el código, escrito antes de ver datos confirmatorios.
+- Ejecución reanudable que se detiene si cambia un fichero congelado.
+
+No se añade un cruce con oclusión total ni la variante `small`: serían condiciones o métodos nuevos pensados después de ver resultados, y quedan para otro estudio. Las condiciones, niveles y seguidores no cambian respecto de la evaluación de desarrollo.
+
+## 30/11/2026 · Claude — pendiente
+
+- Licencia de las futuras evidencias en vídeo, interfaz web y tarea con el brazo.
 - Si se añade la variante `small`.
 - Licencia, que decide el propietario antes de la primera publicación.

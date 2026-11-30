@@ -165,6 +165,53 @@ class ComparacionesPruebas(unittest.TestCase):
         self.assertEqual(evaluacion.comparar([], ["flujo"], {"remuestreos": 10, "confianza": 0.95}), {})
 
 
+class ContornoPruebas(unittest.TestCase):
+    """Distancia de contorno y veredictos."""
+
+    def test_distancia(self) -> None:
+        """Cero si coinciden, igual al desplazamiento en bordes paralelos y None si falta una."""
+        a = np.zeros((60, 60), bool)
+        a[10:40, 10:40] = True
+        self.assertEqual(metricas.distancia_contorno(a, a), 0.0)
+        mayor = np.zeros((60, 60), bool)
+        mayor[8:42, 8:42] = True
+        self.assertAlmostEqual(metricas.distancia_contorno(mayor, a), 2.0, delta=0.15)
+        self.assertIsNone(metricas.distancia_contorno(np.zeros_like(a), a))
+
+    def test_un_pixel_de_error_pesa_igual_pero_el_iou_no(self) -> None:
+        """Con un píxel de más, el IoU castiga al objeto pequeño y la distancia no."""
+        resultados = []
+        for lado in (10, 40):
+            verdad = np.zeros((80, 80), bool)
+            verdad[20 : 20 + lado, 20 : 20 + lado] = True
+            gorda = np.zeros_like(verdad)
+            gorda[19 : 21 + lado, 19 : 21 + lado] = True
+            resultados.append((metricas.iou(gorda, verdad), metricas.distancia_contorno(gorda, verdad)))
+        self.assertLess(resultados[0][0], resultados[1][0] - 0.1)
+        self.assertAlmostEqual(resultados[0][1], resultados[1][1], delta=0.15)
+
+    def test_mcnemar_exacto(self) -> None:
+        """Casos calculados a mano."""
+        self.assertEqual(evaluacion._mcnemar(0, 0), 1.0)
+        self.assertAlmostEqual(evaluacion._mcnemar(5, 0), 2 / 32)
+        self.assertEqual(evaluacion._mcnemar(3, 3), 1.0)
+
+    def test_veredictos(self) -> None:
+        """Sin todas las condiciones no se decide; con ellas se aplican los tres criterios."""
+        self.assertEqual(evaluacion.veredictos({}), {"H1": None, "H2": None, "H3": None})
+        gana = {"solo_estudiado": 2, "solo_referencia": 0}
+        datos = {
+            "frente_al_mejor": {c: {"ic": [0.01, 0.2]} for c in guion.CONDICIONES},
+            "recuperacion": {c: {"n": 3, "frente": {"flujo": gana}} for c in ("salida", "oculto")},
+            "caida": {c: {"media": 0.01, "ic": [0.001, 0.02]} for c in guion.REFERENCIA},
+        }
+        self.assertEqual(evaluacion.veredictos(datos), {"H1": True, "H2": True, "H3": False})
+        datos["frente_al_mejor"]["luz"] = {"ic": [-0.01, 0.2]}
+        datos["recuperacion"]["oculto"]["frente"] = {"color": {"solo_estudiado": 0, "solo_referencia": 0}}
+        datos["caida"]["pequeno"] = {"media": 0.06, "ic": [0.05, 0.07]}
+        self.assertEqual(evaluacion.veredictos(datos), {"H1": False, "H2": False, "H3": True})
+
+
 class SeguidoresPruebas(unittest.TestCase):
     """Comportamiento básico sobre imágenes dibujadas."""
 

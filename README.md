@@ -11,10 +11,10 @@ Proyecto G10. Todo el material es **simulación**.
 | Escena, once condiciones y máscaras verdaderas | Hecho |
 | Seguidores de referencia: `estatico`, `color`, `flujo` | Hecho |
 | Métricas, evaluación y grabación | Hecho |
-| [Protocolo](docs/protocolo.md) | Borrador, sin congelar |
+| [Protocolo](docs/protocolo.md) | Congelado el 30/11/2026 |
 | SAM 2.1 `tiny` fotograma a fotograma | Hecho; coincide con el modo oficial en la prueba |
 | Cinco condiciones difíciles | Hechas; solo una degrada a SAM 2.1 en 0,05 o más |
-| Estudio confirmatorio | Pendiente |
+| Estudio confirmatorio (330 secuencias) | Pendiente de ejecutar; sin resultados |
 | Integración continua en Linux, sin GPU | Superada en la PR #1; las pruebas de SAM 2.1 se omiten allí |
 | Licencia | [MIT](LICENSE) para el código de este repositorio; SAM 2.1 conserva la suya |
 | Interfaz web | Pendiente |
@@ -74,6 +74,14 @@ python -m venv .venv
 
 ```powershell
 .\.venv\Scripts\python.exe -m seguimiento grabar --condicion oclusion
+```
+
+### Estudio confirmatorio
+
+Necesita SAM 2.1 y unas dos horas en el portátil de referencia. Se niega a empezar si algún fichero congelado ha cambiado y, si se interrumpe, continúa donde estaba.
+
+```powershell
+.\.venv\Scripts\python.exe -m seguimiento estudio
 ```
 
 ### Añadir SAM 2.1

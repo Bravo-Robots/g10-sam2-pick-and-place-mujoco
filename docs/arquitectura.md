@@ -22,7 +22,8 @@ flowchart LR
 | `metricas` | IoU, pérdidas, recuperación y bootstrap | No |
 | `evaluacion` | Recorre las secuencias y agrega | Sí |
 | `media` | Material visual | Sí |
-| `__main__` | Órdenes `evaluar` y `grabar` | Según la orden |
+| `estudio` | Congelado por huellas y ejecución confirmatoria reanudable | Sí |
+| `__main__` | Órdenes `evaluar`, `grabar`, `congelar` y `estudio` | Según la orden |
 
 ## Interfaz de un seguidor
 
