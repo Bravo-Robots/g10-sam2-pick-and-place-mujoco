@@ -10,3 +10,4 @@
 - SAM 2.1 `tiny` como seguidor causal, con prueba de equivalencia con el modo oficial.
 - Cinco condiciones difíciles pareadas y comparaciones por semilla en el informe.
 - Distancia de contorno, veredictos de las hipótesis y estudio reanudable con protocolo congelado.
+- Estudio confirmatorio de 330 secuencias, figura y discusión.

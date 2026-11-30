@@ -1,6 +1,6 @@
 # Seguimiento persistente del objeto objetivo en manipulación
 
-**English summary.** Select a target once and keep its mask while the camera moves, the object is occluded or leaves the view, identical objects pass by, or lighting changes. This repository contains a MuJoCo benchmark with ground-truth masks, three classical reference trackers, a frame-by-frame SAM 2.1 adapter, metrics and tests. Only development figures exist; **no confirmatory results yet**.
+**English summary.** Select a target once and keep its mask while the camera moves, the object is occluded or leaves the view, identical objects pass by, or lighting changes. This repository contains a MuJoCo benchmark with ground-truth masks, three classical reference trackers, a frame-by-frame SAM 2.1 adapter, metrics and tests. A preregistered study over 330 simulated sequences is complete: SAM 2.1 tiny beat the best classical reference in all eleven conditions, but did not recover the target more often than a colour tracker after it left the view.
 
 Proyecto G10. Todo el material es **simulación**.
 
@@ -13,48 +13,42 @@ Proyecto G10. Todo el material es **simulación**.
 | Métricas, evaluación y grabación | Hecho |
 | [Protocolo](docs/protocolo.md) | Congelado el 30/11/2026 |
 | SAM 2.1 `tiny` fotograma a fotograma | Hecho; coincide con el modo oficial en la prueba |
-| Cinco condiciones difíciles | Hechas; solo una degrada a SAM 2.1 en 0,05 o más |
-| Estudio confirmatorio (330 secuencias) | Pendiente de ejecutar; sin resultados |
+| Cinco condiciones difíciles | Hechas |
+| Estudio confirmatorio (330 secuencias) | Hecho: H1 y H3 apoyadas, H2 no |
 | Integración continua en Linux, sin GPU | Superada en la PR #1; las pruebas de SAM 2.1 se omiten allí |
 | Licencia | [MIT](LICENSE) para el código de este repositorio; SAM 2.1 conserva la suya |
 | Interfaz web | Pendiente |
 | Tarea de manipulación con el brazo | Pendiente |
 
-## Cifras de desarrollo
+## Resultados
 
-**No son resultados del estudio:** cuatro semillas de desarrollo, usadas también para ajustar las escenas. IoU medio con ausencias (en los fotogramas sin objetivo vale 1 si no se marca nada). Fuente: [`docs/evidencia/desarrollo/evaluacion.json`](docs/evidencia/desarrollo/evaluacion.json).
+Estudio confirmatorio con protocolo congelado antes de medir: 330 secuencias simuladas, 30 por condición. IoU medio con ausencias (1 = perfecto).
+
+![IoU medio por condición y seguidor, con intervalos](docs/evidencia/confirmatorio/iou.png)
 
 | Condición | `estatico` | `color` | `flujo` | `sam2` |
 | --- | ---: | ---: | ---: | ---: |
-| `estable` | 0,831 | 0,768 | 0,833 | 0,988 |
-| `movimiento` | 0,262 | 0,745 | 0,845 | 0,987 |
-| `oclusion` | 0,259 | 0,808 | 0,480 | 0,980 |
-| `salida` | 0,217 | 0,800 | 0,577 | 0,990 |
-| `distractores` | 0,814 | 0,599 | 0,682 | 0,988 |
-| `luz` | 0,831 | 0,694 | 0,783 | 0,988 |
-| `degradada` | 0,262 | 0,378 | 0,878 | 0,970 |
-| `pequeno` | 0,126 | 0,698 | 0,697 | 0,929 |
-| `camuflaje` | 0,262 | 0,018 | 0,873 | 0,965 |
-| `cruce` | 0,292 | 0,491 | 0,544 | 0,988 |
-| `oculto` | 0,203 | 0,862 | 0,729 | 0,993 |
+| `estable` | 0,851 | 0,750 | 0,839 | 0,987 |
+| `movimiento` | 0,264 | 0,725 | 0,833 | 0,986 |
+| `oclusion` | 0,280 | 0,736 | 0,488 | 0,981 |
+| `salida` | 0,231 | 0,791 | 0,574 | 0,962 |
+| `distractores` | 0,832 | 0,498 | 0,704 | 0,980 |
+| `luz` | 0,851 | 0,727 | 0,834 | 0,987 |
+| `degradada` | 0,264 | 0,300 | 0,849 | 0,973 |
+| `pequeno` | 0,094 | 0,707 | 0,691 | 0,934 |
+| `camuflaje` | 0,264 | 0,017 | 0,846 | 0,954 |
+| `cruce` | 0,258 | 0,529 | 0,612 | 0,988 |
+| `oculto` | 0,210 | 0,835 | 0,733 | 0,994 |
 
-Condiciones difíciles frente a su referencia. Los niveles se [registraron en local antes de ejecutar SAM 2](docs/decisiones.md); ese registro se publicó junto con los resultados, así que el historial de Git no acredita el orden:
+| Hipótesis | Veredicto |
+| --- | --- |
+| H1: SAM 2.1 supera a la mejor referencia en las once condiciones | **Apoyada** (ventaja de 0,107 a 0,376) |
+| H2: recupera el objetivo en más secuencias que cada referencia | **No apoyada**: tras salir del encuadre, `color` recupera 29 de 30 y SAM 2.1, 28 |
+| H3: alguna condición difícil lo degrada en 0,05 o más | **Apoyada por muy poco**: solo el objeto pequeño, 0,052 (0,049 a 0,055) |
 
-| Condición difícil | Referencia | Caída de SAM 2.1 | Intervalo 95 % |
-| --- | --- | ---: | --- |
-| `degradada` | `movimiento` | 0,017 | 0,014 a 0,023 |
-| `pequeno` | `movimiento` | 0,058 | 0,054 a 0,062 |
-| `camuflaje` | `movimiento` | 0,022 | 0,013 a 0,031 |
-| `cruce` | `estable` | 0,000 | -0,001 a 0,002 |
-| `oculto` | `oclusion` | -0,013 | -0,020 a -0,006 |
+Intervalos, análisis secundario, fallos y límites: [discusión](docs/discusion.md). Las referencias son métodos clásicos sencillos y todo es simulación: no permite sacar conclusiones sobre imágenes reales ni frente a otros seguidores aprendidos.
 
-- **Solo `pequeno` alcanza la caída de 0,05** que fija H3. Parte puede deberse a la métrica: en un objeto pequeño, un píxel de error en el borde resta más IoU. Con estas cifras no se separa de un seguimiento peor.
-- `cruce` no afecta a SAM 2.1. El gemelo solo lo tapa en parte; una oclusión total en el cruce no se ha probado.
-- `degradada` y `camuflaje` bajan a SAM 2.1 poco, aunque de forma constante en las cuatro semillas. `color` deja de funcionar con camuflaje.
-- La ventaja de SAM 2.1 sobre el mejor de los otros va de 0,091 a 0,444, positiva en las once condiciones.
-- En `salida`, `color` recupera el objetivo en las cuatro secuencias, igual que SAM 2.1; en `oculto`, en tres de cuatro.
-- Memoria máxima reservada por PyTorch con SAM 2.1 `tiny`: 663 MiB.
-- Latencia de SAM 2.1: del orden de 120 a 160 ms por fotograma, **siempre medida con la GPU compartida con otros trabajos**. Falta medirla con el equipo libre.
+Las cifras de desarrollo previas se conservan en [`docs/evidencia/desarrollo/`](docs/evidencia/desarrollo/evaluacion.json) y no forman parte de estos resultados.
 
 ## Ejecutar
 
@@ -84,6 +78,12 @@ Necesita SAM 2.1 y unas dos horas en el portátil de referencia. Se niega a empe
 .\.venv\Scripts\python.exe -m seguimiento estudio
 ```
 
+La figura se regenera desde los datos guardados (necesita `requirements-figuras.txt`):
+
+```powershell
+.\.venv\Scripts\python.exe -m seguimiento.figuras
+```
+
 ### Añadir SAM 2.1
 
 Necesita una GPU NVIDIA y varios gigabytes. Los pasos de instalación están al principio de [`requirements-sam2.txt`](requirements-sam2.txt); **no se han probado tal cual en un entorno limpio**. Los pesos se descargan aparte (ver [modelos y datos](docs/modelos-y-datos.md)).
@@ -100,7 +100,8 @@ Necesita una GPU NVIDIA y varios gigabytes. Los pasos de instalación están al 
 
 ## Documentación
 
-- [Protocolo](docs/protocolo.md): condiciones, métricas e hipótesis propuestas.
+- [Protocolo](docs/protocolo.md): condiciones, métricas e hipótesis, congelado antes de medir.
+- [Resultados y discusión](docs/discusion.md)
 - [Arquitectura](docs/arquitectura.md)
 - [Decisiones](docs/decisiones.md)
 - [Modelos y datos](docs/modelos-y-datos.md)

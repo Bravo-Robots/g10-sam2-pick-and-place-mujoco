@@ -80,6 +80,12 @@ El usuario aprobó añadir la métrica, congelar y lanzar el estudio. Cambios re
 
 No se añade un cruce con oclusión total ni la variante `small`: serían condiciones o métodos nuevos pensados después de ver resultados, y quedan para otro estudio. Las condiciones, niveles y seguidores no cambian respecto de la evaluación de desarrollo.
 
+## 30/11/2026 · Claude — estudio terminado
+
+330 secuencias en una sola ejecución, de las 19:23 a las 21:11 (hora local), con el congelado intacto. H1 y H3 apoyadas; H2 no. No se ha cambiado ningún fichero congelado ni repetido ninguna secuencia. El protocolo se deja tal como se congeló, incluida su cabecera, porque forma parte de las huellas; los resultados están en [discusion.md](discusion.md).
+
+La figura se genera con un módulo añadido después (`figuras.py`), que solo dibuja datos guardados. La inspección de las tres secuencias en que una referencia supera a SAM 2.1 es exploratoria.
+
 ## 30/11/2026 · Claude — pendiente
 
 - Licencia de las futuras evidencias en vídeo, interfaz web y tarea con el brazo.

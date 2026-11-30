@@ -7,7 +7,7 @@ Todas las imágenes y máscaras se generan con MuJoCo a partir de (semilla, cond
 | Bloque | Primera semilla | Secuencias por condición | Uso |
 | --- | ---: | ---: | --- |
 | Desarrollo | 91 000 000 | 4 | Programar y ajustar la escena |
-| Confirmatorio | 21 000 000 | 30 | Sin generar |
+| Confirmatorio | 21 000 000 | 30 | Estudio del 30/11/2026 |
 
 ## Modelos
 
@@ -25,4 +25,4 @@ Guarda los pesos en `modelos/`, que Git ignora. El adaptador comprueba la suma a
 
 ## Equipo de las cifras de desarrollo
 
-Portátil Windows con Intel de 14.ª generación y RTX 5070 Laptop de 8 GB. Los seguidores clásicos corren en CPU y SAM 2.1 en la GPU, con precisión mixta `bfloat16`. Versiones y memoria: ver el JSON de evidencia. Todas las latencias se midieron con otros trabajos usando la GPU o la CPU del mismo portátil: sirven de orden de magnitud. Se repetirán con el equipo libre.
+Portátil Windows con Intel de 14.ª generación y RTX 5070 Laptop de 8 GB. Los seguidores clásicos corren en CPU y SAM 2.1 en la GPU, con precisión mixta `bfloat16`. Versiones y memoria: ver el JSON de evidencia. Las latencias de desarrollo se midieron con el equipo ocupado. En el estudio, la GPU estaba libre al empezar y el mismo proceso renderizaba las escenas: ver la [discusión](discusion.md). Ninguna conclusión depende de ellas.
