@@ -1,0 +1,18 @@
+{
+ "fecha": "2026-11-30T19:17:17+01:00",
+ "huellas": {
+  "config/estudio.toml": "cc4658ed2aee10ae5df6e4a2d3b362f74fb9566fa7bb0e744c92cb9b1e1318d3",
+  "docs/protocolo.md": "45d4d9372c869950cac325bc3349a2eda81f72d4763bfba306f23d565f5b9258",
+  "requirements.txt": "f723b6b1a886eaf2228090921ceecb21618e076bbd67630e3e5a92d06de9b3ba",
+  "requirements-sam2.txt": "d10f34934347e56280aaa5ec47868630d1354f53b33fc50fe168168873be9a29",
+  "seguimiento/__init__.py": "778d38c5b46371e8d6abcc5589b703666082e51784c0c30d7e06de5bf022dc64",
+  "seguimiento/config.py": "9b3bb4bbd4664b14fca3c313b49bf8c13a46b2fb9dd2a87c56d01a629e46b593",
+  "seguimiento/escena.py": "0073333d228d6c986eacd6f3cb5b4023a416cb57c3d068ab1625a32ee8a07e7c",
+  "seguimiento/estudio.py": "7ce1c442e8a0ec4ced99d5ea6fc98c33369737cd6588a664f303dcbde87aa60f",
+  "seguimiento/evaluacion.py": "0e61eefee9d72b7a02380a0cc0dfb71a369d58ac7cebfd4496ea6476cf4bdefd",
+  "seguimiento/guion.py": "24bab8ef5367f81091bd791b0bf1427eebd56f784db6cee99d34a5c09c314d07",
+  "seguimiento/metricas.py": "90ee47100c0572a09a07bfc94a4bd145c52f8f621ac617b55d252bd98245f2da",
+  "seguimiento/seguidor_sam2.py": "5a5d0c53c5f2c54c5df89b81878759142ed5044b5cd2ae84c29e877481a49b0c",
+  "seguimiento/seguidores.py": "15bab2de22053109dded86d45ef6348cf3b17c96d19c6d2c5c24470e39749c02"
+ }
+}

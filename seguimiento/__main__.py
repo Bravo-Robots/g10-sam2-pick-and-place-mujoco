@@ -3,9 +3,10 @@
 Órdenes:
     evaluar   compara los seguidores en las secuencias de desarrollo y guarda un JSON
     grabar    escribe vídeo y mosaico de una secuencia
+    congelar  anota las huellas del protocolo y del código antes del estudio
+    estudio   ejecuta las semillas confirmatorias; exige las huellas intactas
 
-Las semillas confirmatorias no se pueden pedir desde aquí mientras el protocolo sea
-un borrador.
+Solo ``estudio`` usa las semillas confirmatorias.
 """
 
 import argparse
@@ -41,8 +42,10 @@ def _argumentos(argv: list[str] | None) -> argparse.Namespace:
     grabar.add_argument("--condicion", choices=CONDICIONES, default="oclusion")
     grabar.add_argument("--indice", type=int, default=0, help="posición dentro de las semillas de desarrollo")
     grabar.add_argument("--salida", type=Path, default=SALIDAS)
+    ordenes.add_parser("congelar", help="anota las huellas antes del estudio")
+    ordenes.add_parser("estudio", help="estudio confirmatorio, reanudable")
     args = parser.parse_args(argv)
-    if args.fotogramas is not None and args.fotogramas < 2:
+    if getattr(args, "fotogramas", None) is not None and args.fotogramas < 2:
         parser.error("--fotogramas debe ser 2 o más")
     return args
 
@@ -66,7 +69,27 @@ def main(argv: list[str] | None = None) -> int:
     config = cargar()
     disponibles = semillas(config)
 
-    if args.orden == "evaluar":
+    if args.orden in ("congelar", "estudio"):
+        from . import estudio
+
+        try:
+            if args.orden == "congelar":
+                print(estudio.congelar(RAIZ))
+                return 0
+            inicio = time.perf_counter()
+            informe = estudio.ejecutar(
+                config,
+                RAIZ,
+                progreso=lambda m: print(f"[{time.perf_counter() - inicio:7.1f} s] {m}", flush=True),
+            )
+        except estudio.ProtocoloError as error:
+            print(error, file=sys.stderr)
+            return 2
+        print(_tabla(informe["resumen"]))
+        for nombre, valor in informe["veredictos"].items():
+            print(f"{nombre}: {'sin datos' if valor is None else 'apoyada' if valor else 'NO apoyada'}")
+        print(f"Datos en {RAIZ / estudio.RESULTADOS}")
+    elif args.orden == "evaluar":
         from .evaluacion import ejecutar
 
         total = len(disponibles) if args.secuencias is None else args.secuencias
