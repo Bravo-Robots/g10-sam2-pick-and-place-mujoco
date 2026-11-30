@@ -1,0 +1,4 @@
+# Versiones usadas en el portátil (mismas que G13).
+mujoco==3.5.0
+numpy==2.2.6
+opencv-python-headless==4.12.0.88
