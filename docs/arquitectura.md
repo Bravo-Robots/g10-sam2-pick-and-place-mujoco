@@ -23,6 +23,7 @@ flowchart LR
 | `evaluacion` | Recorre las secuencias y agrega | Sí |
 | `media` | Material visual | Sí |
 | `estudio` | Congelado por huellas y ejecución confirmatoria reanudable | Sí |
+| `figuras` | Dibuja los resultados guardados; necesita Matplotlib | No |
 | `__main__` | Órdenes `evaluar`, `grabar`, `congelar` y `estudio` | Según la orden |
 
 ## Interfaz de un seguidor

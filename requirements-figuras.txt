@@ -1,0 +1,3 @@
+# Solo para dibujar figuras a partir de los datos guardados.
+-r requirements.txt
+matplotlib==3.10.7

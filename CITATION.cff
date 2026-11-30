@@ -11,8 +11,8 @@ authors:
 abstract: >-
   Banco de pruebas simulado en MuJoCo, con máscaras verdaderas, para comparar el
   seguimiento de un objeto señalado una sola vez entre referencias clásicas y
-  SAM 2.1 alimentado fotograma a fotograma. Contiene cifras de desarrollo; el
-  estudio confirmatorio está pendiente.
+  SAM 2.1 alimentado fotograma a fotograma, con un estudio de 330 secuencias
+  cuyo protocolo se congeló antes de medir.
 keywords:
   - visión artificial
   - segmentación de vídeo
