@@ -1,0 +1,19 @@
+# Dependencias de SAM 2.1, aparte para que las referencias clásicas y la integración
+# continua funcionen sin PyTorch. Probado en Windows 11 con Python 3.11 y CUDA 12.8.
+#
+# Instalación en dos pasos, desde la raíz del repositorio (PowerShell):
+#   pip install -r requirements-dev.txt -r requirements-sam2.txt
+#   $env:SAM2_BUILD_CUDA = "0"
+#   pip install --no-build-isolation --no-deps "sam-2 @ git+https://github.com/facebookresearch/sam2@2b90b9f5ceec907a1c18123530e92e794ad901a4"
+#
+# SAM2_BUILD_CUDA=0 omite una extensión opcional de posprocesado que este proyecto no usa.
+# --no-build-isolation evita descargar otra copia de PyTorch para construir el paquete.
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128
+hydra-core==1.3.8
+iopath==0.1.10
+omegaconf==2.3.1
+pillow==13.0.0
+setuptools==81.0.0
+tqdm==4.70.1

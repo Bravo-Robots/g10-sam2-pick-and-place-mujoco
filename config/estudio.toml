@@ -1,0 +1,56 @@
+# Parámetros del estudio de seguimiento (G10).
+# Estado: BORRADOR. Se congela, junto con docs/protocolo.md, antes de generar
+# ninguna secuencia con semillas confirmatorias.
+
+[imagen]
+ancho = 640
+alto = 480
+
+[secuencia]
+fotogramas = 120
+# Fotogramas por segundo del guion de movimiento; fija las velocidades, no el tiempo de cómputo.
+fps = 30
+
+[semillas]
+# Los dos bloques no pueden solaparse: tests/test_escena.py lo comprueba.
+desarrollo = 91_000_000
+confirmatorio = 21_000_000
+
+[diseno]
+secuencias_desarrollo = 4
+secuencias_confirmatorio = 30
+
+[metricas]
+# Área visible, en píxeles, por debajo de la cual el objetivo se considera ausente.
+area_minima = 60
+# IoU por debajo del cual un fotograma con objetivo visible cuenta como pérdida.
+iou_perdida = 0.1
+# IoU que debe alcanzarse tras una ausencia para dar el objetivo por recuperado.
+iou_recuperado = 0.5
+
+[estadistica]
+remuestreos = 10_000
+confianza = 0.95
+
+# Niveles de las condiciones difíciles. Fijados el 30/11/2026 antes de ejecutar SAM 2 en ellas;
+# no se cambian en función de sus resultados.
+[dificultad]
+# degradada: la cámara integra varios instantes durante la exposición y el sensor añade ruido.
+submuestras = 9
+exposicion = 1.0                 # fracción del intervalo entre fotogramas
+ruido_sigma = 10.0               # desviación del ruido, en niveles de gris (0–255)
+# pequeno: factor sobre el tamaño del objetivo.
+escala_pequeno = 0.35
+# cruce: el objetivo y un gemelo intercambian sus posiciones pasando uno delante del otro.
+cruce_semirrecorrido = 0.12      # m a cada lado del centro
+cruce_separacion = 0.09          # m entre sus trayectorias, en profundidad
+# oculto: una pantalla tapa el objetivo por completo y este se desplaza mientras no se ve.
+oculto_desplazamiento = 0.14     # m
+
+[sam2]
+# Nombre de la configuración dentro del paquete SAM 2 y pesos, relativos a la raíz del repositorio.
+configuracion = "configs/sam2.1/sam2.1_hiera_t.yaml"
+pesos = "modelos/sam2.1_hiera_tiny.pt"
+# Calculado al descargar el fichero oficial el 30/11/2026.
+sha256 = "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69"
+dispositivo = "cuda"
