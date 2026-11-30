@@ -1,0 +1,5212 @@
+{
+ "version": "0.1.0",
+ "equipo": {
+  "sistema": "Windows-10-10.0.26200-SP0",
+  "procesador": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "python": "3.11.15",
+  "numpy": "2.2.6",
+  "opencv": "4.12.0",
+  "mujoco": "3.5.0"
+ },
+ "config": {
+  "imagen": {
+   "ancho": 640,
+   "alto": 480
+  },
+  "secuencia": {
+   "fotogramas": 120,
+   "fps": 30
+  },
+  "semillas": {
+   "desarrollo": 91000000,
+   "confirmatorio": 21000000
+  },
+  "diseno": {
+   "secuencias_desarrollo": 4,
+   "secuencias_confirmatorio": 30
+  },
+  "metricas": {
+   "area_minima": 60,
+   "iou_perdida": 0.1,
+   "iou_recuperado": 0.5
+  },
+  "estadistica": {
+   "remuestreos": 10000,
+   "confianza": 0.95
+  },
+  "dificultad": {
+   "submuestras": 9,
+   "exposicion": 1.0,
+   "ruido_sigma": 10.0,
+   "escala_pequeno": 0.35,
+   "cruce_semirrecorrido": 0.12,
+   "cruce_separacion": 0.09,
+   "oculto_desplazamiento": 0.14
+  },
+  "sam2": {
+   "configuracion": "configs/sam2.1/sam2.1_hiera_t.yaml",
+   "pesos": "modelos/sam2.1_hiera_tiny.pt",
+   "sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+   "dispositivo": "cuda"
+  }
+ },
+ "modelos": {
+  "sam2": {
+   "torch": "2.11.0+cu128",
+   "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "memoria_maxima_mib": 663
+  }
+ },
+ "fotogramas_por_secuencia": 120,
+ "secuencias": [
+  {
+   "semilla": 91000000,
+   "condicion": "estable",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.8366381427951318,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.8366381427951318,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.07639999967068434,
+     "latencia_ms_p95": 0.10881998750846833
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.8634806221253136,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.8634806221253136,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 1.6542999946977943,
+     "latencia_ms_p95": 1.9969899993157012
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.8366381427951318,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.8366381427951318,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 3.2959999807644635,
+     "latencia_ms_p95": 10.393449984258039
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.9909266313529687,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.9909266313529687,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 145.32139999209903,
+     "latencia_ms_p95": 164.23352002166212
+    }
+   }
+  },
+  {
+   "semilla": 91000001,
+   "condicion": "estable",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.78843414757698,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.78843414757698,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.07300000288523734,
+     "latencia_ms_p95": 0.11366999242454767
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.8351338031014122,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.8351338031014122,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 1.7715000140015036,
+     "latencia_ms_p95": 2.2093000006861985
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.78843414757698,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.78843414757698,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 10.432399983983487,
+     "latencia_ms_p95": 14.33978000713978
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.9839887577202721,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.9839887577202721,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 155.81850000307895,
+     "latencia_ms_p95": 173.43997999269047
+    }
+   }
+  },
+  {
+   "semilla": 91000002,
+   "condicion": "estable",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.8709932455855295,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.8709932455855295,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.05520001286640763,
+     "latencia_ms_p95": 0.10415000724606216
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.5369275866285282,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.5369275866285282,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 1.6266999882645905,
+     "latencia_ms_p95": 1.8590399995446205
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.8788943861615727,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.8788943861615727,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 9.591000009095296,
+     "latencia_ms_p95": 11.086690000956876
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.9867012447904335,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.9867012447904335,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 146.81850001215935,
+     "latencia_ms_p95": 166.21245001151692
+    }
+   }
+  },
+  {
+   "semilla": 91000003,
+   "condicion": "estable",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.8268348823171204,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.8268348823171204,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.049299997044727206,
+     "latencia_ms_p95": 0.10112998425029218
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.8357259139541854,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.8357259139541854,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 1.6005999932531267,
+     "latencia_ms_p95": 1.864720004959963
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.8268348823171204,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.8268348823171204,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 3.7948999961372465,
+     "latencia_ms_p95": 10.730719999992289
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.990950115081698,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.990950115081698,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 150.48830001614988,
+     "latencia_ms_p95": 172.38780998741277
+    }
+   }
+  },
+  {
+   "semilla": 91000000,
+   "condicion": "movimiento",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.21830064403596203,
+     "tasa_perdida": 0.453781512605042,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.21830064403596203,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.06009999196976423,
+     "latencia_ms_p95": 0.09691000450402495
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.8563278495235513,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.8563278495235513,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 1.6385999915655702,
+     "latencia_ms_p95": 1.8427000148221848
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.8663867027343858,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.8663867027343858,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 3.3931999932974577,
+     "latencia_ms_p95": 10.367260008933952
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.9906762056279251,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.9906762056279251,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 146.3917999935802,
+     "latencia_ms_p95": 169.16453999874648
+    }
+   }
+  },
+  {
+   "semilla": 91000001,
+   "condicion": "movimiento",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.27421290158796935,
+     "tasa_perdida": 0.5882352941176471,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.27421290158796935,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.05780000356025994,
+     "latencia_ms_p95": 0.098809995688498
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.8199295954702991,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.8199295954702991,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 1.6011999978218228,
+     "latencia_ms_p95": 1.7861399916000662
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.8501711653391889,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.8501711653391889,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 3.095499996561557,
+     "latencia_ms_p95": 9.590400019078515
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.9854646846232674,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.9854646846232674,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 145.1117999968119,
+     "latencia_ms_p95": 165.213740002946
+    }
+   }
+  },
+  {
+   "semilla": 91000002,
+   "condicion": "movimiento",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.26857401757247296,
+     "tasa_perdida": 0.4789915966386555,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.26857401757247296,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.05980001878924668,
+     "latencia_ms_p95": 0.096620008116588
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.4726700324854496,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.4726700324854496,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 1.5649999841116369,
+     "latencia_ms_p95": 1.792859996203333
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.8427715013311159,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.8427715013311159,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 8.974399999715388,
+     "latencia_ms_p95": 10.352560007595455
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.9864006410959495,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.9864006410959495,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 142.2413999971468,
+     "latencia_ms_p95": 156.42354999727104
+    }
+   }
+  },
+  {
+   "semilla": 91000003,
+   "condicion": "movimiento",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.2860044518543231,
+     "tasa_perdida": 0.5630252100840336,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.2860044518543231,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.05780000356025994,
+     "latencia_ms_p95": 0.10536998743191361
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.8326740642390084,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.8326740642390084,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 1.5645000094082206,
+     "latencia_ms_p95": 1.7392800160450859
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.8207145888631471,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.8207145888631471,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 3.7752999924123287,
+     "latencia_ms_p95": 9.86455001111608
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.9856451122523834,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.9856451122523834,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 143.77019999665208,
+     "latencia_ms_p95": 164.6164500241866
+    }
+   }
+  },
+  {
+   "semilla": 91000000,
+   "condicion": "oclusion",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 94,
+     "ausentes": 25,
+     "iou_visible": 0.32109324944802714,
+     "tasa_perdida": 0.5212765957446809,
+     "falsa_presencia": 1.0,
+     "iou_con_ausencias": 0.2536366844379374,
+     "ausencias_recuperables": 1,
+     "recuperacion": 0.0,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.07029998232610524,
+     "latencia_ms_p95": 0.0924400024814531
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 94,
+     "ausentes": 25,
+     "iou_visible": 0.8171697410486682,
+     "tasa_perdida": 0.031914893617021274,
+     "falsa_presencia": 0.0,
+     "iou_con_ausencias": 0.8555794593157547,
+     "ausencias_recuperables": 1,
+     "recuperacion": 1.0,
+     "fotogramas_hasta_recuperar": 2.0,
+     "latencia_ms_mediana": 1.6216000076383352,
+     "latencia_ms_p95": 2.2827099979622285
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 94,
+     "ausentes": 25,
+     "iou_visible": 0.40548692661199526,
+     "tasa_perdida": 0.5319148936170213,
+     "falsa_presencia": 0.0,
+     "iou_con_ausencias": 0.5303846311052737,
+     "ausencias_recuperables": 1,
+     "recuperacion": 0.0,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.14170000213198364,
+     "latencia_ms_p95": 9.34075002442114
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 94,
+     "ausentes": 25,
+     "iou_visible": 0.9827664107554205,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": 0.0,
+     "iou_con_ausencias": 0.986386912697559,
+     "ausencias_recuperables": 1,
+     "recuperacion": 1.0,
+     "fotogramas_hasta_recuperar": 0.0,
+     "latencia_ms_mediana": 143.71509998454712,
+     "latencia_ms_p95": 167.69427002000157
+    }
+   }
+  },
+  {
+   "semilla": 91000001,
+   "condicion": "oclusion",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 87,
+     "ausentes": 32,
+     "iou_visible": 0.34050159332766067,
+     "tasa_perdida": 0.5057471264367817,
+     "falsa_presencia": 1.0,
+     "iou_con_ausencias": 0.2489381396597183,
+     "ausencias_recuperables": 1,
+     "recuperacion": 0.0,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.06799999391660094,
+     "latencia_ms_p95": 0.09531999821774662
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 87,
+     "ausentes": 32,
+     "iou_visible": 0.8228785063493116,
+     "tasa_perdida": 0.011494252873563218,
+     "falsa_presencia": 0.0,
+     "iou_con_ausencias": 0.8705078155663036,
+     "ausencias_recuperables": 1,
+     "recuperacion": 1.0,
+     "fotogramas_hasta_recuperar": 1.0,
+     "latencia_ms_mediana": 1.6110999858938158,
+     "latencia_ms_p95": 2.232479996746406
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 87,
+     "ausentes": 32,
+     "iou_visible": 0.3877474603566914,
+     "tasa_perdida": 0.5057471264367817,
+     "falsa_presencia": 1.0,
+     "iou_con_ausencias": 0.28347923572295924,
+     "ausencias_recuperables": 1,
+     "recuperacion": 0.0,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 9.129300015047193,
+     "latencia_ms_p95": 10.513490013545379
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 87,
+     "ausentes": 32,
+     "iou_visible": 0.9808397879868082,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": 0.03125,
+     "iou_con_ausencias": 0.9775887525617841,
+     "ausencias_recuperables": 1,
+     "recuperacion": 1.0,
+     "fotogramas_hasta_recuperar": 0.0,
+     "latencia_ms_mediana": 143.71760000358336,
+     "latencia_ms_p95": 163.4744800045155
+    }
+   }
+  },
+  {
+   "semilla": 91000002,
+   "condicion": "oclusion",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 93,
+     "ausentes": 26,
+     "iou_visible": 0.3725616303878184,
+     "tasa_perdida": 0.5161290322580645,
+     "falsa_presencia": 1.0,
+     "iou_con_ausencias": 0.291161610303085,
+     "ausencias_recuperables": 1,
+     "recuperacion": 0.0,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.06150000263005495,
+     "latencia_ms_p95": 0.10636999504640697
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 93,
+     "ausentes": 26,
+     "iou_visible": 0.531808286212086,
+     "tasa_perdida": 0.06451612903225806,
+     "falsa_presencia": 0.0,
+     "iou_con_ausencias": 0.634102274098521,
+     "ausencias_recuperables": 1,
+     "recuperacion": 1.0,
+     "fotogramas_hasta_recuperar": 9.0,
+     "latencia_ms_mediana": 1.62240001372993,
+     "latencia_ms_p95": 2.276050002546981
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 93,
+     "ausentes": 26,
+     "iou_visible": 0.39189069469854804,
+     "tasa_perdida": 0.5806451612903226,
+     "falsa_presencia": 0.0,
+     "iou_con_ausencias": 0.5247549126635711,
+     "ausencias_recuperables": 1,
+     "recuperacion": 0.0,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.13950001448392868,
+     "latencia_ms_p95": 9.89318999054376
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 93,
+     "ausentes": 26,
+     "iou_visible": 0.982017369703934,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": 0.07692307692307693,
+     "iou_con_ausencias": 0.9691396250627384,
+     "ausencias_recuperables": 1,
+     "recuperacion": 1.0,
+     "fotogramas_hasta_recuperar": 0.0,
+     "latencia_ms_mediana": 144.60079997661524,
+     "latencia_ms_p95": 157.43031000893097
+    }
+   }
+  },
+  {
+   "semilla": 91000003,
+   "condicion": "oclusion",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 87,
+     "ausentes": 32,
+     "iou_visible": 0.33361310478410017,
+     "tasa_perdida": 0.5057471264367817,
+     "falsa_presencia": 1.0,
+     "iou_con_ausencias": 0.24390201778333376,
+     "ausencias_recuperables": 1,
+     "recuperacion": 0.0,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.04709998029284179,
+     "latencia_ms_p95": 0.09786998853087424
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 87,
+     "ausentes": 32,
+     "iou_visible": 0.8258759002807922,
+     "tasa_perdida": 0.011494252873563218,
+     "falsa_presencia": 0.0,
+     "iou_con_ausencias": 0.872699187600243,
+     "ausencias_recuperables": 1,
+     "recuperacion": 1.0,
+     "fotogramas_hasta_recuperar": 1.0,
+     "latencia_ms_mediana": 1.6873000131454319,
+     "latencia_ms_p95": 2.4168300122255455
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 87,
+     "ausentes": 32,
+     "iou_visible": 0.42947592519446587,
+     "tasa_perdida": 0.5287356321839081,
+     "falsa_presencia": 0.0,
+     "iou_con_ausencias": 0.5828941637976346,
+     "ausencias_recuperables": 1,
+     "recuperacion": 0.0,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.148899998748675,
+     "latencia_ms_p95": 10.657309999805873
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 87,
+     "ausentes": 32,
+     "iou_visible": 0.9830102888996133,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": 0.0,
+     "iou_con_ausencias": 0.9875789507081206,
+     "ausencias_recuperables": 1,
+     "recuperacion": 1.0,
+     "fotogramas_hasta_recuperar": 0.0,
+     "latencia_ms_mediana": 149.14399999543093,
+     "latencia_ms_p95": 166.47814999741968
+    }
+   }
+  },
+  {
+   "semilla": 91000000,
+   "condicion": "salida",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 88,
+     "ausentes": 31,
+     "iou_visible": 0.2828461537102813,
+     "tasa_perdida": 0.625,
+     "falsa_presencia": 1.0,
+     "iou_con_ausencias": 0.2091635422395358,
+     "ausencias_recuperables": 1,
+     "recuperacion": 0.0,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.04270000499673188,
+     "latencia_ms_p95": 0.05711999838240445
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 88,
+     "ausentes": 31,
+     "iou_visible": 0.7466924370285614,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": 0.0,
+     "iou_con_ausencias": 0.8126801215001125,
+     "ausencias_recuperables": 1,
+     "recuperacion": 1.0,
+     "fotogramas_hasta_recuperar": 0.0,
+     "latencia_ms_mediana": 1.7112999921664596,
+     "latencia_ms_p95": 2.419139997800812
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 88,
+     "ausentes": 31,
+     "iou_visible": 0.44256407777466544,
+     "tasa_perdida": 0.5113636363636364,
+     "falsa_presencia": 0.0,
+     "iou_con_ausencias": 0.5877784776821056,
+     "ausencias_recuperables": 1,
+     "recuperacion": 0.0,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.14910000027157366,
+     "latencia_ms_p95": 9.743430011440067
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 88,
+     "ausentes": 31,
+     "iou_visible": 0.9897552101722639,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": 0.0,
+     "iou_con_ausencias": 0.9924240209677245,
+     "ausencias_recuperables": 1,
+     "recuperacion": 1.0,
+     "fotogramas_hasta_recuperar": 0.0,
+     "latencia_ms_mediana": 147.85829998436384,
+     "latencia_ms_p95": 166.37893001898192
+    }
+   }
+  },
+  {
+   "semilla": 91000001,
+   "condicion": "salida",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 89,
+     "ausentes": 30,
+     "iou_visible": 0.2808580576435575,
+     "tasa_perdida": 0.6292134831460674,
+     "falsa_presencia": 1.0,
+     "iou_con_ausencias": 0.21005350529644212,
+     "ausencias_recuperables": 1,
+     "recuperacion": 0.0,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.042400002712383866,
+     "latencia_ms_p95": 0.052819994743913405
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 89,
+     "ausentes": 30,
+     "iou_visible": 0.8139419147564345,
+     "tasa_perdida": 0.011235955056179775,
+     "falsa_presencia": 0.0,
+     "iou_con_ausencias": 0.8608473143976694,
+     "ausencias_recuperables": 1,
+     "recuperacion": 1.0,
+     "fotogramas_hasta_recuperar": 1.0,
+     "latencia_ms_mediana": 1.654199993936345,
+     "latencia_ms_p95": 2.3462499928427856
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 89,
+     "ausentes": 30,
+     "iou_visible": 0.40163629015929503,
+     "tasa_perdida": 0.5056179775280899,
+     "falsa_presencia": 0.0,
+     "iou_con_ausencias": 0.5524842842367836,
+     "ausencias_recuperables": 1,
+     "recuperacion": 0.0,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.1592000189702958,
+     "latencia_ms_p95": 10.116800011019222
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 89,
+     "ausentes": 30,
+     "iou_visible": 0.9851712675257839,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": 0.0,
+     "iou_con_ausencias": 0.9889096034436536,
+     "ausencias_recuperables": 1,
+     "recuperacion": 1.0,
+     "fotogramas_hasta_recuperar": 0.0,
+     "latencia_ms_mediana": 148.1525999843143,
+     "latencia_ms_p95": 173.50834001554176
+    }
+   }
+  },
+  {
+   "semilla": 91000002,
+   "condicion": "salida",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 88,
+     "ausentes": 31,
+     "iou_visible": 0.32273555414978444,
+     "tasa_perdida": 0.6136363636363636,
+     "falsa_presencia": 1.0,
+     "iou_con_ausencias": 0.23866158626202544,
+     "ausencias_recuperables": 1,
+     "recuperacion": 0.0,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.039700011257082224,
+     "latencia_ms_p95": 0.05301999626681208
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 88,
+     "ausentes": 31,
+     "iou_visible": 0.5318504996913593,
+     "tasa_perdida": 0.011363636363636364,
+     "falsa_presencia": 0.0,
+     "iou_con_ausencias": 0.6538054115364673,
+     "ausencias_recuperables": 1,
+     "recuperacion": 1.0,
+     "fotogramas_hasta_recuperar": 1.0,
+     "latencia_ms_mediana": 1.6414000128861517,
+     "latencia_ms_p95": 2.2138800064567477
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 88,
+     "ausentes": 31,
+     "iou_visible": 0.4458930808350314,
+     "tasa_perdida": 0.5227272727272727,
+     "falsa_presencia": 0.0,
+     "iou_con_ausencias": 0.5902402614578383,
+     "ausencias_recuperables": 1,
+     "recuperacion": 0.0,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.14269998064264655,
+     "latencia_ms_p95": 9.849169998778962
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 88,
+     "ausentes": 31,
+     "iou_visible": 0.9870752567187427,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": 0.0,
+     "iou_con_ausencias": 0.9904422066491543,
+     "ausencias_recuperables": 1,
+     "recuperacion": 1.0,
+     "fotogramas_hasta_recuperar": 0.0,
+     "latencia_ms_mediana": 145.54460000363179,
+     "latencia_ms_p95": 167.46980998141225
+    }
+   }
+  },
+  {
+   "semilla": 91000003,
+   "condicion": "salida",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 90,
+     "ausentes": 29,
+     "iou_visible": 0.2785471689602153,
+     "tasa_perdida": 0.6444444444444445,
+     "falsa_presencia": 1.0,
+     "iou_con_ausencias": 0.21066592610436452,
+     "ausencias_recuperables": 1,
+     "recuperacion": 0.0,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.0405999890062958,
+     "latencia_ms_p95": 0.0503999792272225
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 90,
+     "ausentes": 29,
+     "iou_visible": 0.8297391912506036,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": 0.0,
+     "iou_con_ausencias": 0.871231321113902,
+     "ausencias_recuperables": 1,
+     "recuperacion": 1.0,
+     "fotogramas_hasta_recuperar": 0.0,
+     "latencia_ms_mediana": 1.646700024139136,
+     "latencia_ms_p95": 2.284479988156818
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 90,
+     "ausentes": 29,
+     "iou_visible": 0.43912645721883575,
+     "tasa_perdida": 0.5222222222222223,
+     "falsa_presencia": 0.0,
+     "iou_con_ausencias": 0.5758099256276911,
+     "ausencias_recuperables": 1,
+     "recuperacion": 0.0,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.14910000027157366,
+     "latencia_ms_p95": 9.55651002295781
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 90,
+     "ausentes": 29,
+     "iou_visible": 0.9863684349200379,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": 0.0,
+     "iou_con_ausencias": 0.9896904129647346,
+     "ausencias_recuperables": 1,
+     "recuperacion": 1.0,
+     "fotogramas_hasta_recuperar": 0.0,
+     "latencia_ms_mediana": 146.57279997481965,
+     "latencia_ms_p95": 169.46590002044104
+    }
+   }
+  },
+  {
+   "semilla": 91000000,
+   "condicion": "distractores",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.8204955824316671,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.8204955824316671,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.04909999552182853,
+     "latencia_ms_p95": 0.06238000933080911
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.6925630201728689,
+     "tasa_perdida": 0.008403361344537815,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.6925630201728689,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 1.7071999900508672,
+     "latencia_ms_p95": 1.90700001840014
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.7560006545919182,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.7560006545919182,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 9.672699990915135,
+     "latencia_ms_p95": 12.251759998616762
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.9898798555000183,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.9898798555000183,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 160.39080001064576,
+     "latencia_ms_p95": 175.14665001945104
+    }
+   }
+  },
+  {
+   "semilla": 91000001,
+   "condicion": "distractores",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.7731250354461875,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.7731250354461875,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.05420000525191426,
+     "latencia_ms_p95": 0.0669199856929481
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.7496669225956669,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.7496669225956669,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 1.6784000035841018,
+     "latencia_ms_p95": 1.9475800014333797
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.5854569725523615,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.5854569725523615,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 9.198300016578287,
+     "latencia_ms_p95": 11.214489987469278
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.9862420129675666,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.9862420129675666,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 160.99649999523535,
+     "latencia_ms_p95": 180.22532000322826
+    }
+   }
+  },
+  {
+   "semilla": 91000002,
+   "condicion": "distractores",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.859076612344047,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.859076612344047,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.0475000124424696,
+     "latencia_ms_p95": 0.05832997849211097
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.4815279551890002,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.4815279551890002,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 1.6083999944385141,
+     "latencia_ms_p95": 1.8883200100390238
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.8094764898526032,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.8094764898526032,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 9.136200009379536,
+     "latencia_ms_p95": 10.088100004941225
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.9880571724462069,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.9880571724462069,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 157.28240000316873,
+     "latencia_ms_p95": 175.08475999056827
+    }
+   }
+  },
+  {
+   "semilla": 91000003,
+   "condicion": "distractores",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.804480029644305,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.804480029644305,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.04630000330507755,
+     "latencia_ms_p95": 0.06243000680115074
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.4725033833981367,
+     "tasa_perdida": 0.25210084033613445,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.4725033833981367,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 1.6197999939322472,
+     "latencia_ms_p95": 1.872129988623783
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.578788488549119,
+     "tasa_perdida": 0.17647058823529413,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.578788488549119,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 9.004699997603893,
+     "latencia_ms_p95": 11.128230014583094
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.9896969958823969,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.9896969958823969,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 157.90829999605194,
+     "latencia_ms_p95": 171.45529999688733
+    }
+   }
+  },
+  {
+   "semilla": 91000000,
+   "condicion": "luz",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.8366381427951318,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.8366381427951318,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.04449998959898949,
+     "latencia_ms_p95": 0.055720016825944185
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.7351719944394118,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.7351719944394118,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 1.6189000161830336,
+     "latencia_ms_p95": 1.8152999953599647
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.8366381427951318,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.8366381427951318,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 3.0827999871689826,
+     "latencia_ms_p95": 9.74258998176083
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.9904352624925666,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.9904352624925666,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 155.0907999917399,
+     "latencia_ms_p95": 169.72771000291687
+    }
+   }
+  },
+  {
+   "semilla": 91000001,
+   "condicion": "luz",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.78843414757698,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.78843414757698,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.04809998790733516,
+     "latencia_ms_p95": 0.05478000966832041
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.7769386976832892,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.7769386976832892,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 1.5522000030614436,
+     "latencia_ms_p95": 1.7797900072764605
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.78843414757698,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.78843414757698,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 8.424900006502867,
+     "latencia_ms_p95": 9.740450003300793
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.9852356449028917,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.9852356449028917,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 151.74889998161234,
+     "latencia_ms_p95": 167.82626999774948
+    }
+   }
+  },
+  {
+   "semilla": 91000002,
+   "condicion": "luz",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.8709932455855295,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.8709932455855295,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.04779998562298715,
+     "latencia_ms_p95": 0.05221999017521739
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.4301358675546682,
+     "tasa_perdida": 0.05042016806722689,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.4301358675546682,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 1.5642000071238726,
+     "latencia_ms_p95": 1.9557900028303261
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.6802914147542933,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.6802914147542933,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 9.50300000840798,
+     "latencia_ms_p95": 10.754010023083538
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.9861696515645273,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.9861696515645273,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 159.2283999780193,
+     "latencia_ms_p95": 171.5601699979743
+    }
+   }
+  },
+  {
+   "semilla": 91000003,
+   "condicion": "luz",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.8268348823171204,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.8268348823171204,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.036500015994533896,
+     "latencia_ms_p95": 0.047549986629746854
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.8356295008722423,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.8356295008722423,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 1.5444000018760562,
+     "latencia_ms_p95": 1.6857799957506359
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.8268348823171204,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.8268348823171204,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 3.292000008514151,
+     "latencia_ms_p95": 10.493120006867684
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.9887476291831436,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.9887476291831436,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 151.31680000922643,
+     "latencia_ms_p95": 169.65834001020994
+    }
+   }
+  },
+  {
+   "semilla": 91000000,
+   "condicion": "degradada",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.21830064403596203,
+     "tasa_perdida": 0.453781512605042,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.21830064403596203,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.053099996875971556,
+     "latencia_ms_p95": 0.06058999570086597
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.3728233324399489,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.3728233324399489,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 1.6024999786168337,
+     "latencia_ms_p95": 1.7548900039400905
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.87755290651178,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.87755290651178,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 3.308699990157038,
+     "latencia_ms_p95": 3.834810006082989
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.9770533250160683,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.9770533250160683,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 134.04649999574758,
+     "latencia_ms_p95": 155.91767999285366
+    }
+   }
+  },
+  {
+   "semilla": 91000001,
+   "condicion": "degradada",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.27421290158796935,
+     "tasa_perdida": 0.5882352941176471,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.27421290158796935,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.055899989092722535,
+     "latencia_ms_p95": 0.07006000669207424
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.32832711747830734,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.32832711747830734,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 1.6497999895364046,
+     "latencia_ms_p95": 2.030299996840767
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.8869404190382464,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.8869404190382464,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 3.341300005558878,
+     "latencia_ms_p95": 4.133609993732533
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.9590471310694471,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.9590471310694471,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 141.03389999945648,
+     "latencia_ms_p95": 171.1806700011948
+    }
+   }
+  },
+  {
+   "semilla": 91000002,
+   "condicion": "degradada",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.26857401757247296,
+     "tasa_perdida": 0.4789915966386555,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.26857401757247296,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.05339999916031957,
+     "latencia_ms_p95": 0.06957000587135552
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.3190430151317975,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.3190430151317975,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 1.5958000149112195,
+     "latencia_ms_p95": 1.8438800150761379
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.883036734306754,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.883036734306754,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 3.2402999931946397,
+     "latencia_ms_p95": 4.202539991820231
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.9718061086667101,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.9718061086667101,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 140.91039999038912,
+     "latencia_ms_p95": 164.83519000175875
+    }
+   }
+  },
+  {
+   "semilla": 91000003,
+   "condicion": "degradada",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.2860044518543231,
+     "tasa_perdida": 0.5630252100840336,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.2860044518543231,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.05390000296756625,
+     "latencia_ms_p95": 0.06084999768063425
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.492897713153357,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.492897713153357,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 1.604399993084371,
+     "latencia_ms_p95": 1.829309985623695
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.8661713356613912,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.8661713356613912,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 3.315400012070313,
+     "latencia_ms_p95": 4.259350005304441
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.9706928100718264,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.9706928100718264,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 138.3108000154607,
+     "latencia_ms_p95": 143.4361100109527
+    }
+   }
+  },
+  {
+   "semilla": 91000000,
+   "condicion": "pequeno",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.06407042545507928,
+     "tasa_perdida": 0.8487394957983193,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.06407042545507928,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.046699977247044444,
+     "latencia_ms_p95": 0.053910003043711185
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.8055929594630964,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.8055929594630964,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 1.5928999928291887,
+     "latencia_ms_p95": 1.8655799940461293
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.7407658825022178,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.7407658825022178,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 9.778100007679313,
+     "latencia_ms_p95": 11.051779985427856
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.9258982661430036,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.9258982661430036,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 134.26439999602735,
+     "latencia_ms_p95": 147.80316000396851
+    }
+   }
+  },
+  {
+   "semilla": 91000001,
+   "condicion": "pequeno",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.16938326507729476,
+     "tasa_perdida": 0.7142857142857143,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.16938326507729476,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.04429998807609081,
+     "latencia_ms_p95": 0.05258001910988241
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.7840317144524718,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.7840317144524718,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 1.5755000058561563,
+     "latencia_ms_p95": 1.7243900016183034
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.6263870058967484,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.6263870058967484,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 9.601400000974536,
+     "latencia_ms_p95": 10.403469987795688
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.9321446833443606,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.9321446833443606,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 135.8884999935981,
+     "latencia_ms_p95": 160.885399999097
+    }
+   }
+  },
+  {
+   "semilla": 91000002,
+   "condicion": "pequeno",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.10339388963552945,
+     "tasa_perdida": 0.7226890756302521,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.10339388963552945,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.04449998959898949,
+     "latencia_ms_p95": 0.05279999750200659
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.4322393206080895,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.4322393206080895,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 1.573500019731,
+     "latencia_ms_p95": 1.7502600094303487
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.6295989332243578,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.6295989332243578,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 9.40530002117157,
+     "latencia_ms_p95": 10.213709986419417
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.9310606237649763,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.9310606237649763,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 154.75639997748658,
+     "latencia_ms_p95": 160.82583999377675
+    }
+   }
+  },
+  {
+   "semilla": 91000003,
+   "condicion": "pequeno",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.16914933997442044,
+     "tasa_perdida": 0.6890756302521008,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.16914933997442044,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.04549999721348286,
+     "latencia_ms_p95": 0.056899996707215905
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.7682943474684705,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.7682943474684705,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 1.5558999730274081,
+     "latencia_ms_p95": 1.729569997405633
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.792502650011396,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.792502650011396,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 9.762500005308539,
+     "latencia_ms_p95": 11.086330001126043
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.9254755529950587,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.9254755529950587,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 129.74649999523535,
+     "latencia_ms_p95": 136.15253000461962
+    }
+   }
+  },
+  {
+   "semilla": 91000000,
+   "condicion": "camuflaje",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.21830064403596203,
+     "tasa_perdida": 0.453781512605042,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.21830064403596203,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.04570002784021199,
+     "latencia_ms_p95": 0.05252001865301281
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.018391365562531167,
+     "tasa_perdida": 1.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.018391365562531167,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 2.3529000172857195,
+     "latencia_ms_p95": 2.9798000090522683
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.8672870912273654,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.8672870912273654,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 3.612000000430271,
+     "latencia_ms_p95": 4.09634000970982
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.9683043068431294,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.9683043068431294,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 124.56729999394156,
+     "latencia_ms_p95": 136.23297999438364
+    }
+   }
+  },
+  {
+   "semilla": 91000001,
+   "condicion": "camuflaje",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.27421290158796935,
+     "tasa_perdida": 0.5882352941176471,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.27421290158796935,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.04579999949783087,
+     "latencia_ms_p95": 0.05996999097988009
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.014137829445288342,
+     "tasa_perdida": 0.9915966386554622,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.014137829445288342,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 2.1850999910384417,
+     "latencia_ms_p95": 2.914540021447464
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.9170495951846652,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.9170495951846652,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 3.491900017252192,
+     "latencia_ms_p95": 4.272749993833713
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.975045304664868,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.975045304664868,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 128.6602999898605,
+     "latencia_ms_p95": 136.25637000077404
+    }
+   }
+  },
+  {
+   "semilla": 91000002,
+   "condicion": "camuflaje",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.26857401757247296,
+     "tasa_perdida": 0.4789915966386555,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.26857401757247296,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.04840001929551363,
+     "latencia_ms_p95": 0.06501000025309622
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.027352824906095575,
+     "tasa_perdida": 0.9831932773109243,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.027352824906095575,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 2.315899997483939,
+     "latencia_ms_p95": 2.7711499948054543
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.8926245353732816,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.8926245353732816,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 4.112499998882413,
+     "latencia_ms_p95": 5.658570016385054
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.9652121086633105,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.9652121086633105,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 136.80570002179593,
+     "latencia_ms_p95": 146.2695999769494
+    }
+   }
+  },
+  {
+   "semilla": 91000003,
+   "condicion": "camuflaje",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.2860044518543231,
+     "tasa_perdida": 0.5630252100840336,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.2860044518543231,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.05129998316988349,
+     "latencia_ms_p95": 0.06243000971153378
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.010974700468698518,
+     "tasa_perdida": 1.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.010974700468698518,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 2.4452999932691455,
+     "latencia_ms_p95": 3.081200015731156
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.8140249958033315,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.8140249958033315,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 3.989100019680336,
+     "latencia_ms_p95": 5.608169993502086
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.9517209437259925,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.9517209437259925,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 137.31489999918267,
+     "latencia_ms_p95": 145.988939984818
+    }
+   }
+  },
+  {
+   "semilla": 91000000,
+   "condicion": "cruce",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.2981427195602161,
+     "tasa_perdida": 0.5378151260504201,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.2981427195602161,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.05339999916031957,
+     "latencia_ms_p95": 0.07659999828319995
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.41845799365367986,
+     "tasa_perdida": 0.42857142857142855,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.41845799365367986,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 1.8650999991223216,
+     "latencia_ms_p95": 2.1470600011525676
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.401274885755576,
+     "tasa_perdida": 0.33613445378151263,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.401274885755576,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 3.7660000089090317,
+     "latencia_ms_p95": 5.452809980488375
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.9886958610836506,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.9886958610836506,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 131.02539998362772,
+     "latencia_ms_p95": 146.16660999599844
+    }
+   }
+  },
+  {
+   "semilla": 91000001,
+   "condicion": "cruce",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.2613195581109834,
+     "tasa_perdida": 0.6638655462184874,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.2613195581109834,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.05229999078437686,
+     "latencia_ms_p95": 0.06712001340929419
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.7892122928691578,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.7892122928691578,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 1.7359000048600137,
+     "latencia_ms_p95": 2.2284799953922625
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.4680413835412239,
+     "tasa_perdida": 0.2689075630252101,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.4680413835412239,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 4.281600005924702,
+     "latencia_ms_p95": 12.659380008699372
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.9853199993846535,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.9853199993846535,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 126.44130000262521,
+     "latencia_ms_p95": 142.03463000012562
+    }
+   }
+  },
+  {
+   "semilla": 91000002,
+   "condicion": "cruce",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.3074736581593164,
+     "tasa_perdida": 0.5630252100840336,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.3074736581593164,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.05299999611452222,
+     "latencia_ms_p95": 0.06645001121796668
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.3476767637574661,
+     "tasa_perdida": 0.453781512605042,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.3476767637574661,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 1.715099991997704,
+     "latencia_ms_p95": 2.010789993801154
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.656525158015616,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.656525158015616,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 10.11060000746511,
+     "latencia_ms_p95": 11.19287999754306
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.9881380079782183,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.9881380079782183,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 135.22870000451803,
+     "latencia_ms_p95": 142.5873100059107
+    }
+   }
+  },
+  {
+   "semilla": 91000003,
+   "condicion": "cruce",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.30236211311069405,
+     "tasa_perdida": 0.6218487394957983,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.30236211311069405,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.05060000694356859,
+     "latencia_ms_p95": 0.06687001150567085
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.4091139020152816,
+     "tasa_perdida": 0.453781512605042,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.4091139020152816,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 1.7066000145860016,
+     "latencia_ms_p95": 2.1030699950642884
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.6503020048373522,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.6503020048373522,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 10.053200006950647,
+     "latencia_ms_p95": 13.239749983767979
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 119,
+     "ausentes": 0,
+     "iou_visible": 0.9896108167512399,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": null,
+     "iou_con_ausencias": 0.9896108167512399,
+     "ausencias_recuperables": 0,
+     "recuperacion": null,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 144.25899999332614,
+     "latencia_ms_p95": 158.64387000037823
+    }
+   }
+  },
+  {
+   "semilla": 91000000,
+   "condicion": "oculto",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 59,
+     "ausentes": 60,
+     "iou_visible": 0.3965162303519159,
+     "tasa_perdida": 0.4915254237288136,
+     "falsa_presencia": 1.0,
+     "iou_con_ausencias": 0.1965920805946474,
+     "ausencias_recuperables": 1,
+     "recuperacion": 0.0,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.042899977415800095,
+     "latencia_ms_p95": 0.05149001372046768
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 59,
+     "ausentes": 60,
+     "iou_visible": 0.8116424256559168,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": 0.0,
+     "iou_con_ausencias": 0.9066126312075555,
+     "ausencias_recuperables": 1,
+     "recuperacion": 1.0,
+     "fotogramas_hasta_recuperar": 0.0,
+     "latencia_ms_mediana": 1.975099992705509,
+     "latencia_ms_p95": 2.34541000390891
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 59,
+     "ausentes": 60,
+     "iou_visible": 0.4636008354402621,
+     "tasa_perdida": 0.5084745762711864,
+     "falsa_presencia": 0.0,
+     "iou_con_ausencias": 0.734054195722483,
+     "ausencias_recuperables": 1,
+     "recuperacion": 0.0,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.1281999866478145,
+     "latencia_ms_p95": 10.151549984584562
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 59,
+     "ausentes": 60,
+     "iou_visible": 0.9886696436337005,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": 0.0,
+     "iou_con_ausencias": 0.9943824283562044,
+     "ausencias_recuperables": 1,
+     "recuperacion": 1.0,
+     "fotogramas_hasta_recuperar": 0.0,
+     "latencia_ms_mediana": 123.04990002303384,
+     "latencia_ms_p95": 154.92767999239732
+    }
+   }
+  },
+  {
+   "semilla": 91000001,
+   "condicion": "oculto",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 58,
+     "ausentes": 61,
+     "iou_visible": 0.40666098583813015,
+     "tasa_perdida": 0.5,
+     "falsa_presencia": 1.0,
+     "iou_con_ausencias": 0.1982045141059794,
+     "ausencias_recuperables": 1,
+     "recuperacion": 0.0,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.04290000651963055,
+     "latencia_ms_p95": 0.054990008356980966
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 58,
+     "ausentes": 61,
+     "iou_visible": 0.8050013976008884,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": 0.0,
+     "iou_con_ausencias": 0.9049586643769035,
+     "ausencias_recuperables": 1,
+     "recuperacion": 1.0,
+     "fotogramas_hasta_recuperar": 0.0,
+     "latencia_ms_mediana": 1.9707000174093992,
+     "latencia_ms_p95": 2.349249998223968
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 58,
+     "ausentes": 61,
+     "iou_visible": 0.42334912019093984,
+     "tasa_perdida": 0.5,
+     "falsa_presencia": 0.0,
+     "iou_con_ausencias": 0.7189432686644918,
+     "ausencias_recuperables": 1,
+     "recuperacion": 0.0,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.13249999028630555,
+     "latencia_ms_p95": 10.05210000439547
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 58,
+     "ausentes": 61,
+     "iou_visible": 0.9849344378451197,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": 0.0,
+     "iou_con_ausencias": 0.992657120966529,
+     "ausencias_recuperables": 1,
+     "recuperacion": 1.0,
+     "fotogramas_hasta_recuperar": 0.0,
+     "latencia_ms_mediana": 116.8642999837175,
+     "latencia_ms_p95": 127.47750999114942
+    }
+   }
+  },
+  {
+   "semilla": 91000002,
+   "condicion": "oculto",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 59,
+     "ausentes": 60,
+     "iou_visible": 0.44153959724367764,
+     "tasa_perdida": 0.5084745762711864,
+     "falsa_presencia": 1.0,
+     "iou_con_ausencias": 0.21891459023005866,
+     "ausencias_recuperables": 1,
+     "recuperacion": 0.0,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.045900000259280205,
+     "latencia_ms_p95": 0.05641999305225909
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 59,
+     "ausentes": 60,
+     "iou_visible": 0.467504762944137,
+     "tasa_perdida": 0.01694915254237288,
+     "falsa_presencia": 0.0,
+     "iou_con_ausencias": 0.7359897564176815,
+     "ausencias_recuperables": 1,
+     "recuperacion": 0.0,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 2.0420000073499978,
+     "latencia_ms_p95": 2.410460019018501
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 59,
+     "ausentes": 60,
+     "iou_visible": 0.45056412007901586,
+     "tasa_perdida": 0.5254237288135594,
+     "falsa_presencia": 0.0,
+     "iou_con_ausencias": 0.7275906141568229,
+     "ausencias_recuperables": 1,
+     "recuperacion": 0.0,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.13920001219958067,
+     "latencia_ms_p95": 9.66966999694705
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 59,
+     "ausentes": 60,
+     "iou_visible": 0.986475626427948,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": 0.0,
+     "iou_con_ausencias": 0.9932946383130166,
+     "ausencias_recuperables": 1,
+     "recuperacion": 1.0,
+     "fotogramas_hasta_recuperar": 0.0,
+     "latencia_ms_mediana": 119.9503000243567,
+     "latencia_ms_p95": 128.55487998749595
+    }
+   }
+  },
+  {
+   "semilla": 91000003,
+   "condicion": "oculto",
+   "seguidores": {
+    "estatico": {
+     "fotogramas": 119,
+     "visibles": 59,
+     "ausentes": 60,
+     "iou_visible": 0.40369403452382524,
+     "tasa_perdida": 0.5084745762711864,
+     "falsa_presencia": 1.0,
+     "iou_con_ausencias": 0.2001508238395436,
+     "ausencias_recuperables": 1,
+     "recuperacion": 0.0,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.05029997555539012,
+     "latencia_ms_p95": 0.0610999995842576
+    },
+    "color": {
+     "fotogramas": 119,
+     "visibles": 59,
+     "ausentes": 60,
+     "iou_visible": 0.8030985629981106,
+     "tasa_perdida": 0.01694915254237288,
+     "falsa_presencia": 0.0,
+     "iou_con_ausencias": 0.9023765984612481,
+     "ausencias_recuperables": 1,
+     "recuperacion": 1.0,
+     "fotogramas_hasta_recuperar": 1.0,
+     "latencia_ms_mediana": 1.9810000085271895,
+     "latencia_ms_p95": 2.407330003916286
+    },
+    "flujo": {
+     "fotogramas": 119,
+     "visibles": 59,
+     "ausentes": 60,
+     "iou_visible": 0.46460523920261143,
+     "tasa_perdida": 0.5084745762711864,
+     "falsa_presencia": 0.0,
+     "iou_con_ausencias": 0.7345521774197821,
+     "ausencias_recuperables": 1,
+     "recuperacion": 0.0,
+     "fotogramas_hasta_recuperar": null,
+     "latencia_ms_mediana": 0.13970001600682735,
+     "latencia_ms_p95": 10.755089999292977
+    },
+    "sam2": {
+     "fotogramas": 119,
+     "visibles": 59,
+     "ausentes": 60,
+     "iou_visible": 0.9828227736196595,
+     "tasa_perdida": 0.0,
+     "falsa_presencia": 0.0,
+     "iou_con_ausencias": 0.9914835600299151,
+     "ausencias_recuperables": 1,
+     "recuperacion": 1.0,
+     "fotogramas_hasta_recuperar": 0.0,
+     "latencia_ms_mediana": 119.32099997648038,
+     "latencia_ms_p95": 127.03880999761168
+    }
+   }
+  }
+ ],
+ "resumen": {
+  "estable": {
+   "estatico": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.8307251045686905,
+     "ic": [
+      0.800485146381518,
+      0.8599536547684272
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.8307251045686905,
+     "ic": [
+      0.800485146381518,
+      0.8599536547684272
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "falsa_presencia": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "recuperacion": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 0.06347500311676413,
+     "ic": [
+      0.05225000495556742,
+      0.07470000127796084
+     ]
+    }
+   },
+   "color": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.7678169814523599,
+     "ic": [
+      0.6116271684599426,
+      0.8563939173693382
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.7678169814523599,
+     "ic": [
+      0.6116271684599426,
+      0.8563939173693382
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "falsa_presencia": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "recuperacion": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 1.6632749975542538,
+     "ic": [
+      1.6136499907588586,
+      1.7353000075672753
+     ]
+    }
+   },
+   "flujo": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.8327003897127013,
+     "ic": [
+      0.800485146381518,
+      0.8658795102004596
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.8327003897127013,
+     "ic": [
+      0.800485146381518,
+      0.8658795102004596
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "falsa_presencia": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "recuperacion": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 6.778574992495123,
+     "ic": [
+      3.545449988450855,
+      10.011699996539392
+     ]
+    }
+   },
+   "sam2": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.9881416872363431,
+     "ic": [
+      0.9853450012553527,
+      0.9909383732173334
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.9881416872363431,
+     "ic": [
+      0.9853450012553527,
+      0.9909383732173334
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "falsa_presencia": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "recuperacion": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 149.6116750058718,
+     "ic": [
+      146.0699500021292,
+      153.56850000534905
+     ]
+    }
+   }
+  },
+  "movimiento": {
+   "estatico": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.26177300376268187,
+     "ic": [
+      0.23227870842396386,
+      0.2816468432838606
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.26177300376268187,
+     "ic": [
+      0.23227870842396386,
+      0.2816468432838606
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.5210084033613446,
+     "ic": [
+      0.46638655462184875,
+      0.5756302521008404
+     ]
+    },
+    "falsa_presencia": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "recuperacion": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 0.0588750044698827,
+     "ic": [
+      0.05780000356025994,
+      0.059950005379505455
+     ]
+    }
+   },
+   "color": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.7454003854295771,
+     "ic": [
+      0.5626710404238393,
+      0.8472282860102383
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.7454003854295771,
+     "ic": [
+      0.5626710404238393,
+      0.8472282860102383
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "falsa_presencia": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "recuperacion": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 1.5923249957268126,
+     "ic": [
+      1.5647499967599288,
+      1.620199989702087
+     ]
+    }
+   },
+   "flujo": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.8450109895669595,
+     "ic": [
+      0.8280787329821575,
+      0.8604829023835683
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.8450109895669595,
+     "ic": [
+      0.8280787329821575,
+      0.8604829023835683
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "falsa_presencia": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "recuperacion": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 4.809599995496683,
+     "ic": [
+      3.2443499949295074,
+      7.579099998110905
+     ]
+    }
+   },
+   "sam2": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.9870466608998814,
+     "ic": [
+      0.9855548984378254,
+      0.9894184322840397
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.9870466608998814,
+     "ic": [
+      0.9855548984378254,
+      0.9894184322840397
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "falsa_presencia": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "recuperacion": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 144.37879999604775,
+     "ic": [
+      142.95899999706307,
+      145.75179999519605
+     ]
+    }
+   }
+  },
+  "oclusion": {
+   "estatico": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.3419423944869016,
+     "ic": [
+      0.3259453354179355,
+      0.36282449898688884
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.2594096130460186,
+     "ic": [
+      0.24633568444698467,
+      0.28060574264224336
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.5122249702190771,
+     "ic": [
+      0.5057471264367817,
+      0.5187028140013727
+     ]
+    },
+    "falsa_presencia": {
+     "n": 4,
+     "media": 1.0,
+     "ic": [
+      1.0,
+      1.0
+     ]
+    },
+    "recuperacion": {
+     "n": 4,
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 0.06172498979140073,
+     "ic": [
+      0.05232498369878158,
+      0.06914998812135309
+     ]
+    }
+   },
+   "color": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.7494331084727145,
+     "ic": [
+      0.6045758412463923,
+      0.8243772033150518
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.8082221841452055,
+     "ic": [
+      0.6932036594654667,
+      0.8716035015832734
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.029854882099101445,
+     "ic": [
+      0.011494252873563218,
+      0.05126065999258435
+     ]
+    },
+    "falsa_presencia": {
+     "n": 4,
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "recuperacion": {
+     "n": 4,
+     "media": 1.0,
+     "ic": [
+      1.0,
+      1.0
+     ]
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 4,
+     "media": 3.25,
+     "ic": [
+      1.0,
+      7.0
+     ]
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 1.6356000051018782,
+     "ic": [
+      1.6139249928528443,
+      1.6708750117686577
+     ]
+    }
+   },
+   "flujo": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.4036502517154251,
+     "ic": [
+      0.3898190775276197,
+      0.4200796175704864
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.48037823582235967,
+     "ic": [
+      0.34520558456853784,
+      0.5683593510141187
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.5367607033820084,
+     "ic": [
+      0.5122890682318415,
+      0.567667779013719
+     ]
+    },
+    "falsa_presencia": {
+     "n": 4,
+     "media": 0.25,
+     "ic": [
+      0.0,
+      0.75
+     ]
+    },
+    "recuperacion": {
+     "n": 4,
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 2.389850007602945,
+     "ic": [
+      0.14060000830795616,
+      6.88240001181839
+     ]
+    }
+   },
+   "sam2": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.9821584643364439,
+     "ic": [
+      0.9813214436789612,
+      0.9828883498275169
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.9801735602575506,
+     "ic": [
+      0.9733641888122613,
+      0.9869829317028398
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "falsa_presencia": {
+     "n": 4,
+     "media": 0.027043269230769232,
+     "ic": [
+      0.0,
+      0.057692307692307696
+     ]
+    },
+    "recuperacion": {
+     "n": 4,
+     "media": 1.0,
+     "ic": [
+      1.0,
+      1.0
+     ]
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 4,
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 145.29437499004416,
+     "ic": [
+      143.71634999406524,
+      147.78739999746904
+     ]
+    }
+   }
+  },
+  "salida": {
+   "estatico": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.29124673361595965,
+     "ic": [
+      0.27962191514773177,
+      0.3122661800232277
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.21713613997559197,
+     "ic": [
+      0.20953913820574296,
+      0.2315095660206296
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.6280735728067188,
+     "ic": [
+      0.6175306435137896,
+      0.6395833333333334
+     ]
+    },
+    "falsa_presencia": {
+     "n": 4,
+     "media": 1.0,
+     "ic": [
+      1.0,
+      1.0
+     ]
+    },
+    "recuperacion": {
+     "n": 4,
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 0.04135000199312344,
+     "ic": [
+      0.04015000013168901,
+      0.04255000385455787
+     ]
+    }
+   },
+   "color": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.7305560106817397,
+     "ic": [
+      0.6023733534576281,
+      0.8218405530035191
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.7996410421370378,
+     "ic": [
+      0.7055658872517678,
+      0.8660393177557857
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.005649897854954035,
+     "ic": [
+      0.0,
+      0.011299795709908071
+     ]
+    },
+    "falsa_presencia": {
+     "n": 4,
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "recuperacion": {
+     "n": 4,
+     "media": 1.0,
+     "ic": [
+      1.0,
+      1.0
+     ]
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 4,
+     "media": 0.5,
+     "ic": [
+      0.0,
+      1.0
+     ]
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 1.663400005782023,
+     "ic": [
+      1.6440500185126439,
+      1.6951500001596287
+     ]
+    }
+   },
+   "flujo": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.4323049764969569,
+     "ic": [
+      0.4118682370631377,
+      0.4442285793048484
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.5765782372511046,
+     "ic": [
+      0.5613078325981141,
+      0.5890093695699719
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.5154827772103053,
+     "ic": [
+      0.5084908069458631,
+      0.5224747474747475
+     ]
+    },
+    "falsa_presencia": {
+     "n": 4,
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "recuperacion": {
+     "n": 4,
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 0.15002500003902242,
+     "ic": [
+      0.14429998554987833,
+      0.15667501429561526
+     ]
+    }
+   },
+   "sam2": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.9870925423342071,
+     "ic": [
+      0.9856472648240235,
+      0.9889085163592073
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.9903665610063168,
+     "ic": [
+      0.9892927542450287,
+      0.9917406189669771
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "falsa_presencia": {
+     "n": 4,
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "recuperacion": {
+     "n": 4,
+     "media": 1.0,
+     "ic": [
+      1.0,
+      1.0
+     ]
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 4,
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 147.0320749867824,
+     "ic": [
+      146.05869998922572,
+      148.00544998433907
+     ]
+    }
+   }
+  },
+  "distractores": {
+   "estatico": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.8142943149665517,
+     "ic": [
+      0.7849676721925574,
+      0.8454274666691115
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.8142943149665517,
+     "ic": [
+      0.7849676721925574,
+      0.8454274666691115
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "falsa_presencia": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "recuperacion": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 0.049275004130322486,
+     "ic": [
+      0.046900007873773575,
+      0.052525007049553096
+     ]
+    }
+   },
+   "color": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.5990653203389182,
+     "ic": [
+      0.4770156692935684,
+      0.7211149713842679
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.5990653203389182,
+     "ic": [
+      0.4770156692935684,
+      0.7211149713842679
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.06512605042016807,
+     "ic": [
+      0.0,
+      0.18907563025210083
+     ]
+    },
+    "falsa_presencia": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "recuperacion": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 1.6534499955014326,
+     "ic": [
+      1.6140999941853806,
+      1.6927999968174845
+     ]
+    }
+   },
+   "flujo": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.6824306513865004,
+     "ic": [
+      0.5821227305507403,
+      0.7827385722222607
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.6824306513865004,
+     "ic": [
+      0.5821227305507403,
+      0.7827385722222607
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.04411764705882353,
+     "ic": [
+      0.0,
+      0.1323529411764706
+     ]
+    },
+    "falsa_presencia": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "recuperacion": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 9.252975003619213,
+     "ic": [
+      9.053100002347492,
+      9.538574995531235
+     ]
+    }
+   },
+   "sam2": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.9884690091990472,
+     "ic": [
+      0.9871057586962741,
+      0.9897884256912077
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.9884690091990472,
+     "ic": [
+      0.9871057586962741,
+      0.9897884256912077
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "falsa_presencia": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "recuperacion": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 159.14450000127545,
+     "ic": [
+      157.59534999961033,
+      160.69365000294056
+     ]
+    }
+   }
+  },
+  "luz": {
+   "estatico": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.8307251045686905,
+     "ic": [
+      0.800485146381518,
+      0.8599536547684272
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.8307251045686905,
+     "ic": [
+      0.800485146381518,
+      0.8599536547684272
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "falsa_presencia": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "recuperacion": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 0.044224994780961424,
+     "ic": [
+      0.03932500840164721,
+      0.04794998676516116
+     ]
+    }
+   },
+   "color": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.6944690151374029,
+     "ic": [
+      0.5168365750868235,
+      0.8105151242640347
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.6944690151374029,
+     "ic": [
+      0.5168365750868235,
+      0.8105151242640347
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.012605042016806723,
+     "ic": [
+      0.0,
+      0.03781512605042017
+     ]
+    },
+    "falsa_presencia": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "recuperacion": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 1.5699250070611015,
+     "ic": [
+      1.5483000024687499,
+      1.602225012902636
+     ]
+    }
+   },
+   "flujo": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.7830496468608814,
+     "ic": [
+      0.7169272816450001,
+      0.8317365125561261
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.7830496468608814,
+     "ic": [
+      0.7169272816450001,
+      0.8317365125561261
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "falsa_presencia": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "recuperacion": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 6.075675002648495,
+     "ic": [
+      3.187399997841567,
+      8.963950007455423
+     ]
+    }
+   },
+   "sam2": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.9876470470357823,
+     "ic": [
+      0.9857026482337095,
+      0.9895914458378552
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.9876470470357823,
+     "ic": [
+      0.9857026482337095,
+      0.9895914458378552
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "falsa_presencia": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "recuperacion": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 154.3462249901495,
+     "ic": [
+      151.53284999541938,
+      157.35852497891756
+     ]
+    }
+   }
+  },
+  "degradada": {
+   "estatico": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.26177300376268187,
+     "ic": [
+      0.23227870842396386,
+      0.2816468432838606
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.26177300376268187,
+     "ic": [
+      0.23227870842396386,
+      0.2816468432838606
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.5210084033613446,
+     "ic": [
+      0.46638655462184875,
+      0.5756302521008404
+     ]
+    },
+    "falsa_presencia": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "recuperacion": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 0.05407499702414498,
+     "ic": [
+      0.05324999801814556,
+      0.05527499160962179
+     ]
+    }
+   },
+   "color": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.37827279455085266,
+     "ic": [
+      0.32368506630505245,
+      0.45175506423459455
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.37827279455085266,
+     "ic": [
+      0.32368506630505245,
+      0.45175506423459455
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "falsa_presencia": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "recuperacion": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 1.6131249940372072,
+     "ic": [
+      1.5979500094545074,
+      1.6379749868065119
+     ]
+    }
+   },
+   "flujo": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.8784253488795429,
+     "ic": [
+      0.8703876853227318,
+      0.8849885766725002
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.8784253488795429,
+     "ic": [
+      0.8703876853227318,
+      0.8849885766725002
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "falsa_presencia": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "recuperacion": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 3.3014250002452172,
+     "ic": [
+      3.259074997913558,
+      3.333150001708418
+     ]
+    }
+   },
+   "sam2": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.969649843706013,
+     "ic": [
+      0.9622368754687627,
+      0.9754631962800079
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.969649843706013,
+     "ic": [
+      0.9622368754687627,
+      0.9754631962800079
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "falsa_presencia": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "recuperacion": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 138.57540000026347,
+     "ic": [
+      135.76247499440797,
+      140.9721499949228
+     ]
+    }
+   }
+  },
+  "pequeno": {
+   "estatico": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.126499230035581,
+     "ic": [
+      0.08373215754530436,
+      0.16926630252585761
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.126499230035581,
+     "ic": [
+      0.08373215754530436,
+      0.16926630252585761
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.7436974789915967,
+     "ic": [
+      0.6974789915966386,
+      0.8151260504201681
+     ]
+    },
+    "falsa_presencia": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "recuperacion": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 0.0452499880339019,
+     "ic": [
+      0.04439998883754015,
+      0.046149980335030705
+     ]
+    }
+   },
+   "color": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.6975395854980321,
+     "ic": [
+      0.5201874190691851,
+      0.7962683064644399
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.6975395854980321,
+     "ic": [
+      0.5201874190691851,
+      0.7962683064644399
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "falsa_presencia": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "recuperacion": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 1.5744499978609383,
+     "ic": [
+      1.5607999812345952,
+      1.5880499995546415
+     ]
+    }
+   },
+   "flujo": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.6973136179086801,
+     "ic": [
+      0.6279929695605531,
+      0.7666342662568069
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.6973136179086801,
+     "ic": [
+      0.6279929695605531,
+      0.7666342662568069
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "falsa_presencia": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "recuperacion": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 9.63682500878349,
+     "ic": [
+      9.494600017205812,
+      9.770300006493926
+     ]
+    }
+   },
+   "sam2": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.9286447815618498,
+     "ic": [
+      0.9256869095690312,
+      0.9316026535546684
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.9286447815618498,
+     "ic": [
+      0.9256869095690312,
+      0.9316026535546684
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "falsa_presencia": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "recuperacion": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 138.66394999058684,
+     "ic": [
+      131.28199999482604,
+      149.63339998212177
+     ]
+    }
+   }
+  },
+  "camuflaje": {
+   "estatico": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.26177300376268187,
+     "ic": [
+      0.23227870842396386,
+      0.2816468432838606
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.26177300376268187,
+     "ic": [
+      0.23227870842396386,
+      0.2816468432838606
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.5210084033613446,
+     "ic": [
+      0.46638655462184875,
+      0.5756302521008404
+     ]
+    },
+    "falsa_presencia": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "recuperacion": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 0.047800007450859994,
+     "ic": [
+      0.04575001366902143,
+      0.049924987251870334
+     ]
+    }
+   },
+   "color": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.017714180095653398,
+     "ic": [
+      0.01255626495699343,
+      0.024049076040893767
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.017714180095653398,
+     "ic": [
+      0.01255626495699343,
+      0.024049076040893767
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.9936974789915967,
+     "ic": [
+      0.9873949579831932,
+      1.0
+     ]
+    },
+    "falsa_presencia": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "recuperacion": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 2.3247999997693114,
+     "ic": [
+      2.227049997600261,
+      2.412949994322844
+     ]
+    }
+   },
+   "flujo": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.872746554397161,
+     "ic": [
+      0.8336748806958191,
+      0.9048370652789735
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.872746554397161,
+     "ic": [
+      0.8336748806958191,
+      0.9048370652789735
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "falsa_presencia": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "recuperacion": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 3.801375009061303,
+     "ic": [
+      3.5519500088412315,
+      4.0508000092813745
+     ]
+    }
+   },
+   "sam2": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.9650706659743251,
+     "ic": [
+      0.9558667845052766,
+      0.9725870056644788
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.9650706659743251,
+     "ic": [
+      0.9558667845052766,
+      0.9725870056644788
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "falsa_presencia": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "recuperacion": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 131.83705000119517,
+     "ic": [
+      126.61379999190103,
+      137.0603000104893
+     ]
+    }
+   }
+  },
+  "cruce": {
+   "estatico": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.2923245122353025,
+     "ic": [
+      0.27158019686091106,
+      0.3051409235095413
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.2923245122353025,
+     "ic": [
+      0.27158019686091106,
+      0.3051409235095413
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.5966386554621849,
+     "ic": [
+      0.5504201680672269,
+      0.6428571428571428
+     ]
+    },
+    "falsa_presencia": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "recuperacion": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 0.05232499825069681,
+     "ic": [
+      0.051200004236306995,
+      0.05319999763742089
+     ]
+    }
+   },
+   "color": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.49111523807389634,
+     "ic": [
+      0.3653720712315195,
+      0.6941876951556888
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.49111523807389634,
+     "ic": [
+      0.3653720712315195,
+      0.6941876951556888
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.33403361344537813,
+     "ic": [
+      0.1134453781512605,
+      0.453781512605042
+     ]
+    },
+    "falsa_presencia": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "recuperacion": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 1.7556750026415102,
+     "ic": [
+      1.7108500032918528,
+      1.8275999973411672
+     ]
+    }
+   },
+   "flujo": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.544035858037442,
+     "ic": [
+      0.4346581346483999,
+      0.6534135814264841
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.544035858037442,
+     "ic": [
+      0.4346581346483999,
+      0.6534135814264841
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.1512605042016807,
+     "ic": [
+      0.0,
+      0.3025210084033614
+     ]
+    },
+    "falsa_presencia": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "recuperacion": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 7.052850007312372,
+     "ic": [
+      4.023800007416867,
+      10.081900007207878
+     ]
+    }
+   },
+   "sam2": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.9879411712994406,
+     "ic": [
+      0.9861639648094027,
+      0.9892426145579845
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.9879411712994406,
+     "ic": [
+      0.9861639648094027,
+      0.9892426145579845
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "falsa_presencia": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "recuperacion": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 134.23859999602428,
+     "ic": [
+      128.63815000309842,
+      140.95059999090154
+     ]
+    }
+   }
+  },
+  "oculto": {
+   "estatico": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.4121027119893873,
+     "ic": [
+      0.39905241922346946,
+      0.43207820656371454
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.20346550219255727,
+     "ic": [
+      0.1973982973503134,
+      0.21373707119903884
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.5021186440677966,
+     "ic": [
+      0.4957627118644068,
+      0.5084745762711864
+     ]
+    },
+    "falsa_presencia": {
+     "n": 4,
+     "media": 1.0,
+     "ic": [
+      1.0,
+      1.0
+     ]
+    },
+    "recuperacion": {
+     "n": 4,
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 0.04549998993752524,
+     "ic": [
+      0.04289999196771532,
+      0.04844998329645023
+     ]
+    }
+   },
+   "color": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.7218117872997633,
+     "ic": [
+      0.5518789216083249,
+      0.8095064599914652
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.8624844126158471,
+     "ic": [
+      0.778231983407487,
+      0.9057856477922295
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.00847457627118644,
+     "ic": [
+      0.0,
+      0.01694915254237288
+     ]
+    },
+    "falsa_presencia": {
+     "n": 4,
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "recuperacion": {
+     "n": 4,
+     "media": 0.75,
+     "ic": [
+      0.25,
+      1.0
+     ]
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 3,
+     "media": 0.3333333333333333,
+     "ic": [
+      0.0,
+      1.0
+     ]
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 1.9922000064980239,
+     "ic": [
+      1.972900005057454,
+      2.0252750036888756
+     ]
+    }
+   },
+   "flujo": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.4505298287282073,
+     "ic": [
+      0.4334120490032704,
+      0.46410303732143676
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.7287850639908948,
+     "ic": [
+      0.7227210004289896,
+      0.7343031865711325
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.510593220338983,
+     "ic": [
+      0.5021186440677966,
+      0.521186440677966
+     ]
+    },
+    "falsa_presencia": {
+     "n": 4,
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "recuperacion": {
+     "n": 4,
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 0,
+     "media": null,
+     "ic": null
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 0.13490000128513202,
+     "ic": [
+      0.13034998846706003,
+      0.139450014103204
+     ]
+    }
+   },
+   "sam2": {
+    "iou_visible": {
+     "n": 4,
+     "media": 0.9857256203816069,
+     "ic": [
+      0.9837359868217317,
+      0.9877358421865553
+     ]
+    },
+    "iou_con_ausencias": {
+     "n": 4,
+     "media": 0.9929544369164162,
+     "ic": [
+      0.9919363296006904,
+      0.9939511015087856
+     ]
+    },
+    "tasa_perdida": {
+     "n": 4,
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "falsa_presencia": {
+     "n": 4,
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "recuperacion": {
+     "n": 4,
+     "media": 1.0,
+     "ic": [
+      1.0,
+      1.0
+     ]
+    },
+    "fotogramas_hasta_recuperar": {
+     "n": 4,
+     "media": 0.0,
+     "ic": [
+      0.0,
+      0.0
+     ]
+    },
+    "latencia_ms_mediana": {
+     "n": 4,
+     "media": 119.7963750018971,
+     "ic": [
+      117.6357999938773,
+      122.11767501139548
+     ]
+    }
+   }
+  }
+ },
+ "bloque": "desarrollo",
+ "comparaciones": {
+  "frente_al_mejor": {
+   "estable": {
+    "mejor": "flujo",
+    "n": 4,
+    "media": 0.1554412975236418,
+    "ic": [
+     0.12188395216279002,
+     0.1852380797469282
+    ]
+   },
+   "movimiento": {
+    "mejor": "flujo",
+    "n": 4,
+    "media": 0.14203567133292194,
+    "ic": [
+     0.1291244121113629,
+     0.15752127236294686
+    ]
+   },
+   "oclusion": {
+    "mejor": "color",
+    "n": 4,
+    "media": 0.17195137611234493,
+    "ic": [
+     0.11098035005167906,
+     0.27999795400013244
+    ]
+   },
+   "salida": {
+    "mejor": "color",
+    "n": 4,
+    "media": 0.19072551886927896,
+    "ic": [
+     0.12326069044840843,
+     0.28449316859601126
+    ]
+   },
+   "distractores": {
+    "mejor": "estatico",
+    "n": 4,
+    "media": 0.17417469423249557,
+    "ic": [
+     0.14303966163614296,
+     0.20218380140812217
+    ]
+   },
+   "luz": {
+    "mejor": "estatico",
+    "n": 4,
+    "media": 0.15692194246709187,
+    "ic": [
+     0.12686049120075416,
+     0.18605040291879246
+    ]
+   },
+   "degradada": {
+    "mejor": "flujo",
+    "n": 4,
+    "media": 0.0912244948264701,
+    "ic": [
+     0.0789551386494726,
+     0.1020109464573618
+    ]
+   },
+   "pequeno": {
+    "mejor": "color",
+    "n": 4,
+    "media": 0.2311051960638178,
+    "ic": [
+     0.12952428139157748,
+     0.41114421959063735
+    ]
+   },
+   "camuflaje": {
+    "mejor": "flujo",
+    "n": 4,
+    "media": 0.09232411157716419,
+    "ic": [
+     0.0652916413851159,
+     0.12141885426450294
+    ]
+   },
+   "cruce": {
+    "mejor": "flujo",
+    "n": 4,
+    "media": 0.44390531326199856,
+    "ic": [
+     0.33546083093824497,
+     0.5523497955857521
+    ]
+   },
+   "oculto": {
+    "mejor": "color",
+    "n": 4,
+    "media": 0.13047002430056912,
+    "ic": [
+     0.08773412686913717,
+     0.21492111070866352
+    ]
+   }
+  },
+  "caida": {
+   "degradada": {
+    "referencia": "movimiento",
+    "n": 4,
+    "media": 0.017396817193868375,
+    "ic": [
+     0.01395523600403184,
+     0.02346179827267511
+    ]
+   },
+   "pequeno": {
+    "referencia": "movimiento",
+    "n": 4,
+    "media": 0.05840187933803154,
+    "ic": [
+     0.054330009304939975,
+     0.0624737493711231
+    ]
+   },
+   "camuflaje": {
+    "referencia": "movimiento",
+    "n": 4,
+    "media": 0.02197599492555624,
+    "ic": [
+     0.013407509664998457,
+     0.03074025950295292
+    ]
+   },
+   "cruce": {
+    "referencia": "estable",
+    "n": 4,
+    "media": 0.00020051593690248448,
+    "ic": [
+     -0.0013840024260831085,
+     0.0017850342998880775
+    ]
+   },
+   "oculto": {
+    "referencia": "oclusion",
+    "n": 4,
+    "media": -0.012780876658865736,
+    "ic": [
+     -0.020115138852369957,
+     -0.005950062490219954
+    ]
+   }
+  }
+ }
+}

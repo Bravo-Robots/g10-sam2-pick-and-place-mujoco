@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Si utilizas este software o sus resultados, cita esta versión del proyecto."
+title: "Seguimiento persistente del objeto objetivo en manipulación"
+type: software
+license: MIT
+repository-code: "https://github.com/david2526IA/sam2-robot-manipulation"
+version: 0.1.0
+authors:
+  - name: "david2526IA"
+    alias: "david2526IA"
+abstract: >-
+  Banco de pruebas simulado en MuJoCo, con máscaras verdaderas, para comparar el
+  seguimiento de un objeto señalado una sola vez entre referencias clásicas y
+  SAM 2.1 alimentado fotograma a fotograma. Contiene cifras de desarrollo; el
+  estudio confirmatorio está pendiente.
+keywords:
+  - visión artificial
+  - segmentación de vídeo
+  - SAM 2
+  - seguimiento de objetos
+  - MuJoCo
