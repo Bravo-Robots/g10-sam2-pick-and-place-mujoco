@@ -1,6 +1,6 @@
 # G10 · Recogida y depósito con SAM 2.1, SO-101 y OpenArm v2 en MuJoCo
 
-**Autor** · [David](https://github.com/david2526IA)
+**Autor** · [Bravo Robots](https://github.com/Bravo-Robots)
 
 Selecciona una pieza en la cámara y sigue el ciclo de recogida y depósito de dos brazos simulados en
 MuJoCo. La demo permite desplazar la pieza tras el clic, corregir la trayectoria antes del agarre y
