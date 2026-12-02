@@ -4,7 +4,7 @@ title: "G10: Manipulación visual con SAM 2.1, SO-101 y OpenArm v2"
 type: software
 license: MIT
 repository-code: "https://github.com/david2526IA/sam2-robot-manipulation"
-version: 0.3.0
+version: 0.3.1
 authors:
   - name: "david2526IA"
     alias: "david2526IA"

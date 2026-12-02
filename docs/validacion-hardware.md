@@ -1,9 +1,7 @@
 # Validación física del SO-101
 
-**Estado.** La comprobación de este equipo detectó la cámara Logitech C920. No había
-un adaptador serie del bus de servos visible en USB ni dispositivos `ttyACM` o
-`ttyUSB`. Quedan pendientes la conexión del brazo, la integración del control real y
-las mediciones físicas. La web actual mueve los brazos de MuJoCo.
+La entrega de G10 v0.3.1 se valida en MuJoCo. La calibración y el protocolo siguientes
+documentan cómo preparar una posible prueba física.
 
 1. Conecta y calibra el SO-101 seguidor siguiendo el procedimiento del fabricante
    y de LeRobot. Anota el puerto, las versiones, los límites articulares y la pose de

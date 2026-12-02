@@ -1,0 +1,49 @@
+robot,pieza,caso,modo,lado_mm,perturbacion_s,dx_mm,dy_mm,giro_deg,acercamiento_mm,ocluida,centro_preagarre_error_mm,fase_agarre,agarre_vecina,revisiones_s,recuperacion,revision,ultima_revision_ms,duracion_sim_s,fase_final,motivo,exito,elevacion_mm,error_deposito_mm,movimiento_otra_pieza_mm,contacto_ambos_dedos,apoyada,liberada
+SO-101,azul,28_tardio,revision_unica,28,0.4,-10,7,9,7,False,10.244,True,False,0.30,,sin_cambios,51.06,11.1,Estabilización,,False,5.85,114.02,0.35,True,True,True
+SO-101,azul,28_tardio,robusto,28,0.4,-10,7,9,7,False,0.394,True,False,0.30 0.50,,ajustada,70.24,11.1,Estabilización,,True,80.64,5.34,0.12,True,True,True
+SO-101,naranja,28_tardio,revision_unica,28,0.4,-10,7,9,7,False,11.468,True,False,0.30,,sin_cambios,50.77,11.1,Estabilización,,True,74.87,7.07,0.12,True,True,True
+SO-101,naranja,28_tardio,robusto,28,0.4,-10,7,9,7,False,1.053,True,False,0.30 0.50,,ajustada,53.62,11.1,Estabilización,,True,77.81,5.8,0.12,True,True,True
+SO-101,azul,28_oclusion_distintos,revision_unica,28,0.2,6,3,-7,4,True,,False,False,0.30,,rechazada,64.37,0.3,Aproximación,La pieza no se distingue con suficiente claridad. Vuelve a seleccionarla.,False,-0.11,90.05,0.12,False,True,True
+SO-101,azul,28_oclusion_distintos,robusto,28,0.2,6,3,-7,4,True,0.124,True,False,0.30 1.40 1.60,automatica,ajustada,69.51,12.2,Estabilización,,True,78.81,5.27,0.12,True,True,True
+SO-101,naranja,28_oclusion_distintos,revision_unica,28,0.2,6,3,-7,4,True,,False,False,0.30,,rechazada,66.53,0.3,Aproximación,La pieza no se distingue con suficiente claridad. Vuelve a seleccionarla.,False,-0.11,146.7,0.12,False,True,True
+SO-101,naranja,28_oclusion_distintos,robusto,28,0.2,6,3,-7,4,True,2.191,True,False,0.30 1.40 1.60,automatica,ajustada,74.73,12.2,Estabilización,,True,77.31,5.41,0.12,True,True,True
+SO-101,azul,29_temprano,revision_unica,29,0.2,7,-5,-10,5,False,0.769,True,False,0.30,,ajustada,57.63,11.1,Estabilización,,False,76.41,20.54,0.12,True,True,True
+SO-101,azul,29_temprano,robusto,29,0.2,7,-5,-10,5,False,0.95,True,False,0.30 0.50,,ajustada,63.98,11.1,Estabilización,,True,77.68,4.75,0.12,True,True,True
+SO-101,naranja,29_temprano,revision_unica,29,0.2,7,-5,-10,5,False,1.753,True,False,0.30,,ajustada,92.22,11.1,Estabilización,,False,75.25,61.28,0.12,True,True,True
+SO-101,naranja,29_temprano,robusto,29,0.2,7,-5,-10,5,False,1.828,True,False,0.30 0.50,,ajustada,94.01,11.1,Estabilización,,True,76.21,4.99,0.12,True,True,True
+SO-101,azul,31_tardio,revision_unica,31,0.4,10,-8,-9,7,False,12.82,True,False,0.30,,sin_cambios,62.53,11.1,Estabilización,,False,0.92,78.97,0.12,True,True,True
+SO-101,azul,31_tardio,robusto,31,0.4,10,-8,-9,7,False,1.637,True,False,0.30 0.50,,ajustada,68.9,11.1,Estabilización,,True,75.19,3.89,0.12,True,True,True
+SO-101,naranja,31_tardio,revision_unica,31,0.4,10,-8,-9,7,False,12.738,True,False,0.30,,sin_cambios,241.2,11.1,Estabilización,,False,1.11,121.88,9.34,True,True,True
+SO-101,naranja,31_tardio,robusto,31,0.4,10,-8,-9,7,False,1.3,True,False,0.30 0.50,,ajustada,417.47,11.1,Estabilización,,True,73.99,3.89,0.12,True,True,True
+SO-101,azul,32_temprano,revision_unica,32,0.2,-9,6,11,5,False,2.983,True,False,0.30,,ajustada,176.37,11.1,Estabilización,,True,78.24,3.43,0.12,True,True,True
+SO-101,azul,32_temprano,robusto,32,0.2,-9,6,11,5,False,2.621,True,False,0.30 0.50,,ajustada,113.33,11.1,Estabilización,,True,76.26,3.44,0.12,True,True,True
+SO-101,naranja,32_temprano,revision_unica,32,0.2,-9,6,11,5,False,3.118,True,False,0.30,,ajustada,93.85,11.1,Estabilización,,True,75.42,4.47,0.12,True,True,True
+SO-101,naranja,32_temprano,robusto,32,0.2,-9,6,11,5,False,2.883,True,False,0.30 0.50,,ajustada,103.72,11.1,Estabilización,,True,73.38,4.41,0.12,True,True,True
+SO-101,azul,32_oclusion_gemelos,revision_unica,32,0.2,-5,-4,7,4,True,,False,False,0.30,,rechazada,107.62,0.3,Aproximación,La pieza no se distingue con suficiente claridad. Vuelve a seleccionarla.,False,-0.11,90.43,0.12,False,True,True
+SO-101,azul,32_oclusion_gemelos,robusto,32,0.2,-5,-4,7,4,True,,False,False,0.30,requiere_clic,rechazada,97.61,1.1,Retirada de visión,Hay piezas de aspecto igual. Confirma la pieza con otro clic.,False,-0.11,90.43,0.12,False,True,True
+SO-101,naranja,32_oclusion_gemelos,revision_unica,32,0.2,-5,-4,7,4,True,,False,False,0.30,,rechazada,99.33,0.3,Aproximación,La pieza no se distingue con suficiente claridad. Vuelve a seleccionarla.,False,-0.11,142.44,0.12,False,True,True
+SO-101,naranja,32_oclusion_gemelos,robusto,32,0.2,-5,-4,7,4,True,,False,False,0.30,requiere_clic,rechazada,126.04,1.1,Retirada de visión,Hay piezas de aspecto igual. Confirma la pieza con otro clic.,False,-0.11,142.44,0.12,False,True,True
+OpenArm v2,azul,28_tardio,revision_unica,28,0.4,-10,7,9,7,False,11.539,True,False,0.30,,sin_cambios,82.09,11.1,Estabilización,,True,78.66,6.2,0.12,True,True,True
+OpenArm v2,azul,28_tardio,robusto,28,0.4,-10,7,9,7,False,0.12,True,False,0.30 0.50,,ajustada,92.65,11.1,Estabilización,,True,81.43,0.82,0.12,True,True,True
+OpenArm v2,naranja,28_tardio,revision_unica,28,0.4,-10,7,9,7,False,11.331,True,False,0.30,,sin_cambios,78.89,11.1,Estabilización,,True,78.63,5.39,0.12,True,True,True
+OpenArm v2,naranja,28_tardio,robusto,28,0.4,-10,7,9,7,False,0.544,True,False,0.30 0.50,,ajustada,99.36,11.1,Estabilización,,True,81.46,1.46,0.12,True,True,True
+OpenArm v2,azul,28_oclusion_distintos,revision_unica,28,0.2,6,3,-7,4,True,,False,False,0.30,,rechazada,62.74,0.3,Aproximación,La pieza no se distingue con suficiente claridad. Vuelve a seleccionarla.,False,-0.11,90.05,0.12,False,True,True
+OpenArm v2,azul,28_oclusion_distintos,robusto,28,0.2,6,3,-7,4,True,0.075,True,False,0.30 1.40 1.60,automatica,ajustada,101.06,12.2,Estabilización,,True,81.44,0.74,0.12,True,True,True
+OpenArm v2,naranja,28_oclusion_distintos,revision_unica,28,0.2,6,3,-7,4,True,,False,False,0.30,,rechazada,103.18,0.3,Aproximación,La pieza no se distingue con suficiente claridad. Vuelve a seleccionarla.,False,-0.11,146.7,0.12,False,True,True
+OpenArm v2,naranja,28_oclusion_distintos,robusto,28,0.2,6,3,-7,4,True,2.193,True,False,0.30 1.40 1.60,automatica,ajustada,106.58,12.2,Estabilización,,True,81.39,1.74,0.12,True,True,True
+OpenArm v2,azul,29_temprano,revision_unica,29,0.2,7,-5,-10,5,False,0.066,True,False,0.30,,ajustada,85.59,11.1,Estabilización,,True,79.41,0.68,0.12,True,True,True
+OpenArm v2,azul,29_temprano,robusto,29,0.2,7,-5,-10,5,False,0.066,True,False,0.30 0.50,,ajustada,147.35,11.1,Estabilización,,True,80.43,0.71,0.12,True,True,True
+OpenArm v2,naranja,29_temprano,revision_unica,29,0.2,7,-5,-10,5,False,0.312,True,False,0.30,,ajustada,413.68,11.1,Estabilización,,True,79.47,1.23,0.12,True,True,True
+OpenArm v2,naranja,29_temprano,robusto,29,0.2,7,-5,-10,5,False,0.312,True,False,0.30 0.50,,ajustada,232.06,11.1,Estabilización,,True,80.47,1.22,0.12,True,True,True
+OpenArm v2,azul,31_tardio,revision_unica,31,0.4,10,-8,-9,7,False,6.328,True,False,0.30,,sin_cambios,261.9,11.1,Estabilización,,True,79.06,2.99,0.12,True,True,True
+OpenArm v2,azul,31_tardio,robusto,31,0.4,10,-8,-9,7,False,0.137,True,False,0.30 0.50,,ajustada,65.5,11.1,Estabilización,,True,78.26,0.74,0.12,True,True,True
+OpenArm v2,naranja,31_tardio,revision_unica,31,0.4,10,-8,-9,7,False,11.839,True,False,0.30,,sin_cambios,78.06,11.1,Estabilización,,True,79.2,4.88,0.55,True,True,True
+OpenArm v2,naranja,31_tardio,robusto,31,0.4,10,-8,-9,7,False,0.25,True,False,0.30 0.50,,ajustada,90.15,11.1,Estabilización,,True,78.49,1.01,0.12,True,True,True
+OpenArm v2,azul,32_temprano,revision_unica,32,0.2,-9,6,11,5,False,0.139,True,False,0.30,,ajustada,78.9,11.1,Estabilización,,True,79.49,0.83,0.12,True,True,True
+OpenArm v2,azul,32_temprano,robusto,32,0.2,-9,6,11,5,False,0.139,True,False,0.30 0.50,,ajustada,79.4,11.1,Estabilización,,True,77.47,0.79,0.12,True,True,True
+OpenArm v2,naranja,32_temprano,revision_unica,32,0.2,-9,6,11,5,False,1.147,True,False,0.30,,ajustada,73.33,11.1,Estabilización,,True,79.45,1.45,0.12,True,True,True
+OpenArm v2,naranja,32_temprano,robusto,32,0.2,-9,6,11,5,False,1.16,True,False,0.30 0.50,,ajustada,114.58,11.1,Estabilización,,True,77.43,1.4,0.12,True,True,True
+OpenArm v2,azul,32_oclusion_gemelos,revision_unica,32,0.2,-5,-4,7,4,True,,False,False,0.30,,rechazada,73.52,0.3,Aproximación,La pieza no se distingue con suficiente claridad. Vuelve a seleccionarla.,False,-0.11,90.43,0.12,False,True,True
+OpenArm v2,azul,32_oclusion_gemelos,robusto,32,0.2,-5,-4,7,4,True,,False,False,0.30,requiere_clic,rechazada,88.91,1.1,Retirada de visión,Hay piezas de aspecto igual. Confirma la pieza con otro clic.,False,-0.11,90.43,0.12,False,True,True
+OpenArm v2,naranja,32_oclusion_gemelos,revision_unica,32,0.2,-5,-4,7,4,True,,False,False,0.30,,rechazada,104.81,0.3,Aproximación,La pieza no se distingue con suficiente claridad. Vuelve a seleccionarla.,False,-0.11,142.44,0.12,False,True,True
+OpenArm v2,naranja,32_oclusion_gemelos,robusto,32,0.2,-5,-4,7,4,True,,False,False,0.30,requiere_clic,rechazada,100.46,1.1,Retirada de visión,Hay piezas de aspecto igual. Confirma la pieza con otro clic.,False,-0.11,142.44,0.12,False,True,True

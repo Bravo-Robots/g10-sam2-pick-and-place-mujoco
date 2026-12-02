@@ -1,5 +1,8 @@
 # Resultados de recuperación antes del agarre
 
+Ensayo de la versión 0.3.0. La versión 0.3.1 repite estos casos con el ajuste de altura y
+añade una muestra nueva. [Validación de la versión 0.3.1](resultados-cierre.md).
+
 Se ejecutaron 56 intentos de MuJoCo con SAM 2.1 Hiera Tiny en CUDA.
 Cada combinación de brazo, pieza y condición se ejecutó con una revisión única
 a los 0,30 s y con el ciclo nuevo que añade una revisión a los 0,50 s.

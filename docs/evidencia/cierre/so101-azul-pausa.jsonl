@@ -1,0 +1,9 @@
+{"evento": "seleccion", "t_sim_s": 0.0, "robot": "SO-101", "corregir": true, "robusto": true, "ajustar_altura": true, "clic": [334, 230], "xy_mm": [71.04616404999831, 10.029221902293749], "confirmacion_de": null}
+{"evento": "fase", "t_sim_s": 0.1, "fase": "Aproximación"}
+{"evento": "desplazamiento_simulado", "t_sim_s": 0.2, "xy_mm": [6.0, 0.0]}
+{"evento": "revision", "t_sim_s": 0.3, "latencia_ms": 98.36}
+{"evento": "occlusion_simulada", "t_sim_s": 0.3}
+{"evento": "perdida_de_vision", "t_sim_s": 0.3, "motivo": "La pieza no se distingue con suficiente claridad. Vuelve a seleccionarla."}
+{"evento": "fase", "t_sim_s": 0.4, "fase": "Retirada de visión"}
+{"evento": "confirmacion_requerida", "t_sim_s": 1.1, "motivo": "Hay piezas de aspecto igual. Confirma la pieza con otro clic."}
+{"evento": "resultado", "t_sim_s": 1.1, "exito": false, "verificacion_visual": "no_evaluada", "metodo_visual": null}

@@ -11,9 +11,10 @@ from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile
 
 RAIZ = Path(__file__).resolve().parents[1]
-VERSION = "0.3.0"
+VERSION = "0.3.1"
 EVIDENCIA = RAIZ / "docs/evidencia/publicacion"
 RESERVADO = RAIZ / "docs/evidencia/reservado"
+CIERRE = RAIZ / "docs/evidencia/cierre"
 TABLAS = {
     "contacto.csv": (EVIDENCIA / "datos/contacto.csv", 108),
     "limites.csv": (EVIDENCIA / "datos/limites.csv", 24),
@@ -24,6 +25,8 @@ TABLAS = {
     "correccion-xy.csv": (RAIZ / "docs/evidencia/correccion/resultados.csv", 104),
     "apertura-reducida.csv": (RAIZ / "docs/evidencia/correccion/apertura-reducida.csv", 252),
     "recuperacion-reservada.csv": (RESERVADO / "resultados.csv", 56),
+    "recuperacion-regresion.csv": (CIERRE / "regresion.csv", 56),
+    "recuperacion-nuevos.csv": (CIERRE / "nuevos.csv", 48),
 }
 
 
@@ -69,6 +72,8 @@ def _dataset(destino: Path, revision: str) -> Path:
         "comprobacion-deposito.md",
         "protocolo-reservado.md",
         "resultados-reservados.md",
+        "protocolo-cierre.md",
+        "resultados-cierre.md",
     ):
         contenido = (RAIZ / "docs" / nombre).read_text(encoding="utf-8")
         for cambio in (
@@ -79,6 +84,10 @@ def _dataset(destino: Path, revision: str) -> Path:
             ("evidencia/reservado/resultados.csv", "../data/recuperacion-reservada.csv"),
             ("evidencia/reservado/so101-segundo-clic.mp4", "../media/so101-segundo-clic.mp4"),
             ("evidencia/reservado/openarm-segundo-clic.mp4", "../media/openarm-segundo-clic.mp4"),
+            ("evidencia/cierre/regresion.csv", "../data/recuperacion-regresion.csv"),
+            ("evidencia/cierre/nuevos.csv", "../data/recuperacion-nuevos.csv"),
+            ("evidencia/cierre/so101-confirmacion-deposito.mp4", "../media/so101-confirmacion-deposito.mp4"),
+            ("evidencia/cierre/openarm-confirmacion-deposito.mp4", "../media/openarm-confirmacion-deposito.mp4"),
             (
                 "../diseno/README.md#entorno-y-modelos",
                 "https://github.com/david2526IA/sam2-robot-manipulation/blob/"
@@ -88,13 +97,14 @@ def _dataset(destino: Path, revision: str) -> Path:
         ):
             contenido = contenido.replace(*cambio)
         (carpeta / "documentacion" / nombre).write_text(contenido, encoding="utf-8")
-    registro = carpeta / "documentacion" / "evidencia" / "reservado"
-    registro.mkdir(parents=True, exist_ok=True)
-    for ruta in RESERVADO.iterdir():
-        if ruta.suffix == ".mp4":
-            copyfile(ruta, carpeta / "media" / ruta.name)
-        elif ruta.name != "resultados.csv":
-            copyfile(ruta, registro / ruta.name)
+    for origen in (RESERVADO, CIERRE):
+        registro = carpeta / "documentacion" / "evidencia" / origen.name
+        registro.mkdir(parents=True, exist_ok=True)
+        for ruta in origen.iterdir():
+            if ruta.suffix == ".mp4":
+                copyfile(ruta, carpeta / "media" / ruta.name)
+            elif ruta.suffix != ".csv":
+                copyfile(ruta, registro / ruta.name)
     for nombre in ("congelado.json", "evidencia/desarrollo/evaluacion.json", "evidencia/confirmatorio/iou.png"):
         original = RAIZ / "docs" / nombre
         copia = carpeta / "documentacion" / nombre

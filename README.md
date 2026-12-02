@@ -13,10 +13,12 @@ y pide otro clic cuando la cámara no distingue cuál es.
 
 ## Resultados de la manipulación
 
-En la comparación de recuperación con 28 condiciones por modo, el ciclo completo pasó de **14/28**
-con una sola revisión a **22/28** con la segunda revisión y recuperación. Los cuatro casos de
-oclusión con cubos gemelos quedaron a la espera de un nuevo clic. La reanudación se comprobó
-por separado en los dos brazos. [Resultados, datos y vídeos](docs/resultados-reservados.md).
+En **104 intentos** pareados con dos brazos, el ciclo completo pasó de **25/52**
+con una sola revisión a **44/52** con la segunda revisión, recuperación y ajuste
+de altura. Los 44 casos que admitían depósito autónomo se completaron. Los ocho casos
+ambiguos terminaron con la pinza abierta y a la espera de un nuevo clic.
+La cámara confirmó el depósito en las cuatro reanudaciones probadas en la web.
+[Resultados, datos y vídeos](docs/resultados-cierre.md).
 
 Se probaron 252 ciclos con dos brazos, tres estrategias y 84 condiciones. En los 80 casos con movimiento
 después del clic, el éxito pasó de **45/80** con la consigna inicial a **76/80** con corrección XY y a
@@ -43,7 +45,6 @@ reproducible robot benchmark, and a local web demo with pre-grasp visual recover
 | Licencia | [MIT](LICENSE) para el código de este repositorio; SAM 2.1 conserva la suya |
 | Interfaz web | Selección por clic o teclado, perturbación, recuperación visual y diagnóstico por ciclo |
 | Tarea de manipulación | Recogida y depósito en MuJoCo con SO-101 y brazo derecho de OpenArm v2 |
-| Hardware | [Protocolo y herramienta de calibración](docs/validacion-hardware.md); piloto pendiente de conectar el SO-101 |
 
 ## Evaluación reproducible de la célula
 

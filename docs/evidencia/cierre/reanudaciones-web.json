@@ -1,0 +1,86 @@
+[
+  {
+    "robot": "so101",
+    "pieza": "azul",
+    "ciclo_pausado": "4214ee64aac04f09b474f83c618d36e3",
+    "ciclo_reanudado": "d8769bd97adf464488517f233a5e71e7",
+    "exito": true,
+    "elevacion_mm": 76.9,
+    "error_deposito_mm": 4.33,
+    "movimiento_otra_pieza_mm": 0.0,
+    "verificacion_visual": {
+      "estado": "confirmado",
+      "xy_mm": [
+        116.15,
+        -62.82
+      ],
+      "error_mm": 6.24,
+      "metodo": "cambio_rgb",
+      "estado_seguimiento": "mascara_insuficiente",
+      "t_s": 11.0
+    }
+  },
+  {
+    "robot": "so101",
+    "pieza": "naranja",
+    "ciclo_pausado": "544c83987dbd4c66aa22bc6be9b60be0",
+    "ciclo_reanudado": "e456460966564b64906b74323c3ac46b",
+    "exito": true,
+    "elevacion_mm": 75.29,
+    "error_deposito_mm": 4.84,
+    "movimiento_otra_pieza_mm": 0.0,
+    "verificacion_visual": {
+      "estado": "confirmado",
+      "xy_mm": [
+        116.15,
+        -60.94
+      ],
+      "error_mm": 7.12,
+      "metodo": "cambio_rgb",
+      "estado_seguimiento": "mascara_insuficiente",
+      "t_s": 11.0
+    }
+  },
+  {
+    "robot": "openarm",
+    "pieza": "azul",
+    "ciclo_pausado": "952733a1b2674f04a511170d3a9e1604",
+    "ciclo_reanudado": "203f8b57396c4bc5a42db4d125f1b7bd",
+    "exito": true,
+    "elevacion_mm": 79.56,
+    "error_deposito_mm": 0.75,
+    "movimiento_otra_pieza_mm": 0.0,
+    "verificacion_visual": {
+      "estado": "confirmado",
+      "xy_mm": [
+        120.84,
+        -62.5
+      ],
+      "error_mm": 2.76,
+      "metodo": "cambio_rgb",
+      "estado_seguimiento": "mascara_insuficiente",
+      "t_s": 11.0
+    }
+  },
+  {
+    "robot": "openarm",
+    "pieza": "naranja",
+    "ciclo_pausado": "b653c3f070964c0abb108821b47dceec",
+    "ciclo_reanudado": "f95ca9234326479fa56f8fffbb933fbb",
+    "exito": true,
+    "elevacion_mm": 79.46,
+    "error_deposito_mm": 1.48,
+    "movimiento_otra_pieza_mm": 0.0,
+    "verificacion_visual": {
+      "estado": "confirmado",
+      "xy_mm": [
+        121.73,
+        -62.53
+      ],
+      "error_mm": 2.48,
+      "metodo": "cambio_rgb",
+      "estado_seguimiento": "mascara_insuficiente",
+      "t_s": 11.0
+    }
+  }
+]

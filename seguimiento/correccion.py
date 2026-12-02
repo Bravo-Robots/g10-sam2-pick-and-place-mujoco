@@ -1,5 +1,7 @@
 """Proyección y comprobaciones de la segunda observación de la pieza."""
 
+from collections.abc import Iterator
+
 import cv2
 import numpy as np
 
@@ -58,24 +60,34 @@ def coincide_tono(imagen: np.ndarray, mascara: np.ndarray, inicial: int | None) 
     return inicial is not None and actual is not None and bool(_diferencia_tono(actual, inicial) <= 12)
 
 
+def pixeles_del_tono(imagen: np.ndarray, tono: int) -> np.ndarray:
+    """Aísla píxeles de apariencia compatible con la selección."""
+    hsv = cv2.cvtColor(imagen, cv2.COLOR_RGB2HSV)
+    return (_diferencia_tono(hsv[..., 0], tono) <= 12) & (hsv[..., 1] >= 75) & (hsv[..., 2] >= 40)
+
+
+def regiones_por_area(candidatos: np.ndarray, area: int, proporcion_minima: float = 0.5) -> Iterator[np.ndarray]:
+    """Entrega componentes conexas de tamaño compatible con la pieza."""
+    _, regiones, estadistica, _ = cv2.connectedComponentsWithStats(candidatos.astype("uint8"))
+    for i, tamano in enumerate(estadistica[1:, cv2.CC_STAT_AREA], start=1):
+        if proporcion_minima * area <= tamano <= 1.5 * area:
+            yield regiones == i
+
+
 def _regiones(
     celda: Celda, imagen: np.ndarray, tono: int, area: int, excluir: np.ndarray | None = None
 ) -> list[np.ndarray]:
-    hsv = cv2.cvtColor(imagen, cv2.COLOR_RGB2HSV)
-    candidatos = (_diferencia_tono(hsv[..., 0], tono) <= 12) & (hsv[..., 1] >= 75) & (hsv[..., 2] >= 40)
+    candidatos = pixeles_del_tono(imagen, tono)
     if excluir is not None:
         vecinos = cv2.dilate(excluir.astype("uint8"), np.ones((5, 5), "uint8")).astype(bool)
         candidatos &= ~vecinos
-    _, regiones, estadistica, _ = cv2.connectedComponentsWithStats(candidatos.astype("uint8"))
     resultados = []
-    for i, tamano in enumerate(estadistica[1:, cv2.CC_STAT_AREA], start=1):
-        if 0.5 * area <= tamano <= 1.5 * area:
-            mascara = regiones == i
-            try:
-                proyectar(celda, mascara)
-            except ObservacionInvalida:
-                continue
-            resultados.append(mascara)
+    for mascara in regiones_por_area(candidatos, area):
+        try:
+            proyectar(celda, mascara)
+        except ObservacionInvalida:
+            continue
+        resultados.append(mascara)
     return resultados
 
 

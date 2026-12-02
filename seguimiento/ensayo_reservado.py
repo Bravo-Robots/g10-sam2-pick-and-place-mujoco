@@ -44,7 +44,17 @@ CASOS = (
 )
 
 
-def _ejecutar(demo: Demo, pieza: str, caso: Caso, robusto: bool) -> dict:
+CASOS_NUEVOS = (
+    Caso("28_tardio", 28, 0.4, (-10, 7), 9, 7),
+    Caso("29_temprano", 29, 0.2, (7, -5), -10, 5),
+    Caso("31_tardio", 31, 0.4, (10, -8), -9, 7),
+    Caso("32_temprano", 32, 0.2, (-9, 6), 11, 5),
+    Caso("28_oclusion_distintos", 28, 0.2, (6, 3), -7, 4, oclusion=True),
+    Caso("32_oclusion_gemelos", 32, 0.2, (-5, -4), 7, 4, oclusion=True, gemelos=True),
+)
+
+
+def _ejecutar(demo: Demo, pieza: str, caso: Caso, robusto: bool, *, ajustar_altura: bool = False) -> dict:
     seleccion = demo.seleccionar(*PUNTOS[pieza], gemelos=caso.gemelos)
     if seleccion.objetivo_evaluacion != pieza:
         raise RuntimeError(f"El clic del protocolo no seleccionó {pieza} en {caso.nombre}.")
@@ -55,8 +65,10 @@ def _ejecutar(demo: Demo, pieza: str, caso: Caso, robusto: bool) -> dict:
     control: dict = {}
     eventos: list[dict] = []
 
+    desplazar = bool(caso.giro or any(caso.xy))
+
     def mover() -> None:
-        if caso.giro:
+        if desplazar:
             demo.celda.desplazar_pieza(pieza, *caso.xy, giro_deg=caso.giro)
 
     muestras = list(
@@ -65,6 +77,7 @@ def _ejecutar(demo: Demo, pieza: str, caso: Caso, robusto: bool) -> dict:
             control,
             corregir=True,
             robusto=robusto,
+            ajustar_altura=ajustar_altura,
             momento=caso.instante,
             ocluir_revision=caso.oclusion,
             intervencion=mover,
@@ -83,7 +96,7 @@ def _ejecutar(demo: Demo, pieza: str, caso: Caso, robusto: bool) -> dict:
         "caso": caso.nombre,
         "modo": "robusto" if robusto else "revision_unica",
         "lado_mm": caso.lado,
-        "perturbacion_s": caso.instante if caso.giro else None,
+        "perturbacion_s": caso.instante if desplazar else None,
         "dx_mm": caso.xy[0],
         "dy_mm": caso.xy[1],
         "giro_deg": caso.giro,
@@ -102,18 +115,20 @@ def _ejecutar(demo: Demo, pieza: str, caso: Caso, robusto: bool) -> dict:
     } | puntuar_ciclo(pieza, iniciales, muestras)
 
 
-def comparar(salida: Path, dispositivo: str) -> None:
+def comparar(salida: Path, dispositivo: str, serie: str = "original") -> None:
     """Escribe los intentos pareados y el entorno que los produjo."""
     from .seleccion_sam2 import SeleccionSam2
 
     seguidor = SeleccionSam2(dispositivo)
     filas = []
-    for (robot, modelo), lado in product(MODELOS.items(), sorted({caso.lado for caso in CASOS})):
+    condiciones = CASOS_NUEVOS if serie == "nuevos" else CASOS
+    for (robot, modelo), lado in product(MODELOS.items(), sorted({caso.lado for caso in condiciones})):
         demo = Demo(RAIZ / modelo, dispositivo, robot, lado_mm=lado, seguidor=seguidor)
         try:
-            casos = (caso for caso in CASOS if caso.lado == lado)
+            casos = (caso for caso in condiciones if caso.lado == lado)
             filas.extend(
-                _ejecutar(demo, pieza, caso, robusto) for caso, pieza, robusto in product(casos, PIEZAS, (False, True))
+                _ejecutar(demo, pieza, caso, robusto, ajustar_altura=serie != "original")
+                for caso, pieza, robusto in product(casos, PIEZAS, (False, True))
             )
         finally:
             demo.celda.cerrar()
@@ -122,7 +137,8 @@ def comparar(salida: Path, dispositivo: str) -> None:
     _csv(salida, filas)
     salida.with_suffix(".entorno.txt").write_text(
         f"Python {platform.python_version()}\nMuJoCo {mj.__version__}\nOpenCV {cv2.__version__}\n"
-        f"SAM 2.1 Hiera Tiny ({dispositivo})\nMUJOCO_GL={os.getenv('MUJOCO_GL', 'predeterminado')}\n",
+        f"SAM 2.1 Hiera Tiny ({dispositivo})\nMUJOCO_GL={os.getenv('MUJOCO_GL', 'predeterminado')}\n"
+        f"Serie: {serie}\n",
         encoding="utf-8",
     )
 
@@ -132,9 +148,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("salida", type=Path)
     parser.add_argument("--dispositivo", choices=("cpu", "cuda"), default="cuda")
+    parser.add_argument("--serie", choices=("original", "regresion", "nuevos"), default="original")
     args = parser.parse_args()
     cv2.setNumThreads(1)
-    comparar(args.salida, args.dispositivo)
+    comparar(args.salida, args.dispositivo, args.serie)
 
 
 if __name__ == "__main__":

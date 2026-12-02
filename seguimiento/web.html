@@ -279,7 +279,9 @@
         const visual = resultado.verificacion_visual;
         if (visual && visual.estado !== "no_evaluada") {
           const texto = {
-            confirmado: "Máscara en la zona de depósito",
+            confirmado: visual.metodo === "cambio_rgb"
+              ? "Pieza visible y estable en la zona de depósito" : "Máscara en la zona de depósito",
+            cambio_no_confirmado: "La cámara no confirmó un cambio estable · revisar el vídeo",
             mascara_insuficiente: "Máscara insuficiente · revisar el vídeo",
             fuera_de_destino: "Máscara fuera de la zona de depósito"
           };

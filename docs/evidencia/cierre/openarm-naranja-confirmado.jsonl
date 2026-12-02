@@ -1,0 +1,16 @@
+{"evento": "seleccion", "t_sim_s": 0.0, "robot": "OpenArm v2", "corregir": true, "robusto": true, "ajustar_altura": true, "clic": [368, 121], "xy_mm": [93.57698042926073, 74.54186598297082], "confirmacion_de": "b653c3f070964c0abb108821b47dceec"}
+{"evento": "fase", "t_sim_s": 0.1, "fase": "Aproximación"}
+{"evento": "revision", "t_sim_s": 0.3, "latencia_ms": 120.74}
+{"evento": "consigna_confirmada", "t_sim_s": 0.3}
+{"evento": "revision", "t_sim_s": 0.5, "latencia_ms": 123.73}
+{"evento": "consigna_confirmada", "t_sim_s": 0.5}
+{"evento": "fase", "t_sim_s": 1.2, "fase": "Descenso"}
+{"evento": "fase", "t_sim_s": 2.5, "fase": "Agarre"}
+{"evento": "fase", "t_sim_s": 3.3, "fase": "Elevación"}
+{"evento": "fase", "t_sim_s": 4.3, "fase": "Traslado"}
+{"evento": "fase", "t_sim_s": 5.9, "fase": "Depósito"}
+{"evento": "fase", "t_sim_s": 7.0, "fase": "Apertura"}
+{"evento": "fase", "t_sim_s": 7.8, "fase": "Retirada"}
+{"evento": "fase", "t_sim_s": 8.8, "fase": "Aparcamiento"}
+{"evento": "fase", "t_sim_s": 10.2, "fase": "Estabilización"}
+{"evento": "resultado", "t_sim_s": 11.1, "exito": true, "verificacion_visual": "confirmado", "metodo_visual": "cambio_rgb"}

@@ -1,5 +1,12 @@
 # Cambios
 
+## 0.3.1
+
+- Altura de recogida y depósito en función del tamaño conocido del cubo.
+- Confirmación visual del depósito mediante un cambio RGB estable cuando se pierde la máscara.
+- Repetición de 56 intentos, 48 intentos con condiciones nuevas y cuatro reanudaciones verificadas en la web.
+- Entrega de simulación para SO-101 y OpenArm v2.
+
 ## 0.3.0
 
 - Segunda revisión a los 0,50 s, retirada tras pérdida visual y reanudación por observación o segundo clic.

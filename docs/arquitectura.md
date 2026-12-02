@@ -41,7 +41,8 @@ En `degradada`, `escena.secuencia` genera varios guiones desfasados dentro de la
 
 `Demo.movimiento` coordina la segmentación y las consignas durante la aproximación.
 `Celda` ejecuta la trayectoria de cada brazo, interpola las consignas articulares y
-simula los contactos. La revisión usa la cámara RGB, el área de la máscara y su proyección
+simula los contactos. El modo con recuperación ajusta la altura de recogida y depósito
+según el tamaño configurado del cubo. La revisión usa la cámara RGB, el área de la máscara y su proyección
 XY dentro del banco. El modo con recuperación vuelve a revisar a los 0,50 s
 y comprueba la apariencia con el tono visible al seleccionar.
 
@@ -52,5 +53,7 @@ humana sobre la imagen actual. Al confirmar, se conserva la posición de las pie
 genera otro diagnóstico enlazado con el ciclo anterior.
 
 Los JSONL guardan revisiones con latencia, decisiones, consignas, fases y resultado. Los
-contactos y las máscaras de referencia del simulador se usan para evaluar.
+contactos y las máscaras de referencia del simulador se usan para evaluar. La comprobación
+visual detecta un cambio de apariencia en B usando RGB de la escena y busca estabilidad
+en dos capturas consecutivas con el brazo aparcado.
 [Protocolo e incidencias](protocolo-reservado.md) · [Resultados](resultados-reservados.md).

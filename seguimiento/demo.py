@@ -24,7 +24,7 @@ from .correccion import (
 )
 from .manipulacion import ALTO, ANCHO, PASO, PIEZAS, TIEMPO_REVISION, Celda, Medicion, puntuar_ciclo
 from .seguidores import Color, Flujo, Seguidor
-from .verificacion_deposito import verificar_deposito
+from .verificacion_deposito import VerificadorDeposito, verificar_deposito
 
 FPS = 10
 PASOS_POR_IMAGEN = round(1 / (PASO * FPS))
@@ -149,6 +149,7 @@ class Demo:
         desplazamiento_mm: tuple[float, float] = (0, 0),
         reducir_apertura: bool = True,
         robusto: bool = False,
+        ajustar_altura: bool = True,
         momento: float = TIEMPO_DESPLAZAMIENTO,
         ocluir_revision: bool = False,
         intervencion: Callable[[], None] | None = None,
@@ -226,6 +227,7 @@ class Demo:
             robot=self.celda.robot.nombre,
             corregir=corregir,
             robusto=robusto,
+            ajustar_altura=robusto and ajustar_altura,
             clic=seleccion.clic,
             xy_mm=inicial_mm,
             confirmacion_de=seleccion.reanuda_desde,
@@ -237,6 +239,7 @@ class Demo:
                 observar=observar if corregir else None,
                 apertura_recogida_rad=apertura,
                 segunda_revision=robusto,
+                ajustar_altura=robusto and ajustar_altura,
             ):
                 registrar(muestra)
                 if round(muestra.tiempo, 3) == momento:
@@ -274,7 +277,12 @@ class Demo:
             evento("recuperacion_automatica", xy_mm=control["xy_mando_mm"])
             try:
                 for muestra in self.celda.ciclo(
-                    punto, PASOS_POR_IMAGEN, observar=observar, apertura_recogida_rad=apertura, segunda_revision=True
+                    punto,
+                    PASOS_POR_IMAGEN,
+                    observar=observar,
+                    apertura_recogida_rad=apertura,
+                    segunda_revision=True,
+                    ajustar_altura=ajustar_altura,
                 ):
                     registrar(muestra)
                     yield muestra
@@ -318,6 +326,10 @@ class Demo:
         tiempo_comparativa = None
         control: dict = {}
         verificacion: dict = {"estado": "no_evaluada"}
+        verificador = None
+        if robusto and corregir and seleccion.tono is not None:
+            verificador = VerificadorDeposito(self.celda, self.celda.imagen(), seleccion.tono, seleccion.area_mascara)
+        cierre_visual = None
         comando = [
             ffmpeg,
             "-y",
@@ -380,7 +392,11 @@ class Demo:
                         }
                         tiempo = round(medicion.tiempo, 3)
                         if medicion.fase == "Estabilización":
-                            verificacion = verificar_deposito(self.celda, mascaras["sam2"], seleccion.area_mascara)
+                            if verificador is None:
+                                verificacion = verificar_deposito(self.celda, mascaras["sam2"], seleccion.area_mascara)
+                            else:
+                                verificacion, mascara_visual = verificador.comprobar(imagen, mascaras["sam2"])
+                                cierre_visual = _mezclar(imagen, mascara_visual)
                             verificacion["t_s"] = tiempo
                         traza.append(
                             {
@@ -406,7 +422,12 @@ class Demo:
                         if verificacion["estado"] == "confirmado"
                         else "REVISION VISUAL PENDIENTE"
                     )
-                    cierre = self._cuadro(previa, self.celda.imagen("general"), estado, self.celda.datos.time).tobytes()
+                    cierre = self._cuadro(
+                        previa if cierre_visual is None else cierre_visual,
+                        self.celda.imagen("general"),
+                        estado,
+                        self.celda.datos.time,
+                    ).tobytes()
                     for _ in range(FPS):
                         video.stdin.write(cierre)
                 if control.get("revision") == "rechazada":
@@ -434,6 +455,7 @@ class Demo:
                     "t_sim_s": round(float(self.celda.datos.time), 3),
                     "exito": resultado["exito"],
                     "verificacion_visual": verificacion["estado"],
+                    "metodo_visual": verificacion.get("metodo"),
                 }
             )
             parcial.replace(destino / "ciclo.mp4")

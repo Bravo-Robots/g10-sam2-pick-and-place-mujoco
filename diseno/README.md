@@ -26,7 +26,8 @@ un desplazamiento distinto de cero. Para probar una oclusión, selecciona la inc
 marcar el cubo. Con gemelos, usa la imagen del brazo aparcado para confirmar la pieza y volver a
 iniciar el ciclo. Cada grabación ofrece su propio diagnóstico JSONL, también disponible localmente
 en `salidas/web/<brazo>/eventos/`. Cuando se reanuda el ciclo, el campo `confirmacion_de`
-enlaza el diagnóstico anterior.
+enlaza el diagnóstico anterior. Tras aparcar el brazo, la cámara comprueba si ha aparecido
+una pieza estable en el destino. [Validación de los dos brazos](../docs/resultados-cierre.md).
 
 ### Entorno y modelos
 

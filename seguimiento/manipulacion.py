@@ -401,11 +401,13 @@ class Celda:
         observar: Callable[[], np.ndarray | None] | None = None,
         apertura_recogida_rad: float | None = None,
         segunda_revision: bool = False,
+        ajustar_altura: bool = False,
     ) -> Iterator[Medicion]:
         """Ejecuta el ciclo y permite actualizar XY durante la aproximación."""
         aproximacion_s = 1.1
         apertura = apertura_recogida_rad if observar is None else None
-        consignas = self._planificar(objetivo, aproximacion_s, apertura)
+        ajuste_z = 2 * (self._semilado - MEDIA_PIEZA) if ajustar_altura else 0.0
+        consignas = self._planificar(objetivo, aproximacion_s, apertura, ajuste_z)
         desde = 0
         inicio_tramo = 0.0
         if observar is not None:
@@ -418,7 +420,7 @@ class Celda:
                 if nuevo is not None or apertura != apertura_recogida_rad:
                     objetivo = objetivo if nuevo is None else nuevo
                     apertura = apertura_recogida_rad
-                    consignas = self._planificar(objetivo, aproximacion_s - revision, apertura)
+                    consignas = self._planificar(objetivo, aproximacion_s - revision, apertura, ajuste_z)
                     desde = 0
                     inicio_tramo = revision
         yield from self._tramo(consignas[0], cada, desde=desde)
@@ -426,7 +428,7 @@ class Celda:
             yield from self._tramo(consigna, cada)
 
     def _planificar(
-        self, objetivo: np.ndarray, aproximacion_s: float, apertura_recogida_rad: float | None = None
+        self, objetivo: np.ndarray, aproximacion_s: float, apertura_recogida_rad: float | None, ajuste_z: float
     ) -> list[tuple[str, np.ndarray, np.ndarray, int]]:
         robot = self.robot
         x, y = objetivo + [robot.ajuste_recogida_x, 0.0]
@@ -434,14 +436,16 @@ class Celda:
         apertura_x = bx + robot.ajuste_apertura_x
         abierto, cerrado = robot.abierto, robot.cerrado
         recogida = abierto if apertura_recogida_rad is None else apertura_recogida_rad
+        z_recogida = robot.altura_recogida + ajuste_z
+        z_deposito = robot.altura_deposito + ajuste_z
         fases = (
             ("Aproximación", (x, y, 0.105), recogida, aproximacion_s),
-            ("Descenso", (x, y, robot.altura_recogida), recogida, 1.3),
-            ("Agarre", (x, y, robot.altura_recogida), cerrado, 0.8),
+            ("Descenso", (x, y, z_recogida), recogida, 1.3),
+            ("Agarre", (x, y, z_recogida), cerrado, 0.8),
             ("Elevación", (x, y, 0.113), cerrado, 1.0),
             ("Traslado", (bx, by, 0.113), cerrado, 1.6),
-            ("Depósito", (bx, by, robot.altura_deposito), cerrado, 1.1),
-            ("Apertura", (apertura_x, by, robot.altura_deposito), abierto, 0.8),
+            ("Depósito", (bx, by, z_deposito), cerrado, 1.1),
+            ("Apertura", (apertura_x, by, z_deposito), abierto, 0.8),
             ("Retirada", (apertura_x, by, 0.115), abierto, 1.0),
             ("Aparcamiento", robot.reposo, abierto, 1.4),
             ("Estabilización", robot.reposo, abierto, 1.0),

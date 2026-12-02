@@ -129,3 +129,26 @@ class RecuperacionPruebas(unittest.TestCase):
                 self.assertEqual(control["recuperacion"], "requiere_clic")
                 self.assertNotIn("Agarre", [m.fase for m in muestras])
                 self.assertAlmostEqual(demo.celda.datos.ctrl[-1], demo.celda.robot.abierto)
+
+    def test_so101_cubo_pequeno_con_desplazamiento_tardio(self) -> None:
+        """Conserva el cubo de 27 mm girado durante el traslado y el depósito."""
+        modelo = MODELOS["so101"]
+        if not modelo.is_file():
+            self.skipTest("Faltan el modelo y las mallas del SO-101.")
+        demo = Demo(modelo, "cpu", lado_mm=27, seguidor=SeguidorPorTono())
+        self.addCleanup(demo.celda.cerrar)
+        for pieza in PIEZAS:
+            with self.subTest(pieza=pieza):
+                seleccion = demo.seleccionar(*PUNTOS[pieza])
+                iniciales = {nombre: demo.celda.datos.body(nombre).xpos.copy() for nombre in PIEZAS}
+                muestras = list(
+                    demo.movimiento(
+                        seleccion,
+                        {},
+                        corregir=True,
+                        robusto=True,
+                        momento=DESPLAZAMIENTO_TARDIO,
+                        intervencion=lambda pieza=pieza: demo.celda.desplazar_pieza(pieza, -14, -4, giro_deg=-12),
+                    )
+                )
+                self.assertTrue(puntuar_ciclo(pieza, iniciales, muestras)["exito"])
