@@ -1,0 +1,32 @@
+[
+  {
+    "robot": "so101",
+    "pieza": "azul",
+    "fases_pausa": [
+      "Aproximación",
+      "Retirada de visión"
+    ],
+    "ciclo_pausado": "edd3210a1d594f239864ea9f3aa4e5cb",
+    "ciclo_reanudado": "c35c59fb319441e7a9af52fdf9baeb26",
+    "exito": true,
+    "elevacion_mm": 76.9,
+    "error_deposito_mm": 4.33,
+    "movimiento_otra_pieza_mm": 0.0,
+    "verificacion_visual": "mascara_insuficiente"
+  },
+  {
+    "robot": "openarm",
+    "pieza": "naranja",
+    "fases_pausa": [
+      "Aproximación",
+      "Retirada de visión"
+    ],
+    "ciclo_pausado": "b1c10bf273c84d26b45a974d52209022",
+    "ciclo_reanudado": "9f7d58847df54bfe9c8a23ec920dd6d2",
+    "exito": true,
+    "elevacion_mm": 79.47,
+    "error_deposito_mm": 1.46,
+    "movimiento_otra_pieza_mm": 0.0,
+    "verificacion_visual": "mascara_insuficiente"
+  }
+]

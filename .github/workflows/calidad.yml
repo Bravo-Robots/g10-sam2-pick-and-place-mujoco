@@ -21,6 +21,7 @@ jobs:
     env:
       # MuJoCo usa rasterizado por software; la CI no depende de GPU ni de pantalla.
       MUJOCO_GL: osmesa
+      LP_NUM_THREADS: "2"
       PYTHONUNBUFFERED: "1"
 
     steps:
@@ -52,6 +53,9 @@ jobs:
 
       - name: Revisar formato
         run: python -m ruff format --check seguimiento tests
+
+      - name: Obtener modelos fijados de los dos brazos
+        run: bash scripts/preparar_modelos.sh
 
       - name: Ejecutar pruebas
         run: python -m unittest discover -s tests -v

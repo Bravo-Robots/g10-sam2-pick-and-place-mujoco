@@ -1,0 +1,16 @@
+{"evento": "seleccion", "t_sim_s": 0.0, "robot": "SO-101", "corregir": true, "robusto": true, "clic": [344, 230], "xy_mm": [76.94151353057808, 10.033943732803413], "confirmacion_de": "edd3210a1d594f239864ea9f3aa4e5cb"}
+{"evento": "fase", "t_sim_s": 0.1, "fase": "Aproximaci\u00f3n"}
+{"evento": "revision", "t_sim_s": 0.3, "latencia_ms": 50.73}
+{"evento": "consigna_confirmada", "t_sim_s": 0.3}
+{"evento": "revision", "t_sim_s": 0.5, "latencia_ms": 81.98}
+{"evento": "consigna_confirmada", "t_sim_s": 0.5}
+{"evento": "fase", "t_sim_s": 1.2, "fase": "Descenso"}
+{"evento": "fase", "t_sim_s": 2.5, "fase": "Agarre"}
+{"evento": "fase", "t_sim_s": 3.3, "fase": "Elevaci\u00f3n"}
+{"evento": "fase", "t_sim_s": 4.3, "fase": "Traslado"}
+{"evento": "fase", "t_sim_s": 5.9, "fase": "Dep\u00f3sito"}
+{"evento": "fase", "t_sim_s": 7.0, "fase": "Apertura"}
+{"evento": "fase", "t_sim_s": 7.8, "fase": "Retirada"}
+{"evento": "fase", "t_sim_s": 8.8, "fase": "Aparcamiento"}
+{"evento": "fase", "t_sim_s": 10.2, "fase": "Estabilizaci\u00f3n"}
+{"evento": "resultado", "t_sim_s": 11.1, "exito": true, "verificacion_visual": "mascara_insuficiente"}

@@ -1,5 +1,12 @@
 # Cambios
 
+## 0.3.0
+
+- Segunda revisión a los 0,50 s, retirada tras pérdida visual y reanudación por observación o segundo clic.
+- Comparación pareada nueva de 56 intentos y evidencia de reanudación web por brazo.
+- Diagnóstico JSONL por ciclo y pruebas de integración con los modelos SO-101 y OpenArm en MuJoCo.
+- Herramienta de calibración de cámara y protocolo del piloto físico pendiente.
+
 ## 0.2.0
 
 - Célula MuJoCo con SO-101 y OpenArm v2, diseño editable y una interfaz local para seleccionar y manipular un cubo.

@@ -35,3 +35,22 @@ flowchart LR
 Metros, eje Z hacia arriba, mesa en z = 0. Ángulos del guion en grados. Imágenes RGB `uint8`; máscaras booleanas. Grupo de geometría 0: mesa y objetivo; grupo 1: todo lo que puede taparlo.
 
 En `degradada`, `escena.secuencia` genera varios guiones desfasados dentro de la exposición, promedia sus imágenes y añade ruido; la máscara sigue siendo la del instante central.
+
+
+## Recogida con recuperación visual
+
+`Demo.movimiento` coordina la segmentación y las consignas durante la aproximación.
+`Celda` ejecuta la trayectoria de cada brazo, interpola las consignas articulares y
+simula los contactos. La revisión usa la cámara RGB, el área de la máscara y su proyección
+XY dentro del banco. El modo con recuperación vuelve a revisar a los 0,50 s
+y comprueba la apariencia con el tono visible al seleccionar.
+
+Si se pierde la observación, el brazo vuelve a su pose de aparcamiento con la pinza abierta.
+Una sola región compatible en la zona de trabajo permite volver a proponer un clic a SAM 2
+y repetir la aproximación. Una identidad ambigua o una segunda pérdida requiere confirmación
+humana sobre la imagen actual. Al confirmar, se conserva la posición de las piezas y se
+genera otro diagnóstico enlazado con el ciclo anterior.
+
+Los JSONL guardan revisiones con latencia, decisiones, consignas, fases y resultado. Los
+contactos y las máscaras de referencia del simulador se usan para evaluar.
+[Protocolo e incidencias](protocolo-reservado.md) · [Resultados](resultados-reservados.md).

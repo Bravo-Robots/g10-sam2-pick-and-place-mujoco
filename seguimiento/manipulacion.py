@@ -15,6 +15,7 @@ from .bancada import CAMARA, CAMARA_FOVY, MATERIALES, TAMANO_MESA, componentes
 ANCHO, ALTO = 640, 480
 PASO = 0.002
 TIEMPO_REVISION = 0.3
+TIEMPO_REVISION_TARDIA = 0.5
 MEDIA_PIEZA = 0.015
 ALTURA_MESA = TAMANO_MESA[2]
 DESTINO = np.array([0.122, -0.065])
@@ -186,7 +187,7 @@ MODELOS = {
 }
 
 
-def _modelo(referencia: Path, robot: Robot) -> mj.MjModel:
+def _modelo(referencia: Path, robot: Robot, semilado: float) -> mj.MjModel:
     modelo = ET.parse(referencia).getroot()
     modelo.find("compiler").set("meshdir", str(referencia.resolve().parent / "assets"))
     robot.montar(modelo)
@@ -243,9 +244,9 @@ def _modelo(referencia: Path, robot: Robot) -> mj.MjModel:
         conaffinity="0",
     )
     for nombre, (x, y) in PIEZAS.items():
-        cuerpo = ET.SubElement(mundo, "body", name=nombre, pos=_vector((x, y, ALTURA_MESA + MEDIA_PIEZA)))
+        cuerpo = ET.SubElement(mundo, "body", name=nombre, pos=_vector((x, y, ALTURA_MESA + semilado)))
         ET.SubElement(cuerpo, "freejoint")
-        _caja(cuerpo, nombre, (0.0, 0.0, 0.0), (MEDIA_PIEZA,) * 3, COLORES[nombre], mass=".035", friction="1 .01 .001")
+        _caja(cuerpo, nombre, (0.0, 0.0, 0.0), (semilado,) * 3, COLORES[nombre], mass=".035", friction="1 .01 .001")
 
     ET.SubElement(mundo, "camera", name="cenital", pos=_vector(CAMARA), fovy=str(CAMARA_FOVY))
     hacia = np.subtract(robot.enfoque, robot.camara)
@@ -283,11 +284,16 @@ class Medicion:
 class Celda:
     """Ejecuta trayectorias articulares sobre una bancada simulada."""
 
-    def __init__(self, referencia: Path, robot: str = "so101") -> None:
+    def __init__(
+        self, referencia: Path, robot: str = "so101", *, lado_mm: float = MEDIA_PIEZA * 2000, gemelos: bool = False
+    ) -> None:
         """Compila el modelo y deja las piezas en reposo."""
         self.robot = ROBOTS[robot]
         self._num_juntas = len(self.robot.semilla_ik)
-        self.modelo = _modelo(referencia, self.robot)
+        self._semilado = lado_mm / 2000
+        self.modelo = _modelo(referencia, self.robot, self._semilado)
+        self._color_naranja = self.modelo.geom("naranja").rgba.copy()
+        self.piezas_gemelas(gemelos)
         self.datos = mj.MjData(self.modelo)
         self._ik = mj.MjData(self.modelo)
         self._pinza = self.modelo.body(self.robot.pinza).id
@@ -297,6 +303,10 @@ class Celda:
         self._segmentacion = mj.Renderer(self.modelo, ALTO, ANCHO)
         self._segmentacion.enable_segmentation_rendering()
         self.reiniciar()
+
+    def piezas_gemelas(self, activo: bool) -> None:
+        """Configura la variante simulada con dos cubos de aspecto igual."""
+        self.modelo.geom("naranja").rgba[:] = self.modelo.geom("azul").rgba if activo else self._color_naranja
 
     def cerrar(self) -> None:
         """Libera el contexto gráfico de MuJoCo."""
@@ -330,7 +340,7 @@ class Celda:
         rayo = np.array([(x + 0.5 - ANCHO / 2) / focal, (ALTO / 2 - y - 0.5) / focal, -1.0])
         origen = self.datos.cam_xpos[self._camara]
         direccion = self.datos.cam_xmat[self._camara].reshape(3, 3) @ rayo
-        z = ALTURA_MESA + 2 * MEDIA_PIEZA
+        z = ALTURA_MESA + 2 * self._semilado
         return (origen + direccion * ((z - origen[2]) / direccion[2]))[:2]
 
     def _resolver(self, objetivo: np.ndarray, inicio: np.ndarray) -> np.ndarray:
@@ -357,15 +367,31 @@ class Celda:
         pinza = frozenset(nombre for nombre in PIEZAS if any({nombre, pad} in pares for pad in PADS))
         return Medicion(fase, float(self.datos.time), posiciones, doble, apoyo, pinza)
 
-    def desplazar_pieza(self, nombre: str, dx_mm: float, dy_mm: float) -> None:
-        """Aplica una traslación de prueba en el tablero y conserva altura y orientación."""
+    def desplazar_pieza(self, nombre: str, dx_mm: float, dy_mm: float, *, giro_deg: float = 0) -> None:
+        """Aplica una perturbación de pose de prueba y conserva la altura del cubo."""
         cuerpo = self.modelo.body(nombre)
         junta = int(cuerpo.jntadr[0])
         direccion = int(self.modelo.jnt_qposadr[junta])
         self.datos.qpos[direccion : direccion + 2] += np.array([dx_mm, dy_mm]) / 1000
+        if giro_deg:
+            tramo = slice(direccion + 3, direccion + 7)
+            antes = Rotation.from_quat(self.datos.qpos[tramo], scalar_first=True)
+            giro = Rotation.from_euler("z", giro_deg, degrees=True)
+            self.datos.qpos[tramo] = (giro * antes).as_quat(scalar_first=True)
         dof = int(self.modelo.jnt_dofadr[junta])
         self.datos.qvel[dof : dof + 6] = 0
         mj.mj_forward(self.modelo, self.datos)
+
+    def aparcar(self, cada: int) -> Iterator[Medicion]:
+        """Retira el brazo con la pinza abierta sin restablecer las piezas."""
+        articulaciones = self._resolver(np.asarray(self.robot.reposo), np.asarray(self.robot.semilla_ik))
+        retiro = (
+            "Retirada de visión",
+            self.datos.ctrl.copy(),
+            np.r_[articulaciones, self.robot.abierto],
+            round(0.8 / PASO),
+        )
+        yield from self._tramo(retiro, cada)
 
     def ciclo(
         self,
@@ -374,22 +400,27 @@ class Celda:
         *,
         observar: Callable[[], np.ndarray | None] | None = None,
         apertura_recogida_rad: float | None = None,
+        segunda_revision: bool = False,
     ) -> Iterator[Medicion]:
-        """Ejecuta el ciclo y permite actualizar XY al principio de la aproximación."""
+        """Ejecuta el ciclo y permite actualizar XY durante la aproximación."""
         aproximacion_s = 1.1
-        consignas = self._planificar(objetivo, aproximacion_s)
+        apertura = apertura_recogida_rad if observar is None else None
+        consignas = self._planificar(objetivo, aproximacion_s, apertura)
         desde = 0
+        inicio_tramo = 0.0
         if observar is not None:
-            desde = round(TIEMPO_REVISION / PASO)
-            yield from self._tramo(consignas[0], cada, hasta=desde)
-            nuevo_objetivo = observar()
-            if nuevo_objetivo is not None or apertura_recogida_rad is not None:
-                consignas = self._planificar(
-                    objetivo if nuevo_objetivo is None else nuevo_objetivo,
-                    aproximacion_s - TIEMPO_REVISION,
-                    apertura_recogida_rad,
-                )
-                desde = 0
+            revisiones = (TIEMPO_REVISION, TIEMPO_REVISION_TARDIA) if segunda_revision else (TIEMPO_REVISION,)
+            for revision in revisiones:
+                hasta = round((revision - inicio_tramo) / PASO)
+                yield from self._tramo(consignas[0], cada, desde=desde, hasta=hasta)
+                desde = hasta
+                nuevo = observar()
+                if nuevo is not None or apertura != apertura_recogida_rad:
+                    objetivo = objetivo if nuevo is None else nuevo
+                    apertura = apertura_recogida_rad
+                    consignas = self._planificar(objetivo, aproximacion_s - revision, apertura)
+                    desde = 0
+                    inicio_tramo = revision
         yield from self._tramo(consignas[0], cada, desde=desde)
         for consigna in consignas[1:]:
             yield from self._tramo(consigna, cada)

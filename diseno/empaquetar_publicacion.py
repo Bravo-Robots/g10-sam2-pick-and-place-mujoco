@@ -11,8 +11,9 @@ from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile
 
 RAIZ = Path(__file__).resolve().parents[1]
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 EVIDENCIA = RAIZ / "docs/evidencia/publicacion"
+RESERVADO = RAIZ / "docs/evidencia/reservado"
 TABLAS = {
     "contacto.csv": (EVIDENCIA / "datos/contacto.csv", 108),
     "limites.csv": (EVIDENCIA / "datos/limites.csv", 24),
@@ -22,6 +23,7 @@ TABLAS = {
     "verificacion_visual.csv": (EVIDENCIA / "datos/verificacion_visual.csv", 4),
     "correccion-xy.csv": (RAIZ / "docs/evidencia/correccion/resultados.csv", 104),
     "apertura-reducida.csv": (RAIZ / "docs/evidencia/correccion/apertura-reducida.csv", 252),
+    "recuperacion-reservada.csv": (RESERVADO / "resultados.csv", 56),
 }
 
 
@@ -65,6 +67,8 @@ def _dataset(destino: Path, revision: str) -> Path:
         "correccion-preagarre.md",
         "apertura-recogida.md",
         "comprobacion-deposito.md",
+        "protocolo-reservado.md",
+        "resultados-reservados.md",
     ):
         contenido = (RAIZ / "docs" / nombre).read_text(encoding="utf-8")
         for cambio in (
@@ -72,9 +76,25 @@ def _dataset(destino: Path, revision: str) -> Path:
             ("evidencia/correccion/resultados.csv", "../data/correccion-xy.csv"),
             ("evidencia/correccion/apertura-reducida.csv", "../data/apertura-reducida.csv"),
             ("evidencia/publicacion/datos/verificacion_visual.csv", "../data/verificacion_visual.csv"),
+            ("evidencia/reservado/resultados.csv", "../data/recuperacion-reservada.csv"),
+            ("evidencia/reservado/so101-segundo-clic.mp4", "../media/so101-segundo-clic.mp4"),
+            ("evidencia/reservado/openarm-segundo-clic.mp4", "../media/openarm-segundo-clic.mp4"),
+            (
+                "../diseno/README.md#entorno-y-modelos",
+                "https://github.com/david2526IA/sam2-robot-manipulation/blob/"
+                + revision
+                + "/diseno/README.md#entorno-y-modelos",
+            ),
         ):
             contenido = contenido.replace(*cambio)
         (carpeta / "documentacion" / nombre).write_text(contenido, encoding="utf-8")
+    registro = carpeta / "documentacion" / "evidencia" / "reservado"
+    registro.mkdir(parents=True, exist_ok=True)
+    for ruta in RESERVADO.iterdir():
+        if ruta.suffix == ".mp4":
+            copyfile(ruta, carpeta / "media" / ruta.name)
+        elif ruta.name != "resultados.csv":
+            copyfile(ruta, registro / ruta.name)
     for nombre in ("congelado.json", "evidencia/desarrollo/evaluacion.json", "evidencia/confirmatorio/iou.png"):
         original = RAIZ / "docs" / nombre
         copia = carpeta / "documentacion" / nombre

@@ -3,14 +3,20 @@
 **Autor** · [David](https://github.com/david2526IA)
 
 Selecciona una pieza en la cámara y sigue el ciclo de recogida y depósito de dos brazos simulados en
-MuJoCo. La demo permite probar perturbaciones tras el clic, actualizar la consigna antes del agarre y
-comprobar la máscara en la zona de destino cuando se despeja la cámara.
+MuJoCo. La demo permite desplazar la pieza tras el clic, corregir la trayectoria antes del agarre y
+comprobar su depósito con la cámara. Si se pierde la pieza, el brazo se retira, vuelve a observar
+y pide otro clic cuando la cámara no distingue cuál es.
 
 ![OpenArm v2 con apertura original y reducida al recoger junto a otra pieza](docs/evidencia/publicacion/media/agarre-piezas-cercanas.webp)
 
 [Vídeo de las piezas cercanas](docs/evidencia/publicacion/media/agarre-piezas-cercanas.mp4) · [Comparativa de la corrección XY](docs/evidencia/publicacion/media/correccion-visual.mp4) · [Instalar y abrir la demo](diseno/README.md#abrir-la-interfaz)
 
 ## Resultados de la manipulación
+
+En la comparación de recuperación con 28 condiciones por modo, el ciclo completo pasó de **14/28**
+con una sola revisión a **22/28** con la segunda revisión y recuperación. Los cuatro casos de
+oclusión con cubos gemelos quedaron a la espera de un nuevo clic. La reanudación se comprobó
+por separado en los dos brazos. [Resultados, datos y vídeos](docs/resultados-reservados.md).
 
 Se probaron 252 ciclos con dos brazos, tres estrategias y 84 condiciones. En los 80 casos con movimiento
 después del clic, el éxito pasó de **45/80** con la consigna inicial a **76/80** con corrección XY y a
@@ -20,7 +26,7 @@ después del clic, el éxito pasó de **45/80** con la consigna inicial a **76/8
 
 **English summary.** G10 benchmarks causal video segmentation with SAM 2.1 and contact-based pick and
 place in MuJoCo using SO-101 and OpenArm v2. The release includes the frozen 330-sequence study, a
-reproducible robot benchmark, and a local web demo.
+reproducible robot benchmark, and a local web demo with pre-grasp visual recovery.
 
 ## Estado
 
@@ -33,10 +39,11 @@ reproducible robot benchmark, and a local web demo.
 | SAM 2.1 `tiny` fotograma a fotograma | Hecho; coincide con el modo oficial en la prueba |
 | Cinco condiciones difíciles | Hechas |
 | Estudio confirmatorio (330 secuencias) | Hecho: H1 y H3 apoyadas, H2 no |
-| Integración continua en Linux, sin GPU | Estilo, pruebas del banco y lógica de manipulación |
+| Integración continua en Linux, sin GPU | Estilo, ciclo nominal y fallos de visión con los dos modelos MuJoCo |
 | Licencia | [MIT](LICENSE) para el código de este repositorio; SAM 2.1 conserva la suya |
-| Interfaz web | Selección por clic o teclado, perturbación, corrección y comprobación visual |
+| Interfaz web | Selección por clic o teclado, perturbación, recuperación visual y diagnóstico por ciclo |
 | Tarea de manipulación | Recogida y depósito en MuJoCo con SO-101 y brazo derecho de OpenArm v2 |
+| Hardware | [Protocolo y herramienta de calibración](docs/validacion-hardware.md); piloto pendiente de conectar el SO-101 |
 
 ## Evaluación reproducible de la célula
 

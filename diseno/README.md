@@ -20,6 +20,14 @@ La grabación y los resultados de la última ejecución de cada brazo se guardan
 de referencia la inferencia corre en CPU y el tiempo de grabación depende de la carga del equipo. La cámara comprueba la máscara en B al aparcar.
 [Estados de la comprobación visual](../docs/comprobacion-deposito.md)
 
+La demo ofrece tres modos: corrección con recuperación, corrección de una sola revisión y
+consigna inicial del clic. Para desplazar la pieza tras la primera revisión, elige esa incidencia y
+un desplazamiento distinto de cero. Para probar una oclusión, selecciona la incidencia antes de
+marcar el cubo. Con gemelos, usa la imagen del brazo aparcado para confirmar la pieza y volver a
+iniciar el ciclo. Cada grabación ofrece su propio diagnóstico JSONL, también disponible localmente
+en `salidas/web/<brazo>/eventos/`. Cuando se reanuda el ciclo, el campo `confirmacion_de`
+enlaza el diagnóstico anterior.
+
 ### Entorno y modelos
 
 En Linux con Python 3.11, FFmpeg y una biblioteca gráfica compatible con MuJoCo:
@@ -46,15 +54,7 @@ En una instalación limpia, descarga las versiones de referencia fijadas y conse
 de sus mallas. Los valores SHA-256 de los dos XML coinciden con los del banco evaluado.
 
 ```bash
-mkdir -p modelos
-git clone --filter=blob:none --sparse https://github.com/david2526IA/g15-so101-teleoperacion-gestual-agarre-deposito.git modelos/referencias-so101
-git -C modelos/referencias-so101 checkout 5c07f68f5694929a3a23b8f287f98a8ee6c2e68a
-git -C modelos/referencias-so101 sparse-checkout set Diseno_R02/referencia
-ln -s referencias-so101/Diseno_R02/referencia modelos/so101
-git clone --filter=blob:none --sparse https://github.com/enactic/openarm_mujoco.git modelos/referencias-openarm
-git -C modelos/referencias-openarm checkout 396c88d87fc7eb485e4497ac043c4d95f526139e
-git -C modelos/referencias-openarm sparse-checkout set v2
-ln -s referencias-openarm/v2 modelos/openarm
+bash scripts/preparar_modelos.sh
 ```
 
 `--robot openarm` selecciona OpenArm al arrancar. `--modelo` permite especificar otra ruta MJCF para el brazo
@@ -66,7 +66,7 @@ Si el entorno tiene PyTorch con CUDA, puedes seleccionar `--dispositivo cuda`.
 - **Bancada.** Tablero de 500 × 380 × 18 mm, bastidor de perfiles, patas con apoyos de goma, superficie de
   trabajo marcada, tornillería y un soporte en voladizo para cámara y luz. El OpenArm añade pedestal y brida.
 - **Óptica.** Cámara RGB de 640 × 480 con 46° de apertura vertical, perpendicular al tablero y a 382 mm de su
-  superficie. El plano de localización supone cubos de 30 mm y una calibración ideal de la cámara.
+  superficie. En la demo, el plano de localización está a la altura de cubos de 30 mm y la cámara tiene calibración ideal.
 - **Brazos.** Las mallas visibles, la cadena articular y sus límites proceden de los MJCF indicados. El OpenArm
   conserva su pinza de dos dedos acoplados. En la escena se ajustan el montaje y las superficies de contacto de
   los dedos. El OpenArm utiliza compensación de gravedad en MuJoCo. Los renders de Blender usan la pose

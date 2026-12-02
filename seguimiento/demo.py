@@ -3,25 +3,34 @@
 import json
 import shutil
 import subprocess
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from pathlib import Path
 from time import perf_counter
+from typing import Protocol
+from uuid import uuid4
 
 import cv2
 import numpy as np
 
-from .correccion import ObservacionInvalida, comprobar_correccion, proyectar
-from .manipulacion import ALTO, ANCHO, PASO, PIEZAS, Celda, Medicion, puntuar_ciclo
+from .correccion import (
+    ObservacionInvalida,
+    clic_recuperacion,
+    coincide_tono,
+    comprobar_correccion,
+    hay_gemelo,
+    proyectar,
+    tono_visible,
+)
+from .manipulacion import ALTO, ANCHO, PASO, PIEZAS, TIEMPO_REVISION, Celda, Medicion, puntuar_ciclo
 from .seguidores import Color, Flujo, Seguidor
-from .seleccion_sam2 import SeleccionSam2
 from .verificacion_deposito import verificar_deposito
 
 FPS = 10
 PASOS_POR_IMAGEN = round(1 / (PASO * FPS))
 IMAGENES_POR_MASCARA = FPS // 2
-TIEMPO_COMPARATIVA = 10.5
 TIEMPO_DESPLAZAMIENTO = 0.2
+DESPLAZAMIENTO_TARDIO = 0.4
 TURQUESA = np.array([59, 228, 185])
 
 
@@ -39,6 +48,16 @@ def _iou(mascara: np.ndarray, referencia: np.ndarray) -> float:
     return float(np.count_nonzero(mascara & referencia) / max(1, np.count_nonzero(mascara | referencia)))
 
 
+class SeguidorVisual(Protocol):
+    """Interfaz para segmentar un clic y actualizar su máscara con RGB."""
+
+    def seleccionar(self, imagen: np.ndarray, x: int, y: int) -> np.ndarray:
+        """Establece el objetivo y devuelve su máscara."""
+
+    def actualizar(self, imagen: np.ndarray) -> np.ndarray:
+        """Estima la máscara en la nueva imagen."""
+
+
 @dataclass(frozen=True)
 class Seleccion:
     """Resultado del clic en coordenadas del banco y su vista previa."""
@@ -49,23 +68,49 @@ class Seleccion:
     iou_inicial: float
     referencias: dict[str, Seguidor]
     area_mascara: int
+    tono: int | None
+    ambiguo: bool
+    clic: tuple[int, int]
+    reanuda_desde: str | None
 
 
 class Demo:
     """Gestiona una selección y un ciclo por escena, para la web y la reproducción."""
 
-    def __init__(self, referencia: Path, dispositivo: str, robot: str = "so101") -> None:
+    def __init__(
+        self,
+        referencia: Path,
+        dispositivo: str,
+        robot: str = "so101",
+        *,
+        lado_mm: float = 30,
+        seguidor: SeguidorVisual | None = None,
+    ) -> None:
         """Prepara el seguidor y la escena de manipulación."""
-        self.seguidor = SeleccionSam2(dispositivo)
-        self.celda = Celda(referencia, robot)
-        self.seleccion: Seleccion | None = None
+        if seguidor is None:
+            from .seleccion_sam2 import SeleccionSam2
 
-    def seleccionar(self, x: int, y: int) -> Seleccion:
-        """Obtiene el punto de agarre por segmentación y proyección calibrada."""
+            seguidor = SeleccionSam2(dispositivo)
+        self.seguidor = seguidor
+        self.celda = Celda(referencia, robot, lado_mm=lado_mm)
+        self.seleccion: Seleccion | None = None
+        self.confirmacion_pendiente: str | None = None
+
+    def reiniciar(self) -> None:
+        """Cancela selecciones y devuelve la escena a su posición inicial."""
+        self.confirmacion_pendiente = None
         self.seleccion = None
+        self.celda.reiniciar()
+
+    def seleccionar(self, x: int, y: int, *, confirmacion: str | None = None, gemelos: bool = False) -> Seleccion:
+        """Segmenta un clic nuevo o una confirmación tras aparcar el brazo."""
         if not (0 <= x < ANCHO and 0 <= y < ALTO):
             raise ValueError("El punto queda fuera de la imagen.")
-        self.celda.reiniciar()
+        if confirmacion is not None and confirmacion != self.confirmacion_pendiente:
+            raise ValueError("La confirmación ya no está disponible. Reinicia y selecciona la pieza.")
+        if confirmacion is None:
+            self.reiniciar()
+            self.celda.piezas_gemelas(gemelos)
         imagen = self.celda.imagen()
         mascara = self.seguidor.seleccionar(imagen, x, y)
         if not mascara[y, x]:
@@ -78,6 +123,7 @@ class Demo:
         referencias = {seguidor.nombre: seguidor for seguidor in (Color(), Flujo())}
         for seguidor in referencias.values():
             seguidor.iniciar(imagen, mascara)
+        tono = tono_visible(imagen, mascara)
         self.seleccion = Seleccion(
             punto,
             _mezclar(imagen, mascara, x, y),
@@ -85,7 +131,13 @@ class Demo:
             iou,
             referencias,
             int(np.count_nonzero(mascara)),
+            tono,
+            hay_gemelo(self.celda, imagen, mascara, tono),
+            (x, y),
+            confirmacion,
         )
+        self.confirmacion_pendiente = None
+        self.celda.datos.time = 0
         return self.seleccion
 
     def movimiento(
@@ -96,8 +148,14 @@ class Demo:
         corregir: bool,
         desplazamiento_mm: tuple[float, float] = (0, 0),
         reducir_apertura: bool = True,
+        robusto: bool = False,
+        momento: float = TIEMPO_DESPLAZAMIENTO,
+        ocluir_revision: bool = False,
+        intervencion: Callable[[], None] | None = None,
+        eventos: list[dict] | None = None,
     ) -> Iterator[Medicion]:
-        """Recorre el ciclo de la interfaz y anota la consigna que se ejecuta."""
+        """Recorre el ciclo, revalida la visión y anota decisiones y transiciones."""
+        robusto = robusto and corregir
         inicial_mm = (seleccion.coordenadas * 1000).tolist()
         apertura = self.celda.robot.apertura_recogida_rad if corregir and reducir_apertura else None
         control.update(
@@ -108,39 +166,122 @@ class Demo:
         if any(desplazamiento_mm) and seleccion.objetivo_evaluacion is None:
             raise ValueError("Selecciona una pieza válida para desplazarla en la prueba.")
 
-        def observar() -> np.ndarray | None:
-            inicio = perf_counter()
-            control["t_revision_s"] = round(float(self.celda.datos.time), 3)
-            try:
-                mascara = self.seguidor.actualizar(self.celda.imagen())
-                punto, distancia = comprobar_correccion(
-                    self.celda, mascara, seleccion.coordenadas, seleccion.area_mascara
-                )
-            finally:
-                control["revision_ms"] = (perf_counter() - inicio) * 1000
+        def evento(tipo: str, **datos: object) -> None:
+            if eventos is not None:
+                eventos.append({"evento": tipo, "t_sim_s": round(float(self.celda.datos.time), 3), **datos})
+
+        def validar(imagen: np.ndarray, mascara: np.ndarray) -> np.ndarray:
+            punto, distancia = comprobar_correccion(self.celda, mascara, seleccion.coordenadas, seleccion.area_mascara)
+            if robusto and seleccion.tono is not None and not coincide_tono(imagen, mascara, seleccion.tono):
+                raise ObservacionInvalida("La pieza no presenta el aspecto de la selección inicial.")
             control["desplazamiento_estimado_mm"] = distancia
             if apertura is not None:
                 control["apertura_recogida_rad"] = apertura
-            if distancia < 1:
-                control["revision"] = "sin_cambios"
-                return None
-            control.update(revision="ajustada", xy_mando_mm=(punto * 1000).tolist())
             return punto
 
+        def observar() -> np.ndarray | None:
+            inicio = perf_counter()
+            instante = round(float(self.celda.datos.time), 3)
+            control["t_revision_s"] = instante
+            diagnostico: dict = {"evento": "revision", "t_sim_s": instante}
+            if eventos is not None:
+                eventos.append(diagnostico)
+            try:
+                imagen = self.celda.imagen()
+                if ocluir_revision and instante == TIEMPO_REVISION:
+                    imagen[60:300, 240:440] = (59, 64, 69)
+                    evento("occlusion_simulada")
+                punto = validar(imagen, self.seguidor.actualizar(imagen))
+            finally:
+                control["revision_ms"] = (perf_counter() - inicio) * 1000
+                diagnostico["latencia_ms"] = round(control["revision_ms"], 2)
+            mando = np.asarray(control["xy_mando_mm"]) / 1000
+            if np.linalg.norm(punto - mando) < 0.001:
+                control.setdefault("revision", "sin_cambios")
+                evento("consigna_confirmada")
+                return None
+            control.update(revision="ajustada", xy_mando_mm=(punto * 1000).tolist())
+            evento("consigna_actualizada", xy_mm=control["xy_mando_mm"])
+            return punto
+
+        fase = None
+
+        def registrar(muestra: Medicion) -> None:
+            nonlocal fase
+            if muestra.fase != fase:
+                fase = muestra.fase
+                evento("fase", fase=fase)
+
+        def aparcar() -> Iterator[Medicion]:
+            for muestra in self.celda.aparcar(PASOS_POR_IMAGEN):
+                registrar(muestra)
+                yield muestra
+
+        def confirmar(motivo: str) -> None:
+            control.update(revision="rechazada", recuperacion="requiere_clic", motivo=motivo)
+            evento("confirmacion_requerida", motivo=motivo)
+
+        evento(
+            "seleccion",
+            robot=self.celda.robot.nombre,
+            corregir=corregir,
+            robusto=robusto,
+            clic=seleccion.clic,
+            xy_mm=inicial_mm,
+            confirmacion_de=seleccion.reanuda_desde,
+        )
         try:
             for muestra in self.celda.ciclo(
                 seleccion.coordenadas,
                 PASOS_POR_IMAGEN,
                 observar=observar if corregir else None,
                 apertura_recogida_rad=apertura,
+                segunda_revision=robusto,
             ):
-                if any(desplazamiento_mm) and round(muestra.tiempo, 3) == TIEMPO_DESPLAZAMIENTO:
-                    assert seleccion.objetivo_evaluacion is not None
-                    self.celda.desplazar_pieza(seleccion.objetivo_evaluacion, *desplazamiento_mm)
-                    control["t_desplazamiento_s"] = TIEMPO_DESPLAZAMIENTO
+                registrar(muestra)
+                if round(muestra.tiempo, 3) == momento:
+                    if any(desplazamiento_mm):
+                        assert seleccion.objetivo_evaluacion is not None
+                        self.celda.desplazar_pieza(seleccion.objetivo_evaluacion, *desplazamiento_mm)
+                        control["t_desplazamiento_s"] = momento
+                        evento("desplazamiento_simulado", xy_mm=desplazamiento_mm)
+                    if intervencion is not None:
+                        intervencion()
                 yield muestra
         except ObservacionInvalida as error:
-            control.update(revision="rechazada", motivo=str(error))
+            evento("perdida_de_vision", motivo=str(error))
+            if not robusto:
+                control.update(revision="rechazada", motivo=str(error))
+                return
+            yield from aparcar()
+            try:
+                if seleccion.ambiguo:
+                    raise ObservacionInvalida("Hay piezas de aspecto igual. Confirma la pieza con otro clic.")
+                imagen = self.celda.imagen()
+                x, y = clic_recuperacion(self.celda, imagen, seleccion.tono, seleccion.area_mascara)
+                mascara = self.seguidor.seleccionar(imagen, x, y)
+                punto = validar(imagen, mascara)
+                for referencia in seleccion.referencias.values():
+                    referencia.iniciar(imagen, mascara)
+            except ObservacionInvalida as duda:
+                confirmar(str(duda))
+                return
+            control.update(
+                revision="ajustada",
+                recuperacion="automatica",
+                xy_mando_mm=(punto * 1000).tolist(),
+            )
+            evento("recuperacion_automatica", xy_mm=control["xy_mando_mm"])
+            try:
+                for muestra in self.celda.ciclo(
+                    punto, PASOS_POR_IMAGEN, observar=observar, apertura_recogida_rad=apertura, segunda_revision=True
+                ):
+                    registrar(muestra)
+                    yield muestra
+            except ObservacionInvalida as segunda_perdida:
+                evento("perdida_de_vision", motivo=str(segunda_perdida))
+                yield from aparcar()
+                confirmar("Se perdió la pieza de nuevo. Confírmala con otro clic.")
 
     def ejecutar(
         self,
@@ -149,6 +290,9 @@ class Demo:
         corregir: bool = False,
         desplazamiento_mm: tuple[float, float] = (0, 0),
         reducir_apertura: bool = True,
+        robusto: bool = True,
+        momento: float = TIEMPO_DESPLAZAMIENTO,
+        ocluir_revision: bool = False,
     ) -> dict:
         """Ejecuta el ciclo, guarda el vídeo y las mediciones y consume la selección."""
         seleccion = self.seleccion
@@ -159,11 +303,19 @@ class Demo:
             raise RuntimeError("Instala FFmpeg para grabar el ciclo.")
         self.seleccion = None
         destino.mkdir(parents=True, exist_ok=True)
+        ciclo_id = uuid4().hex
+        registros = destino / "eventos"
+        registros.mkdir(exist_ok=True)
+        eventos: list[dict] = []
+        if seleccion.reanuda_desde is not None:
+            desplazamiento_mm = (0, 0)
+            ocluir_revision = False
         parcial = destino / "ciclo.tmp.mp4"
         pos_iniciales = {nombre: self.celda.datos.body(nombre).xpos.copy() for nombre in PIEZAS}
         traza = []
         muestras = []
         comparativa = None
+        tiempo_comparativa = None
         control: dict = {}
         verificacion: dict = {"estado": "no_evaluada"}
         comando = [
@@ -206,10 +358,15 @@ class Demo:
                     corregir=corregir,
                     desplazamiento_mm=desplazamiento_mm,
                     reducir_apertura=reducir_apertura,
+                    robusto=robusto,
+                    momento=momento,
+                    ocluir_revision=ocluir_revision,
+                    eventos=eventos,
                 )
                 for indice, medicion in enumerate(movimiento, start=1):
                     muestras.append(medicion)
-                    if indice % IMAGENES_POR_MASCARA == 0:
+                    preagarre = medicion.fase in ("Aproximación", "Retirada de visión")
+                    if indice % IMAGENES_POR_MASCARA == 0 and not (robusto and corregir and preagarre):
                         imagen = self.celda.imagen()
                         mascaras = {"sam2": self.seguidor.actualizar(imagen)}
                         mascaras.update(
@@ -234,8 +391,9 @@ class Demo:
                                 "referencias": {metodo: ious[metodo] for metodo in seleccion.referencias},
                             }
                         )
-                        if tiempo == TIEMPO_COMPARATIVA:
+                        if medicion.fase == "Estabilización" and comparativa is None:
                             comparativa = self._comparativa(imagen, mascaras, ious, seleccion.objetivo_evaluacion)
+                            tiempo_comparativa = tiempo
                     vista = self.celda.imagen("general")
                     fase = medicion.fase.upper().translate(str.maketrans("Ó", "O"))
                     if control.get("revision") == "ajustada" and 0.3 < medicion.tiempo < 1.1:
@@ -252,8 +410,11 @@ class Demo:
                     for _ in range(FPS):
                         video.stdin.write(cierre)
                 if control.get("revision") == "rechazada":
+                    mensaje = (
+                        "CONFIRMA CON OTRO CLIC" if control.get("recuperacion") == "requiere_clic" else "CICLO DETENIDO"
+                    )
                     pausa = self._cuadro(
-                        self.celda.imagen(), self.celda.imagen("general"), "CICLO DETENIDO", self.celda.datos.time
+                        self.celda.imagen(), self.celda.imagen("general"), mensaje, self.celda.datos.time
                     ).tobytes()
                     for _ in range(FPS):
                         video.stdin.write(pausa)
@@ -262,20 +423,38 @@ class Demo:
                     raise RuntimeError("FFmpeg no pudo codificar el ciclo.")
             resultado = {
                 "robot": self.celda.robot.nombre,
-                "tiempo_comparativa_s": TIEMPO_COMPARATIVA,
+                "ciclo_id": ciclo_id,
+                "tiempo_comparativa_s": tiempo_comparativa,
                 "control": control,
                 "verificacion_visual": verificacion,
             } | self._resultado(seleccion, pos_iniciales, muestras, traza)
+            eventos.append(
+                {
+                    "evento": "resultado",
+                    "t_sim_s": round(float(self.celda.datos.time), 3),
+                    "exito": resultado["exito"],
+                    "verificacion_visual": verificacion["estado"],
+                }
+            )
             parcial.replace(destino / "ciclo.mp4")
             if comparativa is not None:
                 cv2.imwrite(str(destino / "comparativa.png"), cv2.cvtColor(comparativa, cv2.COLOR_RGB2BGR))
             (destino / "resultado.json").write_text(
                 json.dumps(resultado, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
             )
+            if control.get("recuperacion") == "requiere_clic":
+                self.confirmacion_pendiente = ciclo_id
             return resultado
+        except (ValueError, RuntimeError, OSError) as error:
+            eventos.append({"evento": "error", "t_sim_s": round(float(self.celda.datos.time), 3), "motivo": str(error)})
+            raise
         finally:
+            (registros / f"{ciclo_id}.jsonl").write_text(
+                "".join(json.dumps(evento, ensure_ascii=False) + "\n" for evento in eventos), encoding="utf-8"
+            )
             parcial.unlink(missing_ok=True)
-            self.celda.reiniciar()
+            if self.confirmacion_pendiente is None:
+                self.celda.reiniciar()
 
     def _cuadro(self, cenital: np.ndarray, general: np.ndarray, fase: str, tiempo: float) -> np.ndarray:
         cuadro = np.hstack((cenital, general))

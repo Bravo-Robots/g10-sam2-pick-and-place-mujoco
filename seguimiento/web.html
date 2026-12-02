@@ -74,7 +74,8 @@
         <select id="robot" disabled></select>
         <label for="control">Control del agarre</label>
         <select id="control" disabled>
-          <option value="corregido">Con corrección visual</option>
+          <option value="robusto">Corrección con recuperación</option>
+          <option value="corregido">Corrección de una sola revisión</option>
           <option value="actual">Con la posición del clic</option>
         </select>
         <label for="desplazamiento">Movimiento después del clic</label>
@@ -87,6 +88,13 @@
           <option value="0,18">+18 mm en Y</option>
           <option value="0,-18">−18 mm en Y</option>
         </select>
+        <label for="incidencia">Incidencia simulada</label>
+        <select id="incidencia" disabled>
+          <option value="ninguna">Ninguna</option>
+          <option value="tardia">Desplazamiento tras la primera revisión</option>
+          <option value="oculta">Pérdida temporal de visión</option>
+          <option value="gemelos">Pérdida de visión con cubos gemelos</option>
+        </select>
         <p id="estado" role="status">Cargando la cámara…</p>
         <div class="acciones">
           <button type="button" id="ejecutar" disabled>Iniciar ciclo</button>
@@ -97,6 +105,7 @@
     </div>
     <section id="reproduccion" hidden>
       <h2>Grabación del ciclo</h2>
+      <p><a id="registro" download style="color: var(--accent)">Descargar diagnóstico del ciclo</a></p>
       <video id="video" controls playsinline preload="auto" aria-label="Seguimiento y ciclo del brazo"></video>
     </section>
   </main>
@@ -107,6 +116,8 @@
     const brazo = document.querySelector("#robot");
     const control = document.querySelector("#control");
     const desplazamiento = document.querySelector("#desplazamiento");
+    const incidencia = document.querySelector("#incidencia");
+    const registro = document.querySelector("#registro");
     const ejecutar = document.querySelector("#ejecutar");
     const limpiar = document.querySelector("#limpiar");
     const medidas = document.querySelector("#medidas");
@@ -114,6 +125,7 @@
     const video = document.querySelector("#video");
     let original = new Image();
     let imagen = original, punto = [320, 240], mira = false, cargando = true, lista = false;
+    let pendiente = null, reanudado = false;
 
     function dibujar() {
       if (imagen.complete && imagen.naturalWidth) contexto.drawImage(imagen, 0, 0);
@@ -132,8 +144,10 @@
       lienzo.setAttribute("aria-disabled", String(ocupada));
       limpiar.disabled = ocupada;
       brazo.disabled = ocupada;
-      control.disabled = ocupada;
-      desplazamiento.disabled = ocupada;
+      const confirmando = pendiente !== null || reanudado;
+      control.disabled = ocupada || confirmando;
+      desplazamiento.disabled = ocupada || confirmando;
+      incidencia.disabled = ocupada || confirmando;
       ejecutar.disabled = ocupada || !lista;
     }
 
@@ -163,17 +177,23 @@
       if (cargando) return;
       lista = false;
       mira = false;
-      restaurar();
+      const confirmacion = pendiente;
+      if (confirmacion === null) restaurar();
       habilitar(true);
       estado.textContent = "SAM 2.1 está segmentando la selección…";
       try {
-        const {seleccion, xy_mm} = await solicitar("/seleccion", {x, y});
+        const {seleccion, xy_mm} = await solicitar("/seleccion", {
+          x, y, confirmacion, gemelos: incidencia.value === "gemelos"
+        });
+        pendiente = null;
+        reanudado = confirmacion !== null;
         const vista = new Image();
         vista.src = "data:image/png;base64," + seleccion;
         await vista.decode();
         imagen = vista;
         dibujar();
-        estado.textContent = "Pieza marcada. Inicia el ciclo para recogerla y depositarla.";
+        estado.textContent = reanudado ? "Pieza confirmada. Inicia el ciclo para continuar."
+          : "Pieza marcada. Inicia el ciclo para recogerla y depositarla.";
         mostrarMedidas([["Centro X", xy_mm[0] + " mm"], ["Centro Y", xy_mm[1] + " mm"]]);
         lista = true;
       } catch (error) {
@@ -224,13 +244,29 @@
       estado.textContent = "Simulando el ciclo y guardando la grabación…";
       try {
         const resultado = await solicitar("/ciclo", {
-          corregir: control.value === "corregido",
-          desplazamiento_mm: desplazamiento.value.split(",").map(Number)
+          corregir: control.value !== "actual",
+          robusto: control.value === "robusto",
+          incidencia: reanudado ? "ninguna" : incidencia.value,
+          desplazamiento_mm: reanudado ? [0, 0] : desplazamiento.value.split(",").map(Number)
         });
+        reanudado = false;
         estado.textContent = resultado.control.motivo || (resultado.exito
           ? "Ciclo completado. Pieza depositada y liberada."
           : "El ciclo no cumplió los criterios de agarre y depósito.");
         const filas = [];
+        if (resultado.control.recuperacion === "automatica") {
+          filas.push(["Recuperación", "El brazo se apartó y volvió a localizar la pieza"]);
+        }
+        const consulta = "robot=" + encodeURIComponent(brazo.value) + "&ciclo=" + resultado.ciclo_id;
+        registro.href = "/eventos.jsonl?" + consulta;
+        if (resultado.control.recuperacion === "requiere_clic") {
+          pendiente = resultado.ciclo_id;
+          const foto = new Image();
+          foto.src = "/recuperacion.png?" + consulta;
+          await foto.decode();
+          imagen = foto;
+          dibujar();
+        }
         if ("desplazamiento_estimado_mm" in resultado.control) {
           const ajuste = resultado.control.revision === "ajustada"
             ? resultado.control.desplazamiento_estimado_mm.toFixed(1) : "0";
@@ -266,6 +302,8 @@
     limpiar.addEventListener("click", async () => {
       lista = false;
       mira = false;
+      pendiente = null;
+      reanudado = false;
       restaurar();
       habilitar(true);
       try {
@@ -280,10 +318,13 @@
     async function cargarBrazo() {
       lista = false;
       mira = false;
+      pendiente = null;
+      reanudado = false;
       habilitar(true);
       try {
         const foto = new Image();
-        foto.src = "/banco.png?robot=" + encodeURIComponent(brazo.value);
+        foto.src = "/banco.png?robot=" + encodeURIComponent(brazo.value)
+          + "&gemelos=" + (incidencia.value === "gemelos" ? "1" : "0");
         await foto.decode();
         original = foto;
         restaurar();
@@ -308,6 +349,7 @@
     }
 
     brazo.addEventListener("change", cargarBrazo);
+    incidencia.addEventListener("change", cargarBrazo);
     iniciar();
   </script>
 </body>

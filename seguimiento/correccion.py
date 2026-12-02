@@ -1,5 +1,6 @@
 """Proyección y comprobaciones de la segunda observación de la pieza."""
 
+import cv2
 import numpy as np
 
 from .manipulacion import Celda
@@ -35,3 +36,59 @@ def comprobar_correccion(
     if distancia_mm > 30:
         raise ObservacionInvalida("La pieza detectada está demasiado lejos del clic inicial.")
     return punto, distancia_mm
+
+
+def tono_visible(imagen: np.ndarray, mascara: np.ndarray) -> int | None:
+    """Estima el tono de una región con cromaticidad suficiente."""
+    hsv = cv2.cvtColor(imagen, cv2.COLOR_RGB2HSV)
+    cromatica = mascara & (hsv[..., 1] >= 75) & (hsv[..., 2] >= 40)
+    if np.count_nonzero(cromatica) < 0.45 * np.count_nonzero(mascara) or not cromatica.any():
+        return None
+    histograma = np.bincount(hsv[..., 0][cromatica], minlength=180)
+    return int(np.argmax(histograma))
+
+
+def _diferencia_tono(izquierda: np.ndarray | int, derecha: int) -> np.ndarray:
+    return np.abs(((np.asarray(izquierda, dtype=int) - derecha + 90) % 180) - 90)
+
+
+def coincide_tono(imagen: np.ndarray, mascara: np.ndarray, inicial: int | None) -> bool:
+    """Compara la apariencia antes de reutilizar una máscara tras perder visibilidad."""
+    actual = tono_visible(imagen, mascara)
+    return inicial is not None and actual is not None and bool(_diferencia_tono(actual, inicial) <= 12)
+
+
+def _regiones(
+    celda: Celda, imagen: np.ndarray, tono: int, area: int, excluir: np.ndarray | None = None
+) -> list[np.ndarray]:
+    hsv = cv2.cvtColor(imagen, cv2.COLOR_RGB2HSV)
+    candidatos = (_diferencia_tono(hsv[..., 0], tono) <= 12) & (hsv[..., 1] >= 75) & (hsv[..., 2] >= 40)
+    if excluir is not None:
+        vecinos = cv2.dilate(excluir.astype("uint8"), np.ones((5, 5), "uint8")).astype(bool)
+        candidatos &= ~vecinos
+    _, regiones, estadistica, _ = cv2.connectedComponentsWithStats(candidatos.astype("uint8"))
+    resultados = []
+    for i, tamano in enumerate(estadistica[1:, cv2.CC_STAT_AREA], start=1):
+        if 0.5 * area <= tamano <= 1.5 * area:
+            mascara = regiones == i
+            try:
+                proyectar(celda, mascara)
+            except ObservacionInvalida:
+                continue
+            resultados.append(mascara)
+    return resultados
+
+
+def hay_gemelo(celda: Celda, imagen: np.ndarray, mascara: np.ndarray, tono: int | None) -> bool:
+    """Busca una segunda región parecida dentro de la zona de recogida."""
+    return tono is None or bool(_regiones(celda, imagen, tono, int(mascara.sum()), excluir=mascara))
+
+
+def clic_recuperacion(celda: Celda, imagen: np.ndarray, tono: int | None, area: int) -> tuple[int, int]:
+    """Entrega un punto interior si hay un solo candidato por apariencia en la bancada."""
+    regiones = [] if tono is None else _regiones(celda, imagen, tono, area)
+    if len(regiones) != 1:
+        raise ObservacionInvalida("La cámara no distingue una única pieza. Confírmala con otro clic.")
+    y, x = np.nonzero(regiones[0])
+    centro = np.argmin((x - x.mean()) ** 2 + (y - y.mean()) ** 2)
+    return int(x[centro]), int(y[centro])
