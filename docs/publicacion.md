@@ -3,8 +3,8 @@
 | Entrega | Destino | Contenido |
 | --- | --- | --- |
 | GitHub de David | `david2526IA/sam2-robot-manipulation` | Código, demo, protocolos, datos, informe y evidencia gráfica. Autoría visible de David. |
-| GitHub de Bravo Robots | `Bravo-Robots/sam2-robot-manipulation` | La misma revisión de código y pruebas, con README y cita para Bravo Robots. |
-| Hugging Face | `bravo-robots/g10-sam2-manipulacion` | Trece configuraciones de evaluación, informe, protocolos, licencias y vídeos. |
+| GitHub de Bravo Robots | `Bravo-Robots/g10-sam2-pick-and-place-mujoco` | La misma revisión de código y pruebas, con README y cita para Bravo Robots. |
+| Hugging Face | `bravo-robots/g10-sam2-pick-and-place-mujoco` | Trece configuraciones de evaluación, informe, protocolos, licencias y vídeos. |
 
 El ZIP de diseño es un activo de la release de GitHub e incluye Blender, FreeCAD, STEP, renders y licencias.
 El código de exportación forma parte del repositorio. La [guía de la célula](../diseno/README.md) fija

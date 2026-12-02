@@ -1,5 +1,6 @@
 ---
 license: mit
+pretty_name: "G10 · Recogida y depósito con SAM 2.1, SO-101 y OpenArm v2 en MuJoCo"
 language:
 - es
 tags:
@@ -64,7 +65,7 @@ configs:
     path: data/ablacion-control.csv
 ---
 
-# G10 · Evaluación de manipulación visual con SAM 2.1
+# G10 · Recogida y depósito con SAM 2.1, SO-101 y OpenArm v2 en MuJoCo
 
 **David y Bravo Robots** · MuJoCo con SO-101 y OpenArm v2 · Código de referencia `{{REVISION}}`
 
@@ -101,7 +102,7 @@ de recuperación incluye cubos de 27, 30 y 33 mm; las pruebas anteriores usan cu
 - [Aportación de las mejoras del ciclo](documentacion/resultados-ablacion.md)
 - [Validación de la v0.3.1](documentacion/resultados-cierre.md) · [SO-101 tras un segundo clic](media/so101-confirmacion-deposito.mp4) · [OpenArm tras un segundo clic](media/openarm-confirmacion-deposito.mp4)
 - [Comparación visual de la apertura](media/agarre-piezas-cercanas.mp4) · [Demostración de la corrección XY](media/correccion-visual.mp4)
-- [Código en GitHub de David](https://github.com/david2526IA/sam2-robot-manipulation) · [Código en GitHub de Bravo Robots](https://github.com/Bravo-Robots/sam2-robot-manipulation)
+- [Código en GitHub de David](https://github.com/david2526IA/sam2-robot-manipulation) · [Código en GitHub de Bravo Robots](https://github.com/Bravo-Robots/g10-sam2-pick-and-place-mujoco)
 
 Los datos tabulares de G10 usan la [licencia MIT](LICENSE). Las referencias robóticas mostradas en los
 renders conservan sus avisos [SO-101](licencias/Apache-2.0-SO-101.txt) y [OpenArm](licencias/Apache-2.0-OpenArm.txt).

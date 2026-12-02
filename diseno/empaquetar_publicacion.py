@@ -150,7 +150,7 @@ def _bravo(personal: Path, destino: Path) -> None:
                     )
                     .replace(
                         "https://github.com/david2526IA/sam2-robot-manipulation",
-                        "https://github.com/Bravo-Robots/sam2-robot-manipulation",
+                        "https://github.com/Bravo-Robots/g10-sam2-pick-and-place-mujoco",
                     )
                     .encode()
                 )

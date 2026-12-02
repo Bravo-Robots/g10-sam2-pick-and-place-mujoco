@@ -1,4 +1,4 @@
-# G10 · Manipulación visual con SAM 2.1, SO-101 y OpenArm v2
+# G10 · Recogida y depósito con SAM 2.1, SO-101 y OpenArm v2 en MuJoCo
 
 **Autor** · [David](https://github.com/david2526IA)
 
@@ -18,7 +18,8 @@ Los depósitos completos pasaron de **25/52** con una revisión a **30/52** con 
 revisión, **36/52** al añadir recuperación y **44/52** al ajustar la altura. Los ocho casos
 ambiguos terminaron con la pinza abierta a la espera de un nuevo clic.
 [Resultados y aporte de cada mejora](docs/resultados-ablacion.md) ·
-[Validación en la web y vídeos](docs/resultados-cierre.md).
+[Validación en la web y vídeos](docs/resultados-cierre.md) ·
+[Datos en Hugging Face](https://huggingface.co/datasets/bravo-robots/g10-sam2-pick-and-place-mujoco).
 
 Se probaron 252 ciclos con dos brazos, tres estrategias y 84 condiciones. En los 80 casos con movimiento
 después del clic, el éxito pasó de **45/80** con la consigna inicial a **76/80** con corrección XY y a

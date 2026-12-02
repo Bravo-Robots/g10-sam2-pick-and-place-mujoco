@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Si utilizas este software o sus resultados, cita esta versión del proyecto."
-title: "G10: Manipulación visual con SAM 2.1, SO-101 y OpenArm v2"
+title: "G10 · Recogida y depósito con SAM 2.1, SO-101 y OpenArm v2 en MuJoCo"
 type: software
 license: MIT
 repository-code: "https://github.com/david2526IA/sam2-robot-manipulation"
