@@ -57,3 +57,17 @@ contactos y las máscaras de referencia del simulador se usan para evaluar. La c
 visual detecta un cambio de apariencia en B usando RGB de la escena y busca estabilidad
 en dos capturas consecutivas con el brazo aparcado.
 [Protocolo e incidencias](protocolo-reservado.md) · [Resultados](resultados-reservados.md).
+
+
+## Estado de la demo web
+
+El servidor procesa las solicitudes en serie. Cada brazo tiene una revisión de escena.
+La interfaz recibe esa revisión con `GET /banco.png`, en la cabecera `X-Revision-Escena`,
+y la envía como `revision` al seleccionar, ejecutar o reiniciar. Cada orden aceptada para
+procesamiento emite una revisión nueva. Si una pestaña conserva una revisión anterior, el
+servidor responde HTTP 409 y la interfaz vuelve a cargar la escena antes de aceptar otro clic.
+
+El vídeo y el JSONL se sirven por el mismo identificador de ciclo, así una grabación abierta
+sigue correspondiendo a su diagnóstico al realizar otro intento. Los ficheros quedan en
+`salidas/web/<brazo>/videos/` y `salidas/web/<brazo>/eventos/`. El servidor local conserva
+un estado compartido por brazo y serializa el trabajo de MuJoCo.

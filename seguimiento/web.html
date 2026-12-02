@@ -125,7 +125,7 @@
     const video = document.querySelector("#video");
     let original = new Image();
     let imagen = original, punto = [320, 240], mira = false, cargando = true, lista = false;
-    let pendiente = null, reanudado = false;
+    let pendiente = null, reanudado = false, revision = null;
 
     function dibujar() {
       if (imagen.complete && imagen.naturalWidth) contexto.drawImage(imagen, 0, 0);
@@ -155,9 +155,11 @@
       const respuesta = await fetch(ruta, {
         method: "POST",
         headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({robot: brazo.value, ...datos})
+        body: JSON.stringify({robot: brazo.value, revision, ...datos})
       });
       const json = await respuesta.json();
+      if (respuesta.status === 409) await cargarBrazo();
+      if (json.revision) revision = json.revision;
       if (!respuesta.ok) throw new Error(json.error);
       return json;
     }
@@ -293,7 +295,7 @@
           ["Movimiento de la otra pieza", resultado.movimiento_otra_pieza_mm + " mm"]
         );
         mostrarMedidas(filas);
-        video.src = "/ciclo.mp4?robot=" + encodeURIComponent(brazo.value) + "&t=" + Date.now();
+        video.src = "/ciclo.mp4?" + consulta;
         reproduccion.hidden = false;
       } catch (error) {
         estado.textContent = error.message;
@@ -322,13 +324,22 @@
       mira = false;
       pendiente = null;
       reanudado = false;
+      revision = null;
       habilitar(true);
       try {
+        const respuesta = await fetch("/banco.png?robot=" + encodeURIComponent(brazo.value)
+          + "&gemelos=" + (incidencia.value === "gemelos" ? "1" : "0"));
+        if (!respuesta.ok) throw new Error();
+        const url = URL.createObjectURL(await respuesta.blob());
         const foto = new Image();
-        foto.src = "/banco.png?robot=" + encodeURIComponent(brazo.value)
-          + "&gemelos=" + (incidencia.value === "gemelos" ? "1" : "0");
-        await foto.decode();
+        try {
+          foto.src = url;
+          await foto.decode();
+        } finally {
+          URL.revokeObjectURL(url);
+        }
         original = foto;
+        revision = respuesta.headers.get("X-Revision-Escena");
         restaurar();
       } catch {
         estado.textContent = "No se pudo cargar la cámara del brazo.";

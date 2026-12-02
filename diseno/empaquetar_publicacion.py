@@ -11,10 +11,11 @@ from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile
 
 RAIZ = Path(__file__).resolve().parents[1]
-VERSION = "0.3.1"
+VERSION = "0.3.2"
 EVIDENCIA = RAIZ / "docs/evidencia/publicacion"
 RESERVADO = RAIZ / "docs/evidencia/reservado"
 CIERRE = RAIZ / "docs/evidencia/cierre"
+ABLACION = RAIZ / "docs/evidencia/ablacion"
 TABLAS = {
     "contacto.csv": (EVIDENCIA / "datos/contacto.csv", 108),
     "limites.csv": (EVIDENCIA / "datos/limites.csv", 24),
@@ -27,6 +28,7 @@ TABLAS = {
     "recuperacion-reservada.csv": (RESERVADO / "resultados.csv", 56),
     "recuperacion-regresion.csv": (CIERRE / "regresion.csv", 56),
     "recuperacion-nuevos.csv": (CIERRE / "nuevos.csv", 48),
+    "ablacion-control.csv": (ABLACION / "ciclos.csv", 208),
 }
 
 
@@ -74,6 +76,8 @@ def _dataset(destino: Path, revision: str) -> Path:
         "resultados-reservados.md",
         "protocolo-cierre.md",
         "resultados-cierre.md",
+        "protocolo-ablacion.md",
+        "resultados-ablacion.md",
     ):
         contenido = (RAIZ / "docs" / nombre).read_text(encoding="utf-8")
         for cambio in (
@@ -86,6 +90,7 @@ def _dataset(destino: Path, revision: str) -> Path:
             ("evidencia/reservado/openarm-segundo-clic.mp4", "../media/openarm-segundo-clic.mp4"),
             ("evidencia/cierre/regresion.csv", "../data/recuperacion-regresion.csv"),
             ("evidencia/cierre/nuevos.csv", "../data/recuperacion-nuevos.csv"),
+            ("evidencia/ablacion/ciclos.csv", "../data/ablacion-control.csv"),
             ("evidencia/cierre/so101-confirmacion-deposito.mp4", "../media/so101-confirmacion-deposito.mp4"),
             ("evidencia/cierre/openarm-confirmacion-deposito.mp4", "../media/openarm-confirmacion-deposito.mp4"),
             (
@@ -97,7 +102,7 @@ def _dataset(destino: Path, revision: str) -> Path:
         ):
             contenido = contenido.replace(*cambio)
         (carpeta / "documentacion" / nombre).write_text(contenido, encoding="utf-8")
-    for origen in (RESERVADO, CIERRE):
+    for origen in (RESERVADO, CIERRE, ABLACION):
         registro = carpeta / "documentacion" / "evidencia" / origen.name
         registro.mkdir(parents=True, exist_ok=True)
         for ruta in origen.iterdir():

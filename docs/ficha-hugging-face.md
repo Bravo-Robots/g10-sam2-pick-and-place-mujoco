@@ -58,6 +58,10 @@ configs:
   data_files:
   - split: test
     path: data/recuperacion-nuevos.csv
+- config_name: ablacion_control
+  data_files:
+  - split: test
+    path: data/ablacion-control.csv
 ---
 
 # G10 · Evaluación de manipulación visual con SAM 2.1
@@ -84,6 +88,7 @@ El seguidor usa SAM 2.1 Hiera-Tiny preentrenado.
 | recuperacion | 56 | Comparación de la v0.3.0 con cambios de geometría y pérdida de visión |
 | recuperacion_regresion | 56 | Mismas condiciones, repetidas con la altura calibrada de la v0.3.1 |
 | recuperacion_nuevos | 48 | Condiciones nuevas evaluadas con la v0.3.1 |
+| ablacion_control | 208 | 52 condiciones con cuatro variantes del ciclo |
 
 La tabla de apertura amplía la comparación de corrección XY y vuelve a evaluar parte de sus condiciones.
 `exito` usa el criterio físico del protocolo, incluido el límite de 2 mm de desplazamiento de la pieza
@@ -93,6 +98,7 @@ de recuperación incluye cubos de 27, 30 y 33 mm; las pruebas anteriores usan cu
 
 - [Informe experimental base](documentacion/informe-evaluacion-base.pdf) · [Estudio confirmatorio completo](documentacion/estudio-confirmatorio.json)
 - [Corrección antes del agarre](documentacion/correccion-preagarre.md) · [Apertura ajustada del OpenArm](documentacion/apertura-recogida.md) · [Comprobación de cámara](documentacion/comprobacion-deposito.md)
+- [Aportación de las mejoras del ciclo](documentacion/resultados-ablacion.md)
 - [Validación de la v0.3.1](documentacion/resultados-cierre.md) · [SO-101 tras un segundo clic](media/so101-confirmacion-deposito.mp4) · [OpenArm tras un segundo clic](media/openarm-confirmacion-deposito.mp4)
 - [Comparación visual de la apertura](media/agarre-piezas-cercanas.mp4) · [Demostración de la corrección XY](media/correccion-visual.mp4)
 - [Código en GitHub de David](https://github.com/david2526IA/sam2-robot-manipulation) · [Código en GitHub de Bravo Robots](https://github.com/Bravo-Robots/sam2-robot-manipulation)

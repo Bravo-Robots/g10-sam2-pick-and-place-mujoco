@@ -13,12 +13,12 @@ y pide otro clic cuando la cámara no distingue cuál es.
 
 ## Resultados de la manipulación
 
-En **104 intentos** pareados con dos brazos, el ciclo completo pasó de **25/52**
-con una sola revisión a **44/52** con la segunda revisión, recuperación y ajuste
-de altura. Los 44 casos que admitían depósito autónomo se completaron. Los ocho casos
-ambiguos terminaron con la pinza abierta y a la espera de un nuevo clic.
-La cámara confirmó el depósito en las cuatro reanudaciones probadas en la web.
-[Resultados, datos y vídeos](docs/resultados-cierre.md).
+La comparación de **208 intentos** midió cuatro variantes en las mismas 52 condiciones.
+Los depósitos completos pasaron de **25/52** con una revisión a **30/52** con la segunda
+revisión, **36/52** al añadir recuperación y **44/52** al ajustar la altura. Los ocho casos
+ambiguos terminaron con la pinza abierta a la espera de un nuevo clic.
+[Resultados y aporte de cada mejora](docs/resultados-ablacion.md) ·
+[Validación en la web y vídeos](docs/resultados-cierre.md).
 
 Se probaron 252 ciclos con dos brazos, tres estrategias y 84 condiciones. En los 80 casos con movimiento
 después del clic, el éxito pasó de **45/80** con la consigna inicial a **76/80** con corrección XY y a

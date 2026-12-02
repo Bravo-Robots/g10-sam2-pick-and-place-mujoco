@@ -150,6 +150,7 @@ class Demo:
         reducir_apertura: bool = True,
         robusto: bool = False,
         ajustar_altura: bool = True,
+        recuperar: bool = True,
         momento: float = TIEMPO_DESPLAZAMIENTO,
         ocluir_revision: bool = False,
         intervencion: Callable[[], None] | None = None,
@@ -228,6 +229,7 @@ class Demo:
             corregir=corregir,
             robusto=robusto,
             ajustar_altura=robusto and ajustar_altura,
+            recuperar=robusto and recuperar,
             clic=seleccion.clic,
             xy_mm=inicial_mm,
             confirmacion_de=seleccion.reanuda_desde,
@@ -253,7 +255,7 @@ class Demo:
                 yield muestra
         except ObservacionInvalida as error:
             evento("perdida_de_vision", motivo=str(error))
-            if not robusto:
+            if not (robusto and recuperar):
                 control.update(revision="rechazada", motivo=str(error))
                 return
             yield from aparcar()

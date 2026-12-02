@@ -8,7 +8,9 @@ from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from math import hypot
 from pathlib import Path
+from shutil import copyfile
 from urllib.parse import parse_qs, urlsplit
+from uuid import uuid4
 
 import cv2
 import numpy as np
@@ -40,6 +42,7 @@ def _desplazamiento(valores: object) -> tuple[float, float]:
 def _servidor(demos: dict[str, Demo], salida: Path, puerto: int, inicial: str) -> HTTPServer:
     pagina = (RAIZ / "web.html").read_bytes()
     fotos = {}
+    revisiones = {clave: uuid4().hex for clave in demos}
     for clave, demo in demos.items():
         for gemelos in (False, True):
             demo.celda.piezas_gemelas(gemelos)
@@ -47,11 +50,13 @@ def _servidor(demos: dict[str, Demo], salida: Path, puerto: int, inicial: str) -
         demo.celda.piezas_gemelas(False)
 
     class Peticion(BaseHTTPRequestHandler):
-        def _enviar(self, datos: bytes, tipo: str, codigo: int = HTTPStatus.OK) -> None:
+        def _enviar(self, datos: bytes, tipo: str, codigo: int = HTTPStatus.OK, *, revision: str | None = None) -> None:
             self.send_response(codigo)
             self.send_header("Content-Type", tipo)
             self.send_header("Content-Length", str(len(datos)))
             self.send_header("Cache-Control", "no-store")
+            if revision is not None:
+                self.send_header("X-Revision-Escena", revision)
             self.end_headers()
             self.wfile.write(datos)
 
@@ -77,13 +82,12 @@ def _servidor(demos: dict[str, Demo], salida: Path, puerto: int, inicial: str) -
             gemelos = parametros.get("gemelos", ["0"])[0] == "1"
             ciclo_id = parametros.get("ciclo", [""])[0]
             demo = demos.get(robot)
-            ciclo = salida / robot / "ciclo.mp4" if demo is not None else None
             if ruta == "/":
                 self._enviar(pagina, "text/html; charset=utf-8")
             elif ruta == "/robots":
                 self._json({"inicial": inicial, "robots": {clave: demos[clave].celda.robot.nombre for clave in demos}})
             elif ruta == "/banco.png" and (robot, gemelos) in fotos:
-                self._enviar(fotos[robot, gemelos], "image/png")
+                self._enviar(fotos[robot, gemelos], "image/png", revision=revisiones[robot])
             elif ruta == "/recuperacion.png" and demo is not None and ciclo_id == demo.confirmacion_pendiente:
                 self._enviar(_png(demo.celda.imagen()), "image/png")
             elif ruta == "/eventos.jsonl" and demo is not None and re.fullmatch(r"[a-f0-9]{32}", ciclo_id):
@@ -92,8 +96,17 @@ def _servidor(demos: dict[str, Demo], salida: Path, puerto: int, inicial: str) -
                     self._enviar(fichero.read_bytes(), "application/x-ndjson; charset=utf-8")
                 else:
                     self.send_error(HTTPStatus.NOT_FOUND)
-            elif ruta == "/ciclo.mp4" and ciclo is not None and ciclo.is_file():
-                self._enviar(ciclo.read_bytes(), "video/mp4")
+            elif ruta == "/ciclo.mp4" and demo is not None:
+                fichero = salida / robot / "ciclo.mp4"
+                if "ciclo" in parametros:
+                    if not re.fullmatch(r"[a-f0-9]{32}", ciclo_id):
+                        self.send_error(HTTPStatus.NOT_FOUND)
+                        return
+                    fichero = salida / robot / "videos" / f"{ciclo_id}.mp4"
+                if fichero.is_file():
+                    self._enviar(fichero.read_bytes(), "video/mp4")
+                else:
+                    self.send_error(HTTPStatus.NOT_FOUND)
             else:
                 self.send_error(HTTPStatus.NOT_FOUND)
 
@@ -104,6 +117,7 @@ def _servidor(demos: dict[str, Demo], salida: Path, puerto: int, inicial: str) -
             if self.headers.get_content_type() != "application/json":
                 self._json({"error": "Se esperaba una solicitud JSON."}, HTTPStatus.UNSUPPORTED_MEDIA_TYPE)
                 return
+            actualizacion = {}
             try:
                 longitud = int(self.headers.get("Content-Length", "0"))
                 if not 0 < longitud <= 256:
@@ -114,6 +128,14 @@ def _servidor(demos: dict[str, Demo], salida: Path, puerto: int, inicial: str) -
                 robot = datos.get("robot", inicial)
                 if not isinstance(robot, str) or robot not in demos:
                     raise ValueError("El brazo elegido no está configurado.")
+                if self.path not in ("/seleccion", "/ciclo", "/reiniciar"):
+                    self.send_error(HTTPStatus.NOT_FOUND)
+                    return
+                if datos.get("revision") != revisiones[robot]:
+                    self._json({"error": "La escena cambió. Vuelve a seleccionar la pieza."}, HTTPStatus.CONFLICT)
+                    return
+                revisiones[robot] = uuid4().hex
+                actualizacion = {"revision": revisiones[robot]}
                 demo = demos[robot]
                 if self.path == "/seleccion":
                     x, y = datos.get("x"), datos.get("y")
@@ -129,6 +151,7 @@ def _servidor(demos: dict[str, Demo], salida: Path, puerto: int, inicial: str) -
                             "seleccion": base64.b64encode(_png(seleccion.vista)).decode("ascii"),
                             "xy_mm": (seleccion.coordenadas * 1000).round(1).tolist(),
                         }
+                        | actualizacion
                     )
                 elif self.path == "/ciclo":
                     corregir = datos.get("corregir", False)
@@ -140,27 +163,28 @@ def _servidor(demos: dict[str, Demo], salida: Path, puerto: int, inicial: str) -
                         raise ValueError("Incidencia simulada desconocida.")
                     desplazamiento = _desplazamiento(datos.get("desplazamiento_mm", (0, 0)))
                     momento = DESPLAZAMIENTO_TARDIO if incidencia == "tardia" else TIEMPO_DESPLAZAMIENTO
-                    self._json(
-                        demo.ejecutar(
-                            salida / robot,
-                            corregir=corregir,
-                            desplazamiento_mm=desplazamiento,
-                            robusto=robusto,
-                            momento=momento,
-                            ocluir_revision=incidencia in ("oculta", "gemelos"),
-                        )
+                    destino = salida / robot
+                    resultado = demo.ejecutar(
+                        destino,
+                        corregir=corregir,
+                        desplazamiento_mm=desplazamiento,
+                        robusto=robusto,
+                        momento=momento,
+                        ocluir_revision=incidencia in ("oculta", "gemelos"),
                     )
-                elif self.path == "/reiniciar":
-                    demo.reiniciar()
-                    self._json({})
+                    videos = destino / "videos"
+                    videos.mkdir(exist_ok=True)
+                    copyfile(destino / "ciclo.mp4", videos / f"{resultado['ciclo_id']}.mp4")
+                    self._json(resultado | actualizacion)
                 else:
-                    self.send_error(HTTPStatus.NOT_FOUND)
+                    demo.reiniciar()
+                    self._json(actualizacion)
             except ValueError as error:
-                self._json({"error": str(error)}, HTTPStatus.BAD_REQUEST)
+                self._json({"error": str(error)} | actualizacion, HTTPStatus.BAD_REQUEST)
             except (OSError, RuntimeError) as error:
                 self.log_error("%s", error)
                 self._json(
-                    {"error": "No se pudo completar la simulación. Revisa la terminal."},
+                    {"error": "No se pudo completar la simulación. Revisa la terminal."} | actualizacion,
                     HTTPStatus.INTERNAL_SERVER_ERROR,
                 )
 

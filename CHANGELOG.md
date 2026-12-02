@@ -1,5 +1,11 @@
 # Cambios
 
+## 0.3.2
+
+- Comparación de cuatro variantes en 208 intentos para medir qué aporta cada mejora del ciclo.
+- Rechazo de órdenes obsoletas de la interfaz y vídeo ligado al identificador de ciclo.
+- Pruebas HTTP de conflicto entre pestañas, repetición de una orden y conservación de la grabación.
+
 ## 0.3.1
 
 - Altura de recogida y depósito en función del tamaño conocido del cubo.

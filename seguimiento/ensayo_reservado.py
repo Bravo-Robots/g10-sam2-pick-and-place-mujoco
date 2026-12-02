@@ -54,7 +54,9 @@ CASOS_NUEVOS = (
 )
 
 
-def _ejecutar(demo: Demo, pieza: str, caso: Caso, robusto: bool, *, ajustar_altura: bool = False) -> dict:
+def _ejecutar(
+    demo: Demo, pieza: str, caso: Caso, robusto: bool, *, ajustar_altura: bool = False, recuperar: bool = True
+) -> dict:
     seleccion = demo.seleccionar(*PUNTOS[pieza], gemelos=caso.gemelos)
     if seleccion.objetivo_evaluacion != pieza:
         raise RuntimeError(f"El clic del protocolo no seleccionó {pieza} en {caso.nombre}.")
@@ -78,6 +80,7 @@ def _ejecutar(demo: Demo, pieza: str, caso: Caso, robusto: bool, *, ajustar_altu
             corregir=True,
             robusto=robusto,
             ajustar_altura=ajustar_altura,
+            recuperar=recuperar,
             momento=caso.instante,
             ocluir_revision=caso.oclusion,
             intervencion=mover,
@@ -122,14 +125,22 @@ def comparar(salida: Path, dispositivo: str, serie: str = "original") -> None:
     seguidor = SeleccionSam2(dispositivo)
     filas = []
     condiciones = CASOS_NUEVOS if serie == "nuevos" else CASOS
+    variantes = (("revision_unica", False, False, False), ("robusto", True, True, serie != "original"))
+    if serie == "ablacion":
+        condiciones = CASOS + CASOS_NUEVOS
+        variantes = (
+            ("revision_unica", False, False, False),
+            ("segunda_revision", True, False, False),
+            ("recuperacion", True, True, False),
+            ("completo", True, True, True),
+        )
     for (robot, modelo), lado in product(MODELOS.items(), sorted({caso.lado for caso in condiciones})):
         demo = Demo(RAIZ / modelo, dispositivo, robot, lado_mm=lado, seguidor=seguidor)
         try:
             casos = (caso for caso in condiciones if caso.lado == lado)
-            filas.extend(
-                _ejecutar(demo, pieza, caso, robusto, ajustar_altura=serie != "original")
-                for caso, pieza, robusto in product(casos, PIEZAS, (False, True))
-            )
+            for caso, pieza, (nombre, robusto, recuperar, ajustar_altura) in product(casos, PIEZAS, variantes):
+                fila = _ejecutar(demo, pieza, caso, robusto, ajustar_altura=ajustar_altura, recuperar=recuperar)
+                filas.append(fila | {"modo": nombre})
         finally:
             demo.celda.cerrar()
         print(f"{robot}, {lado} mm: {len(filas)} intentos acumulados", flush=True)
@@ -148,7 +159,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("salida", type=Path)
     parser.add_argument("--dispositivo", choices=("cpu", "cuda"), default="cuda")
-    parser.add_argument("--serie", choices=("original", "regresion", "nuevos"), default="original")
+    parser.add_argument("--serie", choices=("original", "regresion", "nuevos", "ablacion"), default="original")
     args = parser.parse_args()
     cv2.setNumThreads(1)
     comparar(args.salida, args.dispositivo, args.serie)
