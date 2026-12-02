@@ -1,0 +1,25 @@
+robot,pieza,ensayo,giro_deg,friccion,sesgo_x_mm,exito,elevacion_mm,error_deposito_mm,movimiento_otra_pieza_mm,contacto_ambos_dedos,apoyada,liberada,fallo,detalle
+so101,azul,pinza_abierta,0,1.3,0,False,0.07,90.67,0.15,False,True,True,agarre,
+so101,azul,friccion_minima,0,0.06,0,True,77.03,4.29,0.15,True,True,True,,
+so101,azul,giro_amplio,35,1.3,0,False,9.93,81.67,0.15,True,True,True,elevacion,
+so101,azul,giro_y_friccion,25,0.18,0,False,4.06,73.04,0.15,True,True,True,elevacion,
+so101,azul,sesgo_xy,0,1.3,12,False,-0.11,91.56,0.15,True,True,True,elevacion,
+so101,azul,fuera_alcance,0,1.3,400,False,,,,,,,planificacion,La pose solicitada queda fuera del alcance del brazo.
+so101,naranja,pinza_abierta,0,1.3,0,False,-0.11,145.04,0.15,False,True,True,agarre,
+so101,naranja,friccion_minima,0,0.06,0,True,74.97,5.06,0.15,True,True,True,,
+so101,naranja,giro_amplio,35,1.3,0,False,11.38,122.26,0.26,True,True,True,elevacion,
+so101,naranja,giro_y_friccion,25,0.18,0,False,3.24,119.97,0.15,True,True,True,elevacion,
+so101,naranja,sesgo_xy,0,1.3,12,False,-0.11,144.86,0.15,True,True,True,elevacion,
+so101,naranja,fuera_alcance,0,1.3,400,False,,,,,,,planificacion,La pose solicitada queda fuera del alcance del brazo.
+openarm,azul,pinza_abierta,0,1.3,0,False,-0.11,90.7,0.15,False,True,True,agarre,
+openarm,azul,friccion_minima,0,0.06,0,True,79.28,0.37,0.15,True,True,True,,
+openarm,azul,giro_amplio,35,1.3,0,True,79.26,0.83,0.15,True,True,True,,
+openarm,azul,giro_y_friccion,25,0.18,0,True,79.21,0.85,0.15,True,True,True,,
+openarm,azul,sesgo_xy,0,1.3,12,True,78.38,8.4,0.15,True,True,True,,
+openarm,azul,fuera_alcance,0,1.3,400,False,,,,,,,planificacion,La pose solicitada queda fuera del alcance del brazo.
+openarm,naranja,pinza_abierta,0,1.3,0,False,-0.11,145.04,0.15,False,True,True,agarre,
+openarm,naranja,friccion_minima,0,0.06,0,True,79.34,0.67,0.15,True,True,True,,
+openarm,naranja,giro_amplio,35,1.3,0,True,79.3,1.12,0.15,True,True,True,,
+openarm,naranja,giro_y_friccion,25,0.18,0,True,79.31,0.99,0.15,True,True,True,,
+openarm,naranja,sesgo_xy,0,1.3,12,True,78.56,8.01,0.15,True,True,True,,
+openarm,naranja,fuera_alcance,0,1.3,400,False,,,,,,,planificacion,La pose solicitada queda fuera del alcance del brazo.

@@ -1,0 +1,5 @@
+robot,pieza,desplazamiento_x_mm,desplazamiento_y_mm,modo,exito_fisico,estado_visual,error_visual_mm,t_revision_s,error_deposito_sim_mm
+so101,azul,-18,0,actual,False,fuera_de_destino,106.19,11.0,106.06
+so101,azul,-18,0,corregido,True,confirmado,6.25,11.0,4.33
+so101,naranja,0,0,actual,True,mascara_insuficiente,,11.0,4.97
+openarm,naranja,0,-18,corregido,True,confirmado,2.21,11.0,1.22

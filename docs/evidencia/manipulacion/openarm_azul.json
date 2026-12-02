@@ -1,0 +1,503 @@
+{
+  "robot": "OpenArm v2",
+  "tiempo_comparativa_s": 10.5,
+  "objetivo": "azul",
+  "estimacion_xy_mm": [
+    71.22,
+    10.02
+  ],
+  "iou_inicial": 0.985,
+  "seguimiento": [
+    {
+      "t_s": 0.5,
+      "fase": "Aproximación",
+      "iou": {
+        "azul": 0.997,
+        "naranja": 0.0
+      },
+      "visibilidad_px": {
+        "azul": 2401,
+        "naranja": 2720
+      },
+      "referencias": {
+        "color": {
+          "azul": 0.92,
+          "naranja": 0.0
+        },
+        "flujo": {
+          "azul": 0.0,
+          "naranja": 0.0
+        }
+      }
+    },
+    {
+      "t_s": 1.0,
+      "fase": "Aproximación",
+      "iou": {
+        "azul": 0.0,
+        "naranja": 0.0
+      },
+      "visibilidad_px": {
+        "azul": 0,
+        "naranja": 1039
+      },
+      "referencias": {
+        "color": {
+          "azul": 0.0,
+          "naranja": 0.0
+        },
+        "flujo": {
+          "azul": 0.0,
+          "naranja": 0.0
+        }
+      }
+    },
+    {
+      "t_s": 1.5,
+      "fase": "Descenso",
+      "iou": {
+        "azul": 0.0,
+        "naranja": 0.0
+      },
+      "visibilidad_px": {
+        "azul": 0,
+        "naranja": 583
+      },
+      "referencias": {
+        "color": {
+          "azul": 0.0,
+          "naranja": 0.0
+        },
+        "flujo": {
+          "azul": 0.0,
+          "naranja": 0.0
+        }
+      }
+    },
+    {
+      "t_s": 2.0,
+      "fase": "Descenso",
+      "iou": {
+        "azul": 0.0,
+        "naranja": 0.0
+      },
+      "visibilidad_px": {
+        "azul": 0,
+        "naranja": 1569
+      },
+      "referencias": {
+        "color": {
+          "azul": 0.0,
+          "naranja": 0.0
+        },
+        "flujo": {
+          "azul": 0.0,
+          "naranja": 0.0
+        }
+      }
+    },
+    {
+      "t_s": 2.5,
+      "fase": "Agarre",
+      "iou": {
+        "azul": 0.0,
+        "naranja": 0.0
+      },
+      "visibilidad_px": {
+        "azul": 0,
+        "naranja": 2044
+      },
+      "referencias": {
+        "color": {
+          "azul": 0.0,
+          "naranja": 0.0
+        },
+        "flujo": {
+          "azul": 0.0,
+          "naranja": 0.0
+        }
+      }
+    },
+    {
+      "t_s": 3.0,
+      "fase": "Agarre",
+      "iou": {
+        "azul": 0.0,
+        "naranja": 0.0
+      },
+      "visibilidad_px": {
+        "azul": 0,
+        "naranja": 2088
+      },
+      "referencias": {
+        "color": {
+          "azul": 0.0,
+          "naranja": 0.0
+        },
+        "flujo": {
+          "azul": 0.0,
+          "naranja": 0.0
+        }
+      }
+    },
+    {
+      "t_s": 3.5,
+      "fase": "Elevación",
+      "iou": {
+        "azul": 0.0,
+        "naranja": 0.0
+      },
+      "visibilidad_px": {
+        "azul": 0,
+        "naranja": 1539
+      },
+      "referencias": {
+        "color": {
+          "azul": 0.0,
+          "naranja": 0.0
+        },
+        "flujo": {
+          "azul": 0.0,
+          "naranja": 0.0
+        }
+      }
+    },
+    {
+      "t_s": 4.0,
+      "fase": "Elevación",
+      "iou": {
+        "azul": 0.0,
+        "naranja": 0.0
+      },
+      "visibilidad_px": {
+        "azul": 0,
+        "naranja": 102
+      },
+      "referencias": {
+        "color": {
+          "azul": 0.0,
+          "naranja": 0.0
+        },
+        "flujo": {
+          "azul": 0.0,
+          "naranja": 0.0
+        }
+      }
+    },
+    {
+      "t_s": 4.5,
+      "fase": "Traslado",
+      "iou": {
+        "azul": 0.0,
+        "naranja": 0.0
+      },
+      "visibilidad_px": {
+        "azul": 0,
+        "naranja": 558
+      },
+      "referencias": {
+        "color": {
+          "azul": 0.0,
+          "naranja": 0.0
+        },
+        "flujo": {
+          "azul": 0.0,
+          "naranja": 0.0
+        }
+      }
+    },
+    {
+      "t_s": 5.0,
+      "fase": "Traslado",
+      "iou": {
+        "azul": 0.0,
+        "naranja": 0.0
+      },
+      "visibilidad_px": {
+        "azul": 0,
+        "naranja": 2720
+      },
+      "referencias": {
+        "color": {
+          "azul": 0.0,
+          "naranja": 0.0
+        },
+        "flujo": {
+          "azul": 0.0,
+          "naranja": 0.0
+        }
+      }
+    },
+    {
+      "t_s": 5.5,
+      "fase": "Traslado",
+      "iou": {
+        "azul": 0.0,
+        "naranja": 0.0
+      },
+      "visibilidad_px": {
+        "azul": 0,
+        "naranja": 2720
+      },
+      "referencias": {
+        "color": {
+          "azul": 0.0,
+          "naranja": 0.0
+        },
+        "flujo": {
+          "azul": 0.0,
+          "naranja": 0.0
+        }
+      }
+    },
+    {
+      "t_s": 6.0,
+      "fase": "Depósito",
+      "iou": {
+        "azul": 0.0,
+        "naranja": 0.0
+      },
+      "visibilidad_px": {
+        "azul": 0,
+        "naranja": 2720
+      },
+      "referencias": {
+        "color": {
+          "azul": 0.0,
+          "naranja": 0.0
+        },
+        "flujo": {
+          "azul": 0.0,
+          "naranja": 0.0
+        }
+      }
+    },
+    {
+      "t_s": 6.5,
+      "fase": "Depósito",
+      "iou": {
+        "azul": 0.0,
+        "naranja": 0.0
+      },
+      "visibilidad_px": {
+        "azul": 0,
+        "naranja": 2720
+      },
+      "referencias": {
+        "color": {
+          "azul": 0.0,
+          "naranja": 0.0
+        },
+        "flujo": {
+          "azul": 0.0,
+          "naranja": 0.0
+        }
+      }
+    },
+    {
+      "t_s": 7.0,
+      "fase": "Apertura",
+      "iou": {
+        "azul": 0.0,
+        "naranja": 0.0
+      },
+      "visibilidad_px": {
+        "azul": 0,
+        "naranja": 2720
+      },
+      "referencias": {
+        "color": {
+          "azul": 0.0,
+          "naranja": 0.0
+        },
+        "flujo": {
+          "azul": 0.0,
+          "naranja": 0.0
+        }
+      }
+    },
+    {
+      "t_s": 7.5,
+      "fase": "Apertura",
+      "iou": {
+        "azul": 0.0,
+        "naranja": 0.0
+      },
+      "visibilidad_px": {
+        "azul": 0,
+        "naranja": 2720
+      },
+      "referencias": {
+        "color": {
+          "azul": 0.0,
+          "naranja": 0.0
+        },
+        "flujo": {
+          "azul": 0.0,
+          "naranja": 0.0
+        }
+      }
+    },
+    {
+      "t_s": 8.0,
+      "fase": "Retirada",
+      "iou": {
+        "azul": 0.0,
+        "naranja": 0.0
+      },
+      "visibilidad_px": {
+        "azul": 0,
+        "naranja": 2720
+      },
+      "referencias": {
+        "color": {
+          "azul": 0.0,
+          "naranja": 0.0
+        },
+        "flujo": {
+          "azul": 0.0,
+          "naranja": 0.0
+        }
+      }
+    },
+    {
+      "t_s": 8.5,
+      "fase": "Retirada",
+      "iou": {
+        "azul": 0.0,
+        "naranja": 0.0
+      },
+      "visibilidad_px": {
+        "azul": 0,
+        "naranja": 2720
+      },
+      "referencias": {
+        "color": {
+          "azul": 0.0,
+          "naranja": 0.0
+        },
+        "flujo": {
+          "azul": 0.0,
+          "naranja": 0.0
+        }
+      }
+    },
+    {
+      "t_s": 9.0,
+      "fase": "Aparcamiento",
+      "iou": {
+        "azul": 0.0,
+        "naranja": 0.0
+      },
+      "visibilidad_px": {
+        "azul": 0,
+        "naranja": 2720
+      },
+      "referencias": {
+        "color": {
+          "azul": 0.0,
+          "naranja": 0.0
+        },
+        "flujo": {
+          "azul": 0.0,
+          "naranja": 0.0
+        }
+      }
+    },
+    {
+      "t_s": 9.5,
+      "fase": "Aparcamiento",
+      "iou": {
+        "azul": 0.963,
+        "naranja": 0.0
+      },
+      "visibilidad_px": {
+        "azul": 2916,
+        "naranja": 2720
+      },
+      "referencias": {
+        "color": {
+          "azul": 0.774,
+          "naranja": 0.0
+        },
+        "flujo": {
+          "azul": 0.0,
+          "naranja": 0.0
+        }
+      }
+    },
+    {
+      "t_s": 10.0,
+      "fase": "Aparcamiento",
+      "iou": {
+        "azul": 0.914,
+        "naranja": 0.0
+      },
+      "visibilidad_px": {
+        "azul": 2916,
+        "naranja": 2720
+      },
+      "referencias": {
+        "color": {
+          "azul": 0.774,
+          "naranja": 0.0
+        },
+        "flujo": {
+          "azul": 0.0,
+          "naranja": 0.0
+        }
+      }
+    },
+    {
+      "t_s": 10.5,
+      "fase": "Estabilización",
+      "iou": {
+        "azul": 0.886,
+        "naranja": 0.0
+      },
+      "visibilidad_px": {
+        "azul": 2916,
+        "naranja": 2720
+      },
+      "referencias": {
+        "color": {
+          "azul": 0.774,
+          "naranja": 0.0
+        },
+        "flujo": {
+          "azul": 0.0,
+          "naranja": 0.0
+        }
+      }
+    },
+    {
+      "t_s": 11.0,
+      "fase": "Estabilización",
+      "iou": {
+        "azul": 0.876,
+        "naranja": 0.0
+      },
+      "visibilidad_px": {
+        "azul": 2916,
+        "naranja": 2720
+      },
+      "referencias": {
+        "color": {
+          "azul": 0.774,
+          "naranja": 0.0
+        },
+        "flujo": {
+          "azul": 0.0,
+          "naranja": 0.0
+        }
+      }
+    }
+  ],
+  "exito": true,
+  "elevacion_mm": 79.27,
+  "error_deposito_mm": 0.54,
+  "movimiento_otra_pieza_mm": 0.12,
+  "contacto_ambos_dedos": true,
+  "apoyada": true,
+  "liberada": true
+}

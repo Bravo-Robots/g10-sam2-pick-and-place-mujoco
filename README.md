@@ -1,8 +1,26 @@
-# Seguimiento persistente del objeto objetivo en manipulación
+# G10 · Manipulación visual con SAM 2.1, SO-101 y OpenArm v2
 
-**English summary.** Select a target once and keep its mask while the camera moves, the object is occluded or leaves the view, identical objects pass by, or lighting changes. This repository contains a MuJoCo benchmark with ground-truth masks, three classical reference trackers, a frame-by-frame SAM 2.1 adapter, metrics and tests. A preregistered study over 330 simulated sequences is complete: SAM 2.1 tiny beat the best classical reference in all eleven conditions, but did not recover the target more often than a colour tracker after it left the view.
+**Autor** · [David](https://github.com/david2526IA)
 
-Proyecto G10. Todo el material es **simulación**.
+Selecciona una pieza en la cámara y sigue el ciclo de recogida y depósito de dos brazos simulados en
+MuJoCo. La demo permite probar perturbaciones tras el clic, actualizar la consigna antes del agarre y
+comprobar la máscara en la zona de destino cuando se despeja la cámara.
+
+![OpenArm v2 con apertura original y reducida al recoger junto a otra pieza](docs/evidencia/publicacion/media/agarre-piezas-cercanas.webp)
+
+[Vídeo de las piezas cercanas](docs/evidencia/publicacion/media/agarre-piezas-cercanas.mp4) · [Comparativa de la corrección XY](docs/evidencia/publicacion/media/correccion-visual.mp4) · [Instalar y abrir la demo](diseno/README.md#abrir-la-interfaz)
+
+## Resultados de la manipulación
+
+Se probaron 252 ciclos con dos brazos, tres estrategias y 84 condiciones. En los 80 casos con movimiento
+después del clic, el éxito pasó de **45/80** con la consigna inicial a **76/80** con corrección XY y a
+**80/80** con la corrección y la apertura ajustada del OpenArm. El ensayo usa cubos simulados de 30 mm.
+
+[Datos y protocolo de la apertura ajustada](docs/apertura-recogida.md) · [Primera comparación de la corrección XY](docs/correccion-preagarre.md) · [Comprobación de depósito mediante cámara](docs/comprobacion-deposito.md)
+
+**English summary.** G10 benchmarks causal video segmentation with SAM 2.1 and contact-based pick and
+place in MuJoCo using SO-101 and OpenArm v2. The release includes the frozen 330-sequence study, a
+reproducible robot benchmark, and a local web demo.
 
 ## Estado
 
@@ -15,12 +33,18 @@ Proyecto G10. Todo el material es **simulación**.
 | SAM 2.1 `tiny` fotograma a fotograma | Hecho; coincide con el modo oficial en la prueba |
 | Cinco condiciones difíciles | Hechas |
 | Estudio confirmatorio (330 secuencias) | Hecho: H1 y H3 apoyadas, H2 no |
-| Integración continua en Linux, sin GPU | Superada en la PR #1; las pruebas de SAM 2.1 se omiten allí |
+| Integración continua en Linux, sin GPU | Estilo, pruebas del banco y lógica de manipulación |
 | Licencia | [MIT](LICENSE) para el código de este repositorio; SAM 2.1 conserva la suya |
-| Interfaz web | Pendiente |
-| Tarea de manipulación con el brazo | Pendiente |
+| Interfaz web | Selección por clic o teclado, perturbación, corrección y comprobación visual |
+| Tarea de manipulación | Recogida y depósito en MuJoCo con SO-101 y brazo derecho de OpenArm v2 |
 
-## Resultados
+## Evaluación reproducible de la célula
+
+La evaluación añade 40 casos de vídeo, 40 intentos guiados por clic, 108 ciclos factoriales de contacto
+y 24 pruebas adversas. Compara cuatro seguidores, tres ablaciones de SAM 2.1 y conserva métricas por
+fotograma. [Informe experimental base](docs/evidencia/publicacion/informe-evaluacion-base.pdf) · [Protocolos y reproducción](docs/replicar-evaluacion.md)
+
+## Estudio confirmatorio de seguimiento
 
 Estudio confirmatorio con protocolo congelado antes de medir: 330 secuencias simuladas, 30 por condición. IoU medio con ausencias (1 = perfecto).
 
@@ -106,9 +130,11 @@ Necesita una GPU NVIDIA y varios gigabytes. Los pasos de instalación están al 
 - [Decisiones](docs/decisiones.md)
 - [Modelos y datos](docs/modelos-y-datos.md)
 - [Cambios](CHANGELOG.md)
-- [Encargo de diseño](diseno/ENCARGO.md), para una pasada visual posterior
+- [Diseño de las células y evidencias](diseno/README.md)
+- [Atribución y licencias](docs/licencias/README.md)
+- [Preparar la publicación](docs/publicacion.md)
 
-## Límites
+## Límites del estudio confirmatorio
 
 - Imágenes sintéticas; desenfoque y ruido solo en `degradada` y de forma aproximada. Colores planos.
 - Los objetos se colocan fotograma a fotograma, sin física de contacto ni robot.

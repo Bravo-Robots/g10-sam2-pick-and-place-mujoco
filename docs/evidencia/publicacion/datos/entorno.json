@@ -1,0 +1,20 @@
+{
+  "dispositivo": "cuda",
+  "torch": "2.10.0+cu128",
+  "python": "3.11.15",
+  "mujoco": "3.5.0",
+  "opencv": "4.12.0",
+  "numpy": "2.2.6",
+  "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU",
+  "memoria_pico_mib": 647.111328125,
+  "sha256": {
+    "docs/protocolo-celda.md": "cebc7ad51d4a30d65401743c69c99c13868ba3ab0df7c5c4c1202d535d42cf6f",
+    "seguimiento/ensayo_celda.py": "60997c52ccc2e1777209c0fcb24a78b17478fe577da275e364d1d38f8e121f04",
+    "seguimiento/manipulacion.py": "1e94ce375ffa3e19d2b733f9a3257adfb26578cb5cfdcb259929107a26433580",
+    "seguimiento/seguidor_sam2.py": "5a5d0c53c5f2c54c5df89b81878759142ed5044b5cd2ae84c29e877481a49b0c",
+    "seguimiento/seleccion_sam2.py": "6b99b186e73a665737e91b339b957e5a426ab1b23e4c54d76713f2720aac2adc",
+    "seguimiento/bancada.py": "334a4017dcd0e3df2880faecc6eaa159d400e63f33cae8ec6512d1b913b843a4",
+    "modelos/so101/so101_new_calib.xml": "d75253eb568e8a7214db9c631ab7bed4217f608a26f7276ebe9a7636cac82580",
+    "modelos/openarm/openarm_bimanual.xml": "ac1aff0da95b7817902da71a2ebdc139bad562e7a89fdad19ce63601782325ea"
+  }
+}

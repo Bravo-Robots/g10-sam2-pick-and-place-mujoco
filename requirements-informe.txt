@@ -1,0 +1,4 @@
+-r requirements-manipulacion.txt
+matplotlib==3.11.2
+pillow==13.0.0
+reportlab==5.1.3
